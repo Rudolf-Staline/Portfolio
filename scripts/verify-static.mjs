@@ -1,38 +1,80 @@
-import assert from 'node:assert/strict'
-import { readFile, access } from 'node:fs/promises'
-import { join } from 'node:path'
-import { allRoutes, getMetadata, projectPath } from '../dist-ssr/entry-server.js'
-
-const origin = 'https://rudolf-hounlete-portfolio.vercel.app'
-const broken = new Set()
+import assert from "node:assert/strict";
+import { readFile, access } from "node:fs/promises";
+import { join } from "node:path";
+import {
+  allRoutes,
+  getMetadata,
+  alternatePath,
+  catalogue,
+} from "../dist-ssr/entry-server.js";
+const origin = "https://rudolf-hounlete-portfolio.vercel.app",
+  broken = new Set();
+assert.equal(new Set(allRoutes).size, allRoutes.length, "unique routes");
+assert.equal(
+  new Set(catalogue.map((p) => p.id)).size,
+  catalogue.length,
+  "unique project identifiers",
+);
+for (const p of catalogue) {
+  assert(p.sources.length, `${p.id}: source required`);
+  for (const lang of ["fr", "en"]) {
+    for (const field of ["title", "summary", "method", "result"])
+      assert(p[lang][field]?.length > 5, `${p.id}/${lang}: ${field}`);
+    assert(p[lang].note, `${p.id}/${lang}: limitations`);
+    assert(p.role[lang], `${p.id}/${lang}: attribution`);
+  }
+  assert.deepEqual(
+    p.fr.stack.length,
+    p.en.stack.length,
+    "matching technologies",
+  );
+}
 for (const route of allRoutes) {
-  const m = getMetadata(route)
-  const html = await readFile(join('dist', route, 'index.html'), 'utf8')
-  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${route}: exactly one heading`)
-  assert(html.includes(`<html lang="${m.locale}">`), `${route}: document language`)
-  assert(html.includes(`rel="canonical" href="${origin}${route}"`), `${route}: canonical URL`)
-  assert(!html.includes('<!--app-html-->'), `${route}: no rendering placeholder`)
-  assert(!html.includes('rudolf43.chatgpt.site'), `${route}: no private origin`)
-  assert(!/AlphaLab|ReverseFlow|Aurora Player|Omed Player|Laundry|Horizon/.test(html), `${route}: no unverified or excluded projects`)
-  const body = html.slice(html.indexOf('<body>'))
-  assert(body.includes(m.id ? 'study-prose' : 'archive-grid'), `${route}: content exists before JavaScript`)
-  const other = m.locale === 'fr' ? 'en' : 'fr'
-  const altPath = m.id ? projectPath(m.id, other) : other === 'fr' ? '/' : '/en/'
-  assert(html.includes(`hreflang="${other}" href="${origin}${altPath}"`), `${route}: matching translated page`)
-  if (!m.id) assert.equal((html.match(/class="archive-item"/g) || []).length, 14, `${route}: full catalogue in initial HTML`)
+  const m = getMetadata(route),
+    html = await readFile(join("dist", route, "index.html"), "utf8");
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${route}: one h1`);
+  assert(html.includes(`<html lang="${m.locale}">`), `${route}: language`);
+  assert(
+    html.includes(`rel="canonical" href="${origin}${route}"`),
+    `${route}: canonical`,
+  );
+  assert(
+    html.includes(
+      `hreflang="en" href="${origin}${alternatePath(route, "en")}"`,
+    ),
+    `${route}: English alternate`,
+  );
+  assert(!html.includes("<!--app-html-->"));
+  assert(!html.includes("/projects/generated/"));
+  assert(!html.includes("rudolf43.chatgpt.site"));
+  if (m.section === "projects")
+    assert.equal(
+      (html.match(/class="project-row"/g) || []).length,
+      catalogue.length,
+      "all projects available without JavaScript",
+    );
   for (const match of html.matchAll(/(?:src|href)="(\/[^"#]*)"/g)) {
-    const path = match[1].split('#')[0]
-    try { await access(join('dist', path, path.endsWith('/') ? 'index.html' : '')) }
-    catch { broken.add(`${route} → ${path}`) }
+    const path = match[1].split("#")[0];
+    try {
+      await access(join("dist", path, path.endsWith("/") ? "index.html" : ""));
+    } catch {
+      broken.add(`${route} → ${path}`);
+    }
   }
 }
-assert.equal(broken.size, 0, `Broken local links:\n${[...broken].join('\n')}`)
-const sitemap = await readFile('dist/sitemap.xml', 'utf8')
-assert.equal((sitemap.match(/<loc>/g) || []).length, 30)
-assert((await readFile('dist/404.html', 'utf8')).includes('name="robots" content="noindex"'))
-for (const id of ['risksim', 'automl', '01']) for (const locale of ['fr', 'en']) {
-  const svg = await readFile(`dist/architecture/${id}-${locale}.svg`, 'utf8')
-  assert(svg.includes('<title id="title">'))
-  assert(svg.includes(`xml:lang="${locale}"`))
-}
-console.log('Verified 30 pre-rendered pages, 14 projects in both languages, translated canonicals, local links, sitemap, 404 and six SVGs.')
+assert.equal(broken.size, 0, [...broken].join("\n"));
+const sitemap = await readFile("dist/sitemap.xml", "utf8");
+assert.equal((sitemap.match(/<loc>/g) || []).length, allRoutes.length);
+assert(
+  (await readFile("dist/404.html", "utf8")).includes(
+    'name="robots" content="noindex"',
+  ),
+);
+assert(
+  (await readFile("dist/CV_Rudolf_HOUNLETE.pdf"))
+    .subarray(0, 4)
+    .equals(Buffer.from("%PDF")),
+);
+console.log(
+  `Verified ${allRoutes.length} static bilingual pages; ${catalogue.length} projects; sources, limitations, language pairs, local links, sitemap, 404 and PDF signature.`,
+);

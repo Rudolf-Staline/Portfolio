@@ -1,0 +1,290 @@
+[
+  {
+    "repo": "Framatex",
+    "title": "Framatex — Dossier Jaune numérique",
+    "summaryFr": "Organiser les versions et la circulation des documents d’un dossier de production.",
+    "summaryEn": "Organising document versions and workflows for a production dossier.",
+    "methodFr": "Le code sépare accès, versions, recherche et circuits de validation. La recherche utilise FTS5 sous SQLite et tsvector/GIN sous PostgreSQL ; les droits sont appliqués avant restitution.",
+    "methodEn": "Access control, versioning, search and approval workflows are separate modules. Search uses SQLite FTS5 or PostgreSQL tsvector/GIN, with permissions checked before returning documents.",
+    "limitFr": "Prototype d’innovation en cours. La recette métier est préparée, mais aucune validation par les collaborateurs n’est attestée dans le protocole public ; aucun gain industriel mesuré.",
+    "limitEn": "An ongoing innovation prototype. The public acceptance protocol is prepared but does not attest to staff validation or measured industrial benefits.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "JavaScript"
+    ],
+    "status": "Projet en cours",
+    "sourceFiles": [
+      "https://github.com/Rudolf-Staline/Framatex/blob/c727a5aaadccde6946ec910362fb11ed59367c9f/VERSION_0.20.md",
+      "https://github.com/Rudolf-Staline/Framatex/blob/c727a5aaadccde6946ec910362fb11ed59367c9f/app/document_search.py",
+      "https://github.com/Rudolf-Staline/Framatex/blob/c727a5aaadccde6946ec910362fb11ed59367c9f/RECETTE_PILOTE.md"
+    ]
+  },
+  {
+    "repo": "horizon-planner",
+    "title": "Horizon Planner",
+    "summaryFr": "Réorganiser une semaine sans déplacer les engagements fixes.",
+    "summaryEn": "Replanning a week while keeping fixed commitments in place.",
+    "methodFr": "Un moteur TypeScript pur énumère les placements admissibles, respecte fenêtres et conflits puis classe les propositions selon distance temporelle, énergie et urgence. Une tâche peut être fractionnée si aucun créneau continu ne convient.",
+    "methodEn": "A pure TypeScript scheduling engine filters feasible slots by windows and conflicts, then ranks them by time displacement, energy and urgency. Flexible tasks can be split when no continuous slot fits.",
+    "limitFr": "Heuristique explicite, sans preuve d’optimalité globale ni apprentissage des préférences. L’exploitation multiutilisateur n’a pas été testée dans cet audit.",
+    "limitEn": "An explicit heuristic, without a global optimality guarantee or learned preferences. Multi-user operation was not tested in this audit.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Vitest"
+    ],
+    "status": "Prototype fonctionnel",
+    "sourceFiles": [
+      "https://github.com/Rudolf-Staline/horizon-planner/blob/1c4b18fb9f1b6b3452d4a161de8575e9f16f3d10/docs/PLANNING_ENGINE.md",
+      "https://github.com/Rudolf-Staline/horizon-planner/blob/1c4b18fb9f1b6b3452d4a161de8575e9f16f3d10/src/domain/scheduling.ts"
+    ]
+  },
+  {
+    "repo": "Ecc-laundry",
+    "title": "ECC Laundry",
+    "summaryFr": "Réserver les machines d’une buanderie avec des règles communes à tous les utilisateurs.",
+    "summaryEn": "Booking shared laundry machines under consistent reservation rules.",
+    "methodFr": "Les migrations PostgreSQL portent quotas, durées, horaires et transitions ; l’application Next.js rend les disponibilités et les réservations. Les règles sont appliquées en base plutôt que seulement dans le navigateur.",
+    "methodEn": "PostgreSQL migrations enforce quotas, durations, opening hours and state transitions. Next.js displays availability and bookings; the database owns the reservation rules.",
+    "limitFr": "Projet indépendant, non officiel et non administré par l’École Centrale Casablanca. Aucun nombre d’utilisateurs ou résultat d’exploitation n’est établi.",
+    "limitEn": "An independent, unofficial project, not operated by École Centrale Casablanca. User counts and operational outcomes are not established.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Supabase"
+    ],
+    "status": "Prototype fonctionnel",
+    "sourceFiles": [
+      "https://github.com/Rudolf-Staline/Ecc-laundry/blob/b4d2810f2a1b972a672b7ee3079183967712b0e9/README.md",
+      "https://github.com/Rudolf-Staline/Ecc-laundry/blob/b4d2810f2a1b972a672b7ee3079183967712b0e9/supabase/migrations/0002_functions.sql"
+    ]
+  },
+  {
+    "repo": "Omed-Player",
+    "title": "Omed Player",
+    "summaryFr": "Réunir fichiers audio, playlists et podcasts dans un lecteur web.",
+    "summaryEn": "Bringing audio files, playlists and podcasts into one web player.",
+    "methodFr": "Le moteur Howler suit les changements du store Zustand, gère la piste active et l’historique. Des modules séparés traitent les fichiers, les flux RSS et la synchronisation Google Drive.",
+    "methodEn": "A Howler engine subscribes to Zustand state and manages the active track and listening history. Separate modules handle files, RSS feeds and Google Drive synchronisation.",
+    "limitFr": "La synchronisation dépend d’OAuth ; les fonctions IA sont simulées sans clé. Les fichiers locaux dépendent des API du navigateur. Aurora apparaît dans le thème et les noms de synchronisation, sans établir un second produit indépendant.",
+    "limitEn": "Sync requires OAuth; AI features use placeholders without credentials. Local files depend on browser APIs. Aurora appears in theme and sync names, which does not establish a separate product.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Howler",
+      "Zustand"
+    ],
+    "status": "Prototype fonctionnel",
+    "sourceFiles": [
+      "https://github.com/Rudolf-Staline/Omed-Player/blob/83079447213ca22804abfbb2d0e44c39151a3256/README.md",
+      "https://github.com/Rudolf-Staline/Omed-Player/blob/83079447213ca22804abfbb2d0e44c39151a3256/src/core/audio_engine.ts"
+    ]
+  },
+  {
+    "repo": "Omed-Trading",
+    "title": "Omed Trading",
+    "summaryFr": "Explorer des indicateurs de marché dans une interface d’analyse.",
+    "summaryEn": "Exploring market indicators through an analysis interface.",
+    "methodFr": "Un score déterministe combine tendance multi-horizon, momentum, volume et niveaux de prix. Le module de risque calcule des niveaux à partir de l’ATR et du risque saisi ; une interface React consomme le backend Python.",
+    "methodEn": "A deterministic score combines multi-timeframe trends, momentum, volume and price levels. A risk module derives levels from ATR and the entered risk budget, with a React interface over a Python backend.",
+    "limitFr": "Les scores sont heuristiques : aucune probabilité calibrée, rentabilité ou validation hors échantillon n’est démontrée. Projet distinct du scanner Forex validé séparément.",
+    "limitEn": "Scores are heuristic: no calibrated probability, profitability or out-of-sample validation is demonstrated. This is distinct from the separately evaluated Forex scanner.",
+    "stack": [
+      "Python",
+      "React",
+      "TypeScript",
+      "NumPy"
+    ],
+    "status": "Prototype fonctionnel",
+    "sourceFiles": [
+      "https://github.com/Rudolf-Staline/Omed-Trading/blob/b7560368d9a31545d18b9288ea299e8b6227cd7c/backend/analyzer/scorer.py",
+      "https://github.com/Rudolf-Staline/Omed-Trading/blob/b7560368d9a31545d18b9288ea299e8b6227cd7c/backend/analyzer/risk_manager.py"
+    ]
+  },
+  {
+    "repo": "Clarte",
+    "title": "Clarté",
+    "summaryFr": "Concevoir un journal Android qui conserve ses données localement.",
+    "summaryEn": "Building an Android journal with local data storage.",
+    "methodFr": "Kotlin et Jetpack Compose structurent l’interface, Room conserve le journal et Firebase permet une sauvegarde optionnelle. Le code de chiffrement emploie AES-GCM, PBKDF2 et Android Keystore.",
+    "methodEn": "Kotlin and Jetpack Compose provide the interface, Room stores the journal, and Firebase supports optional backup. Encryption code uses AES-GCM, PBKDF2 and Android Keystore.",
+    "limitFr": "Le code de chiffrement n’équivaut pas à un audit de sécurité indépendant. Les réflexions IA peuvent être simulées. Aucun usage clinique ni effet thérapeutique n’est revendiqué.",
+    "limitEn": "Encryption code is not an independent security audit. AI reflections may be simulated. No clinical use or therapeutic effect is claimed.",
+    "stack": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Room",
+      "Firebase"
+    ],
+    "status": "Prototype fonctionnel",
+    "sourceFiles": [
+      "https://github.com/Rudolf-Staline/Clarte/blob/93577da4c6347efc92c9c35d8c0893124d8d5c0b/README.md",
+      "https://github.com/Rudolf-Staline/Clarte/blob/93577da4c6347efc92c9c35d8c0893124d8d5c0b/app/src/main/java/com/example/security/EncryptionManager.kt"
+    ]
+  },
+  {
+    "repo": "Anglais",
+    "title": "The Tokyo Algorithm",
+    "summaryFr": "Présenter un parcours à travers Tokyo dans un support web interactif en anglais.",
+    "summaryEn": "Presenting a Tokyo itinerary in an interactive English-language web presentation.",
+    "methodFr": "Une page HTML organise des diapositives, une progression, une navigation au clavier et des gestes tactiles.",
+    "methodEn": "A single HTML page implements slides, progress, keyboard navigation and touch gestures.",
+    "limitFr": "Le dépôt Anglais ne démontre pas une application d’apprentissage des langues : il contient une présentation et des vidéos de fond.",
+    "limitEn": "The Anglais repository demonstrates a presentation with background videos, not a language-learning application.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "status": "Projet académique",
+    "sourceFiles": [
+      "https://github.com/Rudolf-Staline/Anglais/blob/066db5b96e59ac93439a04278f198a7ebd90635f/index.html.html"
+    ]
+  },
+  {
+    "repo": "RudolfOs",
+    "title": "RudolfOS",
+    "summaryFr": "Explorer une interface personnelle regroupant tâches et outils du quotidien.",
+    "summaryEn": "Exploring a personal workspace for tasks and everyday tools.",
+    "methodFr": "Des modules React distincts portent tâches, calendrier et finances. Le module de tâches applique des mises à jour optimistes puis écrit dans Supabase, avec relecture en cas d’échec.",
+    "methodEn": "Separate React modules cover tasks, calendars and finances. The task module applies optimistic updates, writes to Supabase and reloads after failures.",
+    "limitFr": "Prototype applicatif, pas un système d’exploitation. Le README est celui du template Vite et ne documente pas le déploiement ou les tests.",
+    "limitEn": "An application prototype, not an operating system. The README is the Vite template and does not establish deployment or test results.",
+    "stack": [
+      "React",
+      "JavaScript",
+      "Supabase"
+    ],
+    "status": "Prototype fonctionnel",
+    "sourceFiles": [
+      "https://github.com/Rudolf-Staline/RudolfOs/blob/e818f251c9927af03367d452c63c176888254a23/README.md",
+      "https://github.com/Rudolf-Staline/RudolfOs/blob/e818f251c9927af03367d452c63c176888254a23/src/TasksCore.jsx"
+    ]
+  },
+  {
+    "repo": "LifeOs",
+    "title": "LifeOS",
+    "summaryFr": "Centraliser finances et collections personnelles dans une application web modulaire.",
+    "summaryEn": "Managing personal finances and collections in a modular web application.",
+    "methodFr": "Des modules JavaScript utilisent une couche Store pour les accès Supabase et un journal d’audit. Le code distingue transactions, catégories, budgets et objets personnels.",
+    "methodEn": "JavaScript modules use a Store layer for Supabase access and an audit log. The code separates transactions, categories, budgets and personal items.",
+    "limitFr": "L’étendue des modules ne prouve pas leur validation complète. Architecture distincte de RudolfOS ; filiation chronologique non établie.",
+    "limitEn": "The number of modules does not establish complete validation. The architecture differs from RudolfOS; a chronological lineage is not established.",
+    "stack": [
+      "JavaScript",
+      "Supabase",
+      "PostgreSQL"
+    ],
+    "status": "Prototype fonctionnel",
+    "sourceFiles": [
+      "https://github.com/Rudolf-Staline/LifeOs/blob/eaef43b5895e04df32da9334ac87adde98232985/js/store.js",
+      "https://github.com/Rudolf-Staline/LifeOs/blob/eaef43b5895e04df32da9334ac87adde98232985/js/app.js"
+    ]
+  },
+  {
+    "repo": "Expenses-tracker-",
+    "title": "Expense Manager",
+    "summaryFr": "Conserver l’historique des dépenses sans réécrire les prix du passé.",
+    "summaryEn": "Tracking expenses while preserving historical prices.",
+    "methodFr": "Le service Rust sélectionne le prix applicable à la date de dépense et le copie dans l’enregistrement au sein d’une transaction SQLite. Tauri expose les commandes au frontend.",
+    "methodEn": "A Rust service selects the price valid on the expense date and stores it in the expense record within a SQLite transaction. Tauri exposes commands to the frontend.",
+    "limitFr": "Le code est présent sur une branche de fonctionnalité ; installation et empaquetage de bureau non revérifiés.",
+    "limitEn": "The implementation lives on a feature branch; desktop installation and packaging were not revalidated.",
+    "stack": [
+      "Rust",
+      "Tauri",
+      "SQLx",
+      "SQLite"
+    ],
+    "status": "Prototype fonctionnel",
+    "sourceFiles": [
+      "https://github.com/Rudolf-Staline/Expenses-tracker-/blob/53e008dde56227605cd75627eb58adfe3d9d32de/life_manager/crates/expense_manager/src/expense_service.rs",
+      "https://github.com/Rudolf-Staline/Expenses-tracker-/blob/53e008dde56227605cd75627eb58adfe3d9d32de/life_manager/src-tauri/src/commands.rs"
+    ]
+  },
+  {
+    "repo": "Omed-Scripture",
+    "title": "Omed Scripture",
+    "summaryFr": "Lire, annoter et retrouver des textes dans une application web utilisable hors ligne.",
+    "summaryEn": "Reading, annotating and finding texts in an offline-capable web application.",
+    "methodFr": "L’architecture sépare les fournisseurs de textes, le cache des chapitres, les données personnelles Zustand et les sauvegardes Drive. La restauration valide les données et prévoit une copie locale préalable.",
+    "methodEn": "The architecture separates text providers, chapter caching, Zustand personal data and Drive backups. Restore paths validate incoming data and create a local snapshot first.",
+    "limitFr": "Famille comprenant Omed-Bible et une variante dans test. La recette bêta publique laisse à vérifier OAuth réel, installation PWA, hors-ligne et lecteurs d’écran.",
+    "limitEn": "A project family including Omed-Bible and a variant in test. Public beta QA leaves real OAuth, PWA installation, offline behaviour and screen readers for further verification.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Zustand",
+      "PWA"
+    ],
+    "status": "Prototype fonctionnel",
+    "sourceFiles": [
+      "https://github.com/Rudolf-Staline/Omed-Scripture/blob/f7dfa699dff19c87d1aa7c7bae121f0d8a505035/docs/ARCHITECTURE.md",
+      "https://github.com/Rudolf-Staline/Omed-Scripture/blob/f7dfa699dff19c87d1aa7c7bae121f0d8a505035/docs/BETA_QA_RESULTS.md"
+    ]
+  },
+  {
+    "repo": "Base",
+    "title": "BaseKit",
+    "summaryFr": "Séparer le langage visuel et le rendu des interfaces métier.",
+    "summaryEn": "Separating visual foundations from application-specific interfaces.",
+    "methodFr": "Un monorepo réunit tokens, composants, API et moteur déclaratif. Le renderer transforme les arbres UINode en éléments React via un registre et fournit un état de repli pour les composants inconnus.",
+    "methodEn": "A monorepo contains tokens, components, API helpers and a declarative engine. The renderer maps UINode trees to React elements through a registry, with a fallback for unknown components.",
+    "limitFr": "La préparation de publication npm ne prouve pas la publication effective ni une adoption externe. Les composants avancés ont des limites documentées.",
+    "limitEn": "npm publishing preparation does not establish an actual release or external adoption. Advanced components have documented limitations.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "pnpm",
+      "Design tokens"
+    ],
+    "status": "Prototype fonctionnel",
+    "sourceFiles": [
+      "https://github.com/Rudolf-Staline/Base/blob/9ff1e75d1877ce605d4f00ffaea0c8cdeab41317/README.md",
+      "https://github.com/Rudolf-Staline/Base/blob/9ff1e75d1877ce605d4f00ffaea0c8cdeab41317/packages/core/src/render/renderNode.ts"
+    ]
+  },
+  {
+    "repo": "defi",
+    "title": "Défi sportif",
+    "summaryFr": "Créer une petite interaction web autour d’un exercice et d’un chronomètre.",
+    "summaryEn": "Building a small web interaction around an exercise and a timer.",
+    "methodFr": "Une page HTML choisit un exercice dans une liste et gère un compte à rebours au clic.",
+    "methodEn": "A single HTML page selects an exercise from a list and controls a countdown timer.",
+    "limitFr": "Petit exercice d’interface, pas une plateforme sportive ni une application de suivi validée.",
+    "limitEn": "A small interface exercise, not a sports platform or validated tracking application.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "status": "Exercice",
+    "sourceFiles": [
+      "https://github.com/Rudolf-Staline/defi/blob/bc89cca6f036bccd62b9ff43e67ebd264e5ad4f6/index.html"
+    ]
+  },
+  {
+    "repo": "House-Prices-Advanced-Regression-Techniques",
+    "title": "House Prices",
+    "summaryFr": "Comparer des modèles de régression sur les prix immobiliers du défi Kaggle.",
+    "summaryEn": "Comparing regression models on the Kaggle House Prices dataset.",
+    "methodFr": "Variables de surface, d’âge et de qualité, cible log1p, modèles régularisés et boosting. Le rapport documente une RMSE logarithmique locale de 0,126678 pour Lasso en validation croisée à cinq folds.",
+    "methodEn": "Area, age and quality features, a log1p target, regularised models and boosting. The report records a local five-fold cross-validation log RMSE of 0.126678 for Lasso.",
+    "limitFr": "Aucun score Kaggle confirmé. Le prétraitement est réalisé avant la validation croisée et certaines imputations utilisent train et test concaténés : ce score ne démontre pas une évaluation entièrement isolée.",
+    "limitEn": "No confirmed Kaggle score. Preprocessing runs before cross-validation and some imputations use concatenated train and test data: the score is not evidence of fully isolated evaluation.",
+    "stack": [
+      "Python",
+      "pandas",
+      "scikit-learn"
+    ],
+    "status": "Recherche expérimentale",
+    "sourceFiles": [
+      "https://github.com/Rudolf-Staline/House-Prices-Advanced-Regression-Techniques/blob/9dced9e93911ca36f99ac0436440734c08ed5089/projects/kaggle-house-prices/reports/advanced_report.md",
+      "https://github.com/Rudolf-Staline/House-Prices-Advanced-Regression-Techniques/blob/9dced9e93911ca36f99ac0436440734c08ed5089/projects/kaggle-house-prices/src/advanced_model.py"
+    ]
+  }
+]

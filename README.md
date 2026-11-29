@@ -1,64 +1,69 @@
 # Rudolf Hounlete — Portfolio
 
-Portfolio React, TypeScript et Vite, en français et en anglais : parcours à
-Centrale Casablanca, catalogue de 14 projets, résultats de compétitions et CV.
-Site en ligne : <https://rudolf-hounlete-portfolio.vercel.app/>.
+Portfolio multipage français/anglais : 35 études de cas et huit pages de navigation par langue, soit 86 pages statiques, plus une 404. React, TypeScript strict et Vite. Préparé pour Vercel, **non déployé par la refonte**.
 
-## Développement
+## Démarrer
 
-```sh
+Node >= 22.12 (validation locale sous Node 24).
+
+```bash
 npm ci
 npm run dev
 ```
 
-```sh
+```bash
 npm run build
 npm run test:static
-npm run preview
+npm run preview -- --host 127.0.0.1 --port 4173
+# Dans un autre terminal :
+npm run test:browser
+npm run test:runtime
 ```
 
-Le build génère 30 pages HTML dans `dist/` : deux accueils et les 14 études de
-cas dans chaque langue. React hydrate le contenu déjà présent ; les textes,
-schémas et liens restent consultables sans JavaScript. Aucun serveur Node n’est
-nécessaire en production. La configuration Vercel conserve le build Vite.
+Les tests navigateur utilisent Chrome système par défaut (`/usr/bin/google-chrome`). Pour un navigateur Playwright installé :
 
-Les pages `/projets/<slug>/` et `/en/projects/<slug>/` ont leurs propres titre,
-description, image Open Graph, canonical et liens de traduction. Un sitemap,
-un robots.txt et une page 404 sont générés. Les anciens liens `#projet/<id>`
-restent compatibles lorsque JavaScript est actif.
+```bash
+npx playwright install chromium
+export CHROME_PATH="$(node --input-type=module -e 'import {chromium} from "@playwright/test"; console.log(chromium.executablePath())')"
+npm run test:browser
+```
 
-Sharp produit à la compilation des images WebP adaptées à l’affichage. Les
-originaux restent dans `public/`. Les variantes sont générées dans `dist/` et
-ne sont pas versionnées. Le développement utilise directement les originaux.
+Captures : `BASE_URL=http://127.0.0.1:4173 npm run screenshots`. Six largeurs : 320, 390, 768, 1024, 1440 et 1920 px.
 
-## Contenu
+## Modifier le contenu
 
-- `src/App.tsx` : accueil, navigation et études de cas.
-- `src/routes.ts` : routes, traductions et métadonnées.
-- `src/data/english.ts` : textes anglais, avec les mêmes attributions et limites.
-- `src/data/architecture.ts` : source commune des trois schémas FR/EN.
-- `scripts/prerender.mjs` : HTML statique, images, SEO et exports SVG.
-- `scripts/verify-static.mjs` : vérification du catalogue, des routes et des liens.
-- `src/data/` : parcours, compétences, projets et classements.
-- `src/style.css`, `src/positioning.css` et `src/project-gallery.css` : interface,
-  adaptations mobiles ; `src/engineering.css` ajoute les études de cas et les
-  schémas techniques. Les animations respectent la réduction des mouvements.
-- `public/projects/` : captures des prototypes et couvertures des projets.
-- `public/images/portrait.webp` : portrait réel.
-- `public/CV_Rudolf_HOUNLETE.pdf` : CV graphique de trois pages avec photo et
-  les 14 projets.
-- `public/CV_Rudolf_HOUNLETE.docx` : version texte modifiable, avec une mise
-  en page distincte du PDF graphique.
-- `design/cv/` : contenu et scripts de reconstruction des deux versions du CV.
+- `src/data/entries.json` : catalogue canonique bilingue. Ajouter une entrée avec ID stable, domaine, nature, état, sources, contenu FR/EN, rôle et choix technique. Les pages, la recherche et le sitemap sont générés sans autre déclaration de route.
+- `src/data/catalogue.ts` : types, vocabulaires, sélection d'accueil et résultats structurés. Le contrôle statique exige une source, une contribution et des limites dans chaque langue.
+- `src/data/cvs.ts` : registre extensible des versions de CV et de leurs formats. Aucun lien fictif.
+- `src/data/architecture.ts` : trois schémas bilingues. Le build produit les SVG et le composant produit leur version HTML accessible.
+- `src/routes.ts` : routes, slugs historiques, métadonnées et correspondances de langue.
+- `src/App.tsx` : composants de page et rédaction institutionnelle (parcours/contact). Les CV existants sont conservés ; ajouter une version seulement après inspection de son contenu et de son droit de diffusion.
+- `src/atelier.css` : système de design, responsive, impression et réduction du mouvement.
+- `scripts/prerender.mjs` : génération statique, médias responsives, métadonnées, sitemap, robots et suppression des anciens médias inutilisés du livrable.
 
-Les couvertures dans `public/projects/generated/` sont des images conceptuelles
-générées ; elles ne constituent pas des captures de réalisation. Les captures
-de RiskSim, PediAppend et Dossier Jaune illustrent les prototypes correspondants.
-Les contributions au moteur de RiskSim et à son interface restent distinguées.
+Les anciens fichiers de contenu/CSS et visuels restent dans Git comme archives. Ils ne sont plus les sources du catalogue : **ne pas modifier `projects.ts`, `english.ts`, `pitches.ts` ou `work.ts` pour mettre à jour une fiche**. `work.ts` fournit encore un type uniquement. Les anciens assets générés et les anciennes pages de démonstration ne sont pas copiés dans le livrable final.
 
-Les schémas RiskSim, Autonomous AutoML et PediAppend décrivent le fonctionnement
-documenté des projets et sont téléchargeables en SVG dans les deux langues.
-AlphaLab, ReverseFlow et les applications précédemment exclues ne sont pas
-présentés comme des réalisations. Le téléchargement du CV reste en français.
+## Règles éditoriales
 
-La version Sites précédente est distincte de cette version GitHub/Vercel.
+Une source accessible ne suffit pas à établir une performance. Distinguer résultat documenté, résultat reproduit, score local, validation croisée, holdout et classement. Les classements du brief sont déclaratifs faute de preuve nominative. Les contributions collectives et limites cliniques/méthodologiques restent explicites. Ne jamais ajouter d'audio de compétition, de données client, de secret ou de matériau de dépôt privé sans autorisation.
+
+Le dossier maître a été consulté après son ajout à la racine du dépôt. Le fichier source est réservé au travail interne. Ondine et les matériaux industriels de fabrication additive ne sont pas publiés. Les sujets non confirmés restent dans le registre, pas dans des études fictives.
+
+## Livrables et vérifications
+
+- [Inventaire consolidé](docs/refonte/inventaire.md)
+- [Audit scientifique public](docs/audit-public-science.md)
+- [Audit local](docs/refonte/audit-local.md)
+- [Registre des informations manquantes](docs/refonte/registre-verification.md)
+- [Conception et références](docs/refonte/conception.md)
+- [Système de design](docs/refonte/design-system.md)
+- [Rapport de validation](docs/refonte/validation.md)
+- `screenshots/final/` : captures du livrable final.
+
+## Conservation et déploiement
+
+Ancien état : commit `575c930`, branche `archive/pre-refonte-2026-11-29`. Nouvelle version : `portfolio-redesign`. `.gitignore` modifié par l'utilisateur avant la mission a été conservé. Pour consulter l'ancien site sans altérer la refonte : `git worktree add ../Portfolio-ancien archive/pre-refonte-2026-11-29`.
+
+Vercel : configuration existante conservée, build `npm run build`, sortie `dist`, URLs avec slash final. Aucun serveur applicatif requis. Les pages de contenu sont lisibles sans JavaScript ; recherche, filtres, copie et démonstration sont des améliorations interactives. Les anciens fragments de navigation et `#projet/<id>` redirigent avec JavaScript ; les anciennes URLs d'études sont conservées.
+
+Avant publication : relire le registre, vérifier le domaine canonique et obtenir l'autorisation de Rudolf. La CI vérifie le build et les tests ; elle ne déploie rien.

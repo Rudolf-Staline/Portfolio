@@ -1,0 +1,2441 @@
+[
+  {
+    "id": "risksim",
+    "domain": "finance",
+    "nature": "professional",
+    "status": "delivered",
+    "fr": {
+      "id": "risksim",
+      "title": "RiskSim",
+      "group": "Logiciel",
+      "context": "Stage · CHOUBEL CONSULTING",
+      "period": "Juil. - août 2026",
+      "summary": "Transformer un registre de risques en scénarios de coûts que l’on peut comparer et expliquer.",
+      "problem": "Laisser l’utilisateur modifier ses hypothèses, relancer la simulation et comparer des scénarios, à partir d’un registre de risques Excel.",
+      "result": "Une application Windows qui fonctionne en local : import et export Excel, édition des hypothèses, simulation et comparaison de scénarios.",
+      "method": "Simulation Monte Carlo (Python, NumPy) avec corrélations entre risques, percentiles et analyse de sensibilité ; interface React et TypeScript reliée au moteur.",
+      "paragraphs": [
+        "RiskSim est un outil de simulation des coûts de projet, développé en binôme avec Daniel Awaga pendant le stage au service informatique de CHOUBEL CONSULTING à Casablanca, du 15 juillet au 28 août 2026. Il sert à évaluer le risque de dépasser un budget, notamment dans des études de faisabilité immobilière. Un registre peut contenir des risques rares mais coûteux, des aléas fréquents et des risques qui évoluent ensemble : la réserve à prévoir dépend de leur combinaison.",
+        "À partir d’un registre Excel, le moteur Python simule de nombreux scénarios de coûts. L’utilisateur choisit les distributions, renseigne les corrélations entre risques, et obtient les percentiles P50, P80 et P90, la probabilité de dépasser le budget et le classement des risques qui pèsent le plus sur le résultat. Modifier une hypothèse et relancer le calcul montre tout de suite son effet.",
+        "Daniel a porté le moteur de calcul. Ma contribution couvre le registre Excel, les visualisations des résultats, l’analyse de sensibilité, l’interface, ainsi que la distribution Windows et la documentation de prise en main. J’ai proposé de remplacer le prototype Streamlit par une interface React et TypeScript ; le tuteur a retenu cette proposition.",
+        "Une règle de fonctionnement a compté : une matrice de corrélation invalide est refusée au lieu d’être corrigée en silence, pour que les hypothèses de l’utilisateur restent les siennes. Le périmètre porte sur les coûts ; la dimension des délais est reportée à une version suivante."
+      ],
+      "stack": [
+        "Python",
+        "NumPy",
+        "React",
+        "TypeScript",
+        "Monte Carlo"
+      ],
+      "code": null,
+      "note": "Les captures montrent la version S5 sur un scénario de démonstration. L’outil a été vérifié sur des cas synthétiques ; aucun dossier client réel n’a été utilisé."
+    },
+    "en": {
+      "id": "risksim",
+      "title": "RiskSim",
+      "group": "Software",
+      "context": "Internship at CHOUBEL CONSULTING",
+      "period": "July - August 2026",
+      "summary": "Turn a risk register into cost scenarios that can be compared and explained.",
+      "problem": "Let users revise assumptions, rerun a simulation and compare cost scenarios from an Excel risk register.",
+      "result": "A local Windows application with Excel import and export, simulation and scenario comparison.",
+      "method": "Monte Carlo simulation in Python and NumPy, correlated risks, percentiles and sensitivity analysis, connected to a React and TypeScript interface.",
+      "paragraphs": [
+        "RiskSim estimates the risk of a project exceeding its budget. I built it with Daniel Awaga during my internship at CHOUBEL CONSULTING in Casablanca, from 15 July to 28 August 2026. Rare, expensive events and frequent, correlated risks require more than a flat contingency percentage.",
+        "The Python engine reads an Excel risk register and simulates cost scenarios. Users choose distributions, enter correlations and inspect P50, P80 and P90, the probability of exceeding the budget and the risks driving the result.",
+        "Daniel led the calculation engine. I handled the Excel register, visualisations, sensitivity analysis, interface, Windows packaging and user documentation. I proposed the move from Streamlit to React and TypeScript, which our supervisor approved.",
+        "Invalid correlation matrices are rejected rather than silently adjusted. The implemented scope covers costs; schedule risk was deferred."
+      ],
+      "stack": [
+        "Python",
+        "NumPy",
+        "React",
+        "TypeScript",
+        "Monte Carlo"
+      ],
+      "code": null,
+      "note": "Verified on synthetic cases. No real client files were used. Screenshots show a demonstration scenario."
+    },
+    "sources": [
+      {
+        "label": "CV · Rudolf Hounlete",
+        "kind": "author"
+      }
+    ],
+    "role": {
+      "fr": "Développement en binôme. J’ai pris en charge le registre Excel, les visualisations, l’analyse de sensibilité, l’interface et la distribution Windows. Daniel Awaga a porté le moteur de calcul.",
+      "en": "Built in a pair. I owned the Excel register, visualisations, sensitivity analysis, interface and Windows distribution. Daniel Awaga led the calculation engine."
+    },
+    "decision": {
+      "fr": "J’ai proposé le passage de Streamlit à React et TypeScript, retenu par le tuteur, pour faire évoluer l’interface autour du travail de l’utilisateur.",
+      "en": "I proposed replacing Streamlit with React and TypeScript to organise the interface around the user’s workflow. Our supervisor approved the change."
+    }
+  },
+  {
+    "id": "financial-stress",
+    "domain": "finance",
+    "nature": "competition",
+    "status": "research",
+    "fr": {
+      "id": "financial-stress",
+      "title": "Stress financier",
+      "group": "Machine learning",
+      "context": "Financial Stress Prediction Challenge",
+      "period": "2026",
+      "summary": "Représenter six mois de transactions pour prédire le stress financier.",
+      "problem": "Représenter l’évolution mensuelle des transactions sans perdre l’information que les totaux écrasent.",
+      "result": "EXP005 : ROC AUC 0,88514 ± 0,00757 en validation croisée ; 0,88271 sur le jeu séparé. Le rang privé 4e/262 est déclaré par l’auteur.",
+      "method": "Comparer des représentations mensuelles et leurs ablations sur un même protocole, en séparant validation croisée et jeu de validation.",
+      "paragraphs": [
+        "Deux historiques peuvent avoir le même total et des trajectoires mensuelles opposées. L’expérience EXP005 construit 257 variables à partir de 182 variables originales, notamment des représentations mensuelles et des tendances.",
+        "Un jeu de validation est séparé avant la validation croisée stratifiée à cinq plis sur l’entraînement. EXP005 utilise des paramètres LightGBM fixés ; l’usage d’Optuna appartient au travail exploratoire plus large et ne décrit pas un réglage imbriqué dans cette expérience.",
+        "L’ablation EXP007 retire 12 variables et en conserve 245. L’AUC CV passe de 0,88514 à 0,88487, et l’AUC du jeu séparé de 0,88271 à 0,88210. La simplification n’apporte donc pas d’amélioration mesurée : conserver cette comparaison est aussi utile que conserver le meilleur score."
+      ],
+      "stack": [
+        "Python",
+        "LightGBM",
+        "Optuna",
+        "Classification"
+      ],
+      "code": "https://github.com/Rudolf-Staline/financial-stress-prediction",
+      "note": "Métriques enregistrées, non reproduites lors de cet audit. Le classement privé n’a pas été vérifié nominativement."
+    },
+    "en": {
+      "id": "financial-stress",
+      "title": "Financial Stress Prediction",
+      "group": "Machine learning",
+      "context": "Zindi Financial Stress Prediction Challenge",
+      "period": "2026",
+      "summary": "Representing six months of transactions to predict financial stress.",
+      "problem": "Represent how transactions evolve month by month without losing the information hidden by totals.",
+      "result": "EXP005: cross-validation ROC AUC 0.88514 ± 0.00757; separate holdout 0.88271. The author reports 4th/262 on the private leaderboard.",
+      "method": "Compare monthly representations and feature ablations under the same protocol, keeping cross-validation separate from the holdout.",
+      "paragraphs": [
+        "Two histories can have the same total and opposite monthly trajectories. EXP005 constructs 257 features from 182 original variables, including monthly representations and trends.",
+        "A holdout is separated before stratified five-fold cross-validation on the training partition. EXP005 uses fixed LightGBM parameters; Optuna belongs to the broader exploratory work and does not imply nested tuning in this experiment.",
+        "EXP007 removes 12 features, retaining 245. CV AUC changes from 0.88514 to 0.88487 and holdout AUC from 0.88271 to 0.88210. The simplification shows no measured improvement. Keeping this comparison is as useful as retaining the best score."
+      ],
+      "stack": [
+        "Python",
+        "LightGBM",
+        "Optuna",
+        "Classification"
+      ],
+      "code": "https://github.com/Rudolf-Staline/financial-stress-prediction",
+      "note": "Recorded metrics, not reproduced in this audit. The leaderboard position has not been independently matched to a named profile."
+    },
+    "sources": [
+      {
+        "label": "EXP005 · implementation",
+        "href": "https://github.com/Rudolf-Staline/financial-stress-prediction/blob/main/EXP005.py",
+        "kind": "public"
+      },
+      {
+        "label": "EXP005 · metrics",
+        "href": "https://github.com/Rudolf-Staline/financial-stress-prediction/blob/main/EXP005_metadata.json",
+        "kind": "public"
+      },
+      {
+        "label": "EXP007 · ablation",
+        "href": "https://github.com/Rudolf-Staline/financial-stress-prediction/blob/main/EXP007_metadata.json",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Construction de variables mensuelles et d’agrégats, comparaison des expériences, sélection de variables et réglage de LightGBM avec Optuna.",
+      "en": "Monthly feature engineering, experiment comparison, feature selection and LightGBM tuning with Optuna."
+    },
+    "decision": {
+      "fr": "Représenter la trajectoire des transactions, puis mesurer l’apport de chaque changement de variables avec une validation séparée.",
+      "en": "Represent the transaction trajectory, then test each feature change against a separate validation set."
+    }
+  },
+  {
+    "id": "dossier-jaune",
+    "domain": "software",
+    "nature": "academic",
+    "status": "ongoing",
+    "fr": {
+      "id": "dossier-jaune",
+      "title": "Dossier Jaune",
+      "group": "Logiciel",
+      "context": "Projet d’innovation · Centrale Casablanca",
+      "period": "2026",
+      "summary": "Donner aux équipes textiles et à leurs clients un espace commun pour suivre les pièces d’une commande.",
+      "problem": "Les pièces d’une commande textile circulent entre équipes et clients, avec des accès et des versions à maîtriser.",
+      "result": "Un prototype avec dossiers par commande, espace client, droits par sous-dossier et annotations PDF versionnées.",
+      "method": "Le code sépare accès, versions, recherche et circuits de validation. La recherche utilise FTS5 sous SQLite et tsvector/GIN sous PostgreSQL ; les droits sont appliqués avant restitution.",
+      "paragraphs": [
+        "Dans une commande textile, les documents circulent entre plusieurs intervenants. Le projet Dossier Jaune rassemble les pièces d’une commande dans un dossier commun, organisé en sous-dossiers métier.",
+        "Le prototype prévoit un espace interne et un espace client. Chaque utilisateur accède aux documents selon ses droits. Un lecteur PDF permet d’annoter un fichier et de sauvegarder une nouvelle version.",
+        "Je développe la plateforme et fais évoluer son ergonomie au fil des échanges du projet d’innovation. Le périmètre continue de s’affiner avec les retours du terrain."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "JavaScript"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Framatex",
+      "note": "Prototype d’innovation en cours. La recette métier est préparée, mais aucune validation par les collaborateurs n’est attestée dans le protocole public ; aucun gain industriel mesuré."
+    },
+    "en": {
+      "id": "dossier-jaune",
+      "title": "Dossier Jaune",
+      "group": "Software",
+      "context": "Innovation project at Centrale Casablanca",
+      "period": "2026",
+      "summary": "Give textile teams and their clients a shared space for the documents behind an order.",
+      "problem": "Textile order documents move between teams and clients, requiring control over access and versions.",
+      "result": "A prototype with one dossier per order, client access, permissions by subfolder and versioned PDF annotations.",
+      "method": "Access control, versioning, search and approval workflows are separate modules. Search uses SQLite FTS5 or PostgreSQL tsvector/GIN, with permissions checked before returning documents.",
+      "paragraphs": [
+        "Textile order documents pass between several teams and clients. Dossier Jaune brings them into a common dossier organised by business subfolder.",
+        "The prototype includes internal and client spaces, permissions by subfolder and a PDF viewer that saves annotations as a new version.",
+        "I develop the platform and revise its workflows from feedback gathered during the innovation project. A dossier can be created progressively before all order information is available."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "JavaScript"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Framatex",
+      "note": "An ongoing innovation prototype. The public acceptance protocol is prepared but does not attest to staff validation or measured industrial benefits."
+    },
+    "sources": [
+      {
+        "label": "VERSION_0.20.md",
+        "href": "https://github.com/Rudolf-Staline/Framatex/blob/c727a5aaadccde6946ec910362fb11ed59367c9f/VERSION_0.20.md",
+        "kind": "public"
+      },
+      {
+        "label": "document_search.py",
+        "href": "https://github.com/Rudolf-Staline/Framatex/blob/c727a5aaadccde6946ec910362fb11ed59367c9f/app/document_search.py",
+        "kind": "public"
+      },
+      {
+        "label": "RECETTE_PILOTE.md",
+        "href": "https://github.com/Rudolf-Staline/Framatex/blob/c727a5aaadccde6946ec910362fb11ed59367c9f/RECETTE_PILOTE.md",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement de la plateforme dans le cadre du projet d’innovation, traduction des besoins en parcours et évolution de l’ergonomie au fil des retours.",
+      "en": "Platform development, translation of requirements into workflows and iterative interface changes based on feedback."
+    },
+    "decision": {
+      "fr": "Un dossier par commande, une création progressive et des droits par sous-dossier : l’organisation de l’outil suit celle du travail.",
+      "en": "One dossier per order, progressive creation and permissions by subfolder mirror the way the work is organised."
+    }
+  },
+  {
+    "id": "automl",
+    "domain": "software",
+    "nature": "personal",
+    "status": "prototype",
+    "fr": {
+      "id": "automl",
+      "title": "Autonomous AutoML",
+      "group": "Logiciel",
+      "context": "Projet individuel · Build Week",
+      "period": "2026",
+      "summary": "Passer d’un CSV à un modèle évalué et à un rapport, avec contrôle des fuites de données et reprise des expériences.",
+      "problem": "Un score peut être trop beau pour être vrai si une variable révèle la cible ou si le prétraitement voit les données de validation.",
+      "result": "393 tests au jalon Build Week ; 451 tests déclarés dans le journal actuel. CLI, essais reprenables et rapport HTML.",
+      "method": "Python, scikit-learn et Optuna ; SQLite pour le suivi des essais ; empreintes de fichiers et relecture des prédictions pour contrôler les exports.",
+      "paragraphs": [
+        "Autonomous AutoML est un outil en ligne de commande. Il prend un fichier CSV et une cible, entraîne des modèles de classification ou de régression, puis exporte le pipeline retenu, les prédictions et un rapport HTML autonome. Ce projet individuel a été réalisé pendant la Build Week.",
+        "L’outil vise des scores crédibles. Les prétraitements sont ajustés dans chaque fold, de sorte que les données de validation n’influencent jamais l’entraînement, et il signale les variables qui copient la cible, les identifiants suspects et les informations qui n’existent qu’après le résultat. Optuna explore les modèles dans un budget fixé.",
+        "Chaque essai, réussi ou non, est enregistré dans SQLite. Une expérience interrompue reprend où elle s’est arrêtée, et les fichiers exportés sont contrôlés par empreinte avant que les prédictions ne soient relues.",
+        "Le jalon Build Week documentait 393 tests et trois démonstrations. Le journal actuel en déclare 451. Ces nombres ne constituent pas une exécution de tests réalisée pendant cette refonte. Codex a servi d’assistant au développement à partir de mes spécifications."
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "Optuna",
+        "SQLite",
+        "Pytest"
+      ],
+      "code": "https://github.com/Rudolf-Staline/autonomous-automl",
+      "note": "Tests documentés dans le dépôt, non réexécutés pendant la refonte. Le certificat généré par l’outil n’est pas une certification externe."
+    },
+    "en": {
+      "id": "automl",
+      "title": "Autonomous AutoML",
+      "group": "Software",
+      "context": "Individual Build Week project",
+      "period": "2026",
+      "summary": "Take a CSV to an evaluated model and report, with leakage checks and resumable experiments.",
+      "problem": "Prevent inflated scores caused by target leakage or preprocessing that sees validation data.",
+      "result": "393 tests at the Build Week milestone; 451 reported in the current development log. CLI, resumable trials and HTML reporting.",
+      "method": "Python, scikit-learn and Optuna, SQLite trial tracking, file hashes and prediction readback checks.",
+      "paragraphs": [
+        "Autonomous AutoML takes a CSV and target, trains classification or regression models and exports a fitted pipeline, predictions and a standalone HTML report.",
+        "Preprocessing is fitted inside each fold. Checks flag target copies, suspicious identifiers and information only available after the outcome. Optuna explores candidates within a fixed budget.",
+        "SQLite records successful and failed trials so interrupted experiments can resume. File hashes and prediction readback checks verify exported artefacts.",
+        "The Build Week milestone documented 393 tests and three demonstrations; the current log reports 451. These counts were not rerun during the redesign. I defined the specifications and used Codex as a development assistant."
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "Optuna",
+        "SQLite",
+        "Pytest"
+      ],
+      "code": "https://github.com/Rudolf-Staline/autonomous-automl",
+      "note": "Test counts are documented, not rerun for this portfolio. The tool’s certificate is not an external certification."
+    },
+    "sources": [
+      {
+        "label": "Implementation status",
+        "href": "https://github.com/Rudolf-Staline/autonomous-automl/blob/main/IMPLEMENTATION_STATUS.md",
+        "kind": "public"
+      },
+      {
+        "label": "Fold evaluation",
+        "href": "https://github.com/Rudolf-Staline/autonomous-automl/blob/main/src/autonomous_automl/evaluation/evaluator.py",
+        "kind": "public"
+      },
+      {
+        "label": "Codex collaboration",
+        "href": "https://github.com/Rudolf-Staline/autonomous-automl/blob/main/docs/CODEX_COLLABORATION.md",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Projet individuel : spécifications, pipeline tabulaire, suivi des essais et contrôles des exports, avec Codex comme assistant au développement.",
+      "en": "Individual project: specifications, tabular pipeline, trial tracking and export checks, with Codex assisting development."
+    },
+    "decision": {
+      "fr": "Ajuster les prétraitements dans chaque fold et conserver aussi les essais qui échouent. La fiabilité de l’évaluation passe avant la course au score.",
+      "en": "Fit preprocessing inside each fold and preserve failed trials as well as successful ones."
+    }
+  },
+  {
+    "id": "neurogolf",
+    "domain": "data",
+    "nature": "competition",
+    "status": "research",
+    "fr": {
+      "id": "neurogolf",
+      "title": "NeuroGolf",
+      "group": "Machine learning",
+      "context": "Kaggle · NeuroGolf Championship",
+      "period": "2026",
+      "summary": "Construire des graphes ONNX pour des transformations de grilles sous contrainte de taille.",
+      "result": "400 artefacts ONNX présents dans le dépôt. Bronze et 220e/2 963 équipes déclarés par l’auteur.",
+      "method": "Graphes ONNX de logique pure, sans poids entraînables, pour des transformations de grilles ARC-AGI sous contrainte de taille.",
+      "paragraphs": [
+        "Encoder le raisonnement sur des grilles dans des graphes ONNX compacts. Bronze Kaggle, parmi 2 963 équipes.",
+        "Graphes ONNX de logique pure, sans poids entraînables, pour des transformations de grilles ARC-AGI sous contrainte de taille.",
+        "400 artefacts ONNX présents dans le dépôt. Bronze et 220e/2 963 équipes déclarés par l’auteur."
+      ],
+      "stack": [
+        "ONNX",
+        "ARC-AGI",
+        "Raisonnement visuel"
+      ],
+      "code": "https://github.com/Rudolf-Staline/neurogolf",
+      "note": "La présence des graphes ne prouve ni leur score ni leur validité. Le classement doit être relié à une preuve nominative."
+    },
+    "en": {
+      "id": "neurogolf",
+      "title": "NeuroGolf",
+      "group": "Machine learning",
+      "context": "Kaggle NeuroGolf Championship",
+      "period": "2026",
+      "summary": "Building ONNX graphs for grid transformations under a size constraint.",
+      "result": "400 ONNX artefacts in the repository. The author reports bronze and 220th/2,963 teams.",
+      "method": "Pure-logic ONNX graphs with no trainable weights, encoding ARC-AGI grid transformations under a size constraint.",
+      "paragraphs": [
+        "Encode visual reasoning in compact ONNX graphs. Kaggle bronze among 2,963 teams.",
+        "Pure-logic ONNX graphs with no trainable weights, encoding ARC-AGI grid transformations under a size constraint.",
+        "400 ONNX artefacts in the repository. The author reports bronze and 220th/2,963 teams."
+      ],
+      "stack": [
+        "ONNX",
+        "ARC-AGI",
+        "Visual reasoning"
+      ],
+      "code": "https://github.com/Rudolf-Staline/neurogolf",
+      "note": "The presence of graphs does not establish validity or score. A named leaderboard record is still needed."
+    },
+    "sources": [
+      {
+        "label": "ONNX artefacts",
+        "href": "https://github.com/Rudolf-Staline/neurogolf",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Construction de graphes ONNX de logique pure pour les transformations de grilles ARC-AGI.",
+      "en": "Construction of pure-logic ONNX graphs for ARC-AGI grid transformations."
+    },
+    "decision": {
+      "fr": "Encoder directement les règles sans poids entraînables, dans une compétition où la taille de la solution fait partie du score.",
+      "en": "Encode the rules directly without trainable weights while optimising solution size."
+    }
+  },
+  {
+    "id": "credit",
+    "domain": "finance",
+    "nature": "competition",
+    "status": "research",
+    "fr": {
+      "id": "credit",
+      "title": "African Credit Scoring",
+      "group": "Machine learning",
+      "context": "Zindi · African Credit Scoring",
+      "period": "2026",
+      "summary": "Modélisation du risque de crédit dans une compétition Zindi.",
+      "result": "2e sur 77, classement déclaré par l’auteur et repris dans son CV.",
+      "method": "Modélisation du risque de crédit pour la compétition African Credit Scoring sur Zindi.",
+      "paragraphs": [
+        "Modélisation du risque de crédit dans une compétition Zindi.",
+        "Modélisation du risque de crédit pour la compétition African Credit Scoring sur Zindi.",
+        "2e sur 77, classement déclaré par l’auteur et repris dans son CV."
+      ],
+      "stack": [
+        "Machine learning",
+        "Risque de crédit"
+      ],
+      "code": null,
+      "note": "Code, protocole et preuve nominative du classement non disponibles dans les sources vérifiées."
+    },
+    "en": {
+      "id": "credit",
+      "title": "African Credit Scoring",
+      "group": "Machine learning",
+      "context": "Zindi African Credit Scoring",
+      "period": "2026",
+      "summary": "Credit risk modelling for a Zindi competition.",
+      "result": "2nd out of 77, reported by the author and recorded in his CV.",
+      "method": "Credit risk prediction for the African Credit Scoring competition.",
+      "paragraphs": [
+        "Credit risk modelling for a Zindi competition.",
+        "Credit risk prediction for the African Credit Scoring competition.",
+        "2nd out of 77, reported by the author and recorded in his CV."
+      ],
+      "stack": [
+        "Machine learning",
+        "Credit risk"
+      ],
+      "code": null,
+      "note": "Code, protocol and a named leaderboard record were not available in the verified sources."
+    },
+    "sources": [
+      {
+        "label": "CV · Rudolf Hounlete",
+        "kind": "author"
+      }
+    ],
+    "role": {
+      "fr": "Participation à la compétition African Credit Scoring et construction d’une solution de prédiction du risque.",
+      "en": "Competition participation and construction of a credit risk prediction solution."
+    },
+    "decision": {
+      "fr": "Le code de cette participation n’est pas public ; le résultat présenté ici est le classement obtenu.",
+      "en": "The implementation is not public; this case reports the achieved rank without inventing methodological details."
+    }
+  },
+  {
+    "id": "geoai",
+    "domain": "data",
+    "nature": "competition",
+    "status": "research",
+    "fr": {
+      "id": "geoai",
+      "title": "GeoAI Aquaculture",
+      "group": "Machine learning",
+      "context": "GeoAI Aquaculture Pond Identification Challenge",
+      "period": "2026",
+      "summary": "Identifier des bassins aquacoles à partir de séries satellitaires incomplètes.",
+      "problem": "Douze mois d’observations à l’entraînement, mais seulement quatre à six mois radar consécutifs au test, avec des lacunes optiques en plus.",
+      "result": "Mélange LightGBM/GRU 50/50 : F1 OOF 0,981493 et AUC OOF 0,997225 documentés. Bronze déclaré par l’auteur.",
+      "method": "1 821 observations, séparation avant fenêtrage, 5 plis × 3 répétitions ; LightGBM à 688 variables et GRU de 26 329 paramètres.",
+      "paragraphs": [
+        "Les observations originales sont réparties entre les plis avant la génération des fenêtres. Cette décision évite qu’une même série, vue sous deux fenêtres différentes, se retrouve à la fois dans l’entraînement et dans la validation.",
+        "La livraison documentée retient un mélange à parts égales entre LightGBM et un GRU masqué. Le mélange 45/55 a une moyenne légèrement supérieure, mais le choix 50/50 suit une règle de robustesse et de simplicité ; il ne s’agit pas seulement de prendre le maximum observé.",
+        "La calibration a été étudiée puis écartée : elle améliore certains indicateurs probabilistes tout en dégradant les critères retenus. La préparation finale décrit 14 568 vues, 344 itérations LightGBM et 20 époques GRU. Ce journal de livraison ne prouve pas à lui seul quel fichier a été soumis au classement."
+      ],
+      "stack": [
+        "Python",
+        "LightGBM",
+        "PyTorch",
+        "GRU",
+        "Sentinel-1 / 2"
+      ],
+      "code": "https://github.com/Rudolf-Staline/GeoAi",
+      "note": "Les scores OOF sont locaux. La livraison finale est documentée, mais son lien avec la soumission médaillée reste à établir."
+    },
+    "en": {
+      "id": "geoai",
+      "title": "GeoAI Aquaculture",
+      "group": "Machine learning",
+      "context": "Zindi GeoAI Aquaculture Pond Identification",
+      "period": "2026",
+      "summary": "Identifying aquaculture ponds from incomplete satellite time series.",
+      "problem": "Training covers twelve months, while the test set provides only four to six consecutive months of radar data and has additional gaps in optical observations.",
+      "result": "Documented 50/50 LightGBM/GRU blend: OOF F1 0.981493 and OOF AUC 0.997225. Bronze medal reported by the author.",
+      "method": "1,821 original observations, split before window generation, 5 folds × 3 repeats; 688-feature LightGBM and a 26,329-parameter GRU.",
+      "paragraphs": [
+        "Original observations are assigned to folds before windows are generated. This prevents two windows from the same series from appearing on opposite sides of the training-validation boundary.",
+        "The documented delivery uses equal weights for LightGBM and a masked GRU. A 45/55 blend has a slightly higher mean, but the 50/50 choice follows a robustness and simplicity rule rather than simply selecting the observed maximum.",
+        "Calibration was investigated and rejected: it improved some probabilistic indicators while reducing the selected criteria. Final preparation documents 14,568 views, 344 LightGBM iterations and 20 GRU epochs. The delivery log alone does not prove which file was submitted to the leaderboard."
+      ],
+      "stack": [
+        "Python",
+        "LightGBM",
+        "PyTorch",
+        "GRU",
+        "Sentinel-1 / 2"
+      ],
+      "code": "https://github.com/Rudolf-Staline/GeoAi",
+      "note": "OOF scores are local. Final delivery is documented, but its connection to the medal-winning submission remains unverified."
+    },
+    "sources": [
+      {
+        "label": "Final delivery",
+        "href": "https://github.com/Rudolf-Staline/GeoAi/blob/main/docs/FINAL_DELIVERY.md",
+        "kind": "public"
+      },
+      {
+        "label": "Fold construction",
+        "href": "https://github.com/Rudolf-Staline/GeoAi/blob/main/src/geoai_aquaculture/validation/folds.py",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Préparation des séries Sentinel, protocole de validation et comparaison de modèles de gradient boosting avec un GRU compact.",
+      "en": "Sentinel time-series preparation, validation protocol and comparison of gradient boosting with a compact GRU."
+    },
+    "decision": {
+      "fr": "Reproduire les mois manquants dans la validation pour mesurer les modèles dans des conditions proches de celles du test.",
+      "en": "Mask missing months during validation to approximate the actual test conditions."
+    }
+  },
+  {
+    "id": "waxal",
+    "domain": "data",
+    "nature": "competition",
+    "status": "research",
+    "fr": {
+      "id": "waxal",
+      "title": "WAXAL ASR",
+      "group": "Machine learning",
+      "context": "Google WAXAL ASR Challenge",
+      "period": "2026",
+      "summary": "Comparer et assembler des systèmes de reconnaissance vocale pour trois langues africaines.",
+      "problem": "Séparer les locuteurs entre entraînement et validation, et distinguer une erreur de reconnaissance d’un échec technique ou d’une sortie vide.",
+      "result": "Le rapport local décrit un assemblage Sunbird/MMS par langue. Bronze déclaré par l’auteur ; aucun score présenté comme revérifié ici.",
+      "method": "Le rapport consolidé distingue socle CTC, architecture modulaire de post-correction et routage par langue.",
+      "paragraphs": [
+        "Séparer les locuteurs entre entraînement et validation, et distinguer une erreur de reconnaissance d’un échec technique ou d’une sortie vide.",
+        "Le rapport consolidé distingue socle CTC, architecture modulaire de post-correction et routage par langue.",
+        "Le rapport local décrit un assemblage Sunbird/MMS par langue. Bronze déclaré par l’auteur ; aucun score présenté comme revérifié ici."
+      ],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "CTC",
+        "MMS",
+        "Traitement audio"
+      ],
+      "code": null,
+      "note": "Le dépôt public waxal concerne une autre variante wolof. La concordance acoustique de la variante modulaire n’a pas atteint une validation complète."
+    },
+    "en": {
+      "id": "waxal",
+      "title": "WAXAL ASR",
+      "group": "Machine learning",
+      "context": "Google WAXAL ASR Challenge on Zindi",
+      "period": "2026",
+      "summary": "Comparing and combining speech recognition systems for three African languages.",
+      "problem": "Keep speakers separate between training and validation, and distinguish recognition errors from technical failures or empty outputs.",
+      "result": "The local report describes a language-specific Sunbird/MMS ensemble. Bronze reported by the author; no score is claimed as independently reverified here.",
+      "method": "The consolidated report separates a CTC foundation, modular post-correction and language-specific routing.",
+      "paragraphs": [
+        "Séparer les locuteurs entre entraînement et validation, et distinguer une erreur de reconnaissance d’un échec technique ou d’une sortie vide.",
+        "The consolidated report separates a CTC foundation, modular post-correction and language-specific routing.",
+        "The local report describes a language-specific Sunbird/MMS ensemble. Bronze reported by the author; no score is claimed as independently reverified here."
+      ],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "CTC",
+        "MMS",
+        "Audio processing"
+      ],
+      "code": null,
+      "note": "The public waxal repository is a different Wolof variant. Acoustic consistency in the modular variant did not reach full validation."
+    },
+    "sources": [
+      {
+        "label": "Rapport technique consolidé WAXAL · juillet–août 2026",
+        "kind": "document"
+      }
+    ],
+    "role": {
+      "fr": "Préparation audio, chaîne d’entraînement CTC et évaluation des erreurs par langue ; audit des prédictions historiques.",
+      "en": "Audio preparation, CTC training pipeline, per-language evaluation and historical prediction auditing."
+    },
+    "decision": {
+      "fr": "Séparer les locuteurs entre entraînement et validation pour évaluer la reconnaissance sur des voix inconnues.",
+      "en": "Keep speakers disjoint between training and validation to assess recognition on unfamiliar voices."
+    }
+  },
+  {
+    "id": "01",
+    "domain": "data",
+    "nature": "academic",
+    "status": "prototype",
+    "fr": {
+      "id": "01",
+      "title": "PediAppend",
+      "group": "Machine learning",
+      "context": "Coding Week · Centrale Casablanca",
+      "period": "2026",
+      "summary": "Associer classification et explications SHAP dans un prototype académique consacré à l’appendicite pédiatrique.",
+      "problem": "Préparer les données, comparer des classifieurs en privilégiant le rappel, et expliquer la contribution de chaque variable.",
+      "result": "Un prototype web qui associe prédiction et explications, avec tests automatisés et graphiques d’évaluation.",
+      "method": "Préparation des données, comparaison de quatre classifieurs (SVM, Random Forest, LightGBM, CatBoost), explications SHAP, interface Flask.",
+      "paragraphs": [
+        "PediAppend est un projet de la Coding Week de Centrale Casablanca. À partir du jeu de données de Regensburg (782 patients et 53 variables brutes issues d’observations cliniques, biologiques et échographiques), il prédit une appendicite pédiatrique et explique ses prédictions.",
+        "Le projet couvre la préparation des données et la comparaison de quatre familles de classifieurs : SVM, Random Forest, LightGBM et CatBoost. Le rappel est l’indicateur suivi de près : dans ce contexte, manquer un cas n’a pas le même poids que signaler un cas à tort.",
+        "Les analyses SHAP montrent quelles variables pèsent dans le modèle, notamment les observations échographiques, le diamètre de l’appendice et les marqueurs biologiques.",
+        "Le prototype Flask permet de saisir les observations d’un patient et d’afficher la prédiction avec ses explications. Le dépôt contient le code, les tests automatisés et les graphiques d’évaluation. Il s’agit d’un projet académique : aucune validation clinique n’a été menée et l’outil n’est pas destiné aux soins."
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "SHAP",
+        "Flask",
+        "Pytest"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Coding-week-project",
+      "note": "Prototype académique sans validation clinique. Le nettoyage apprend certaines transformations avant le split : le protocole doit être repris dans chaque partition avant de conclure sur la généralisation."
+    },
+    "en": {
+      "id": "01",
+      "title": "PediAppend",
+      "group": "Machine learning",
+      "context": "Coding Week at Centrale Casablanca",
+      "period": "2026",
+      "summary": "Combine classification and SHAP explanations in an academic paediatric appendicitis prototype.",
+      "problem": "Compare classifiers with attention to recall and make the contribution of each variable inspectable.",
+      "result": "A classification pipeline for 782 patients and 53 raw variables, SHAP analyses, a Flask interface and automated tests.",
+      "method": "Data preparation; comparison of SVM, Random Forest, LightGBM and CatBoost; recall-focused evaluation and SHAP explanations.",
+      "paragraphs": [
+        "This academic project studies paediatric appendicitis using 782 patient records and 53 raw variables. The task includes data preparation, classifier comparison and inspection of prediction factors.",
+        "SVM, Random Forest, LightGBM and CatBoost are compared with particular attention to recall. SHAP visualisations expose variables contributing to model predictions.",
+        "A Flask interface brings predictions and explanations together, supported by automated tests on critical pipeline steps."
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "SHAP",
+        "Flask",
+        "Pytest"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Coding-week-project",
+      "note": "Academic prototype without clinical validation. Some cleaning transformations are learned before the split; preprocessing must be fitted within each partition before drawing generalisation conclusions."
+    },
+    "sources": [
+      {
+        "label": "Pipeline",
+        "href": "https://github.com/Rudolf-Staline/Coding-week-project/blob/main/src/run.py",
+        "kind": "public"
+      },
+      {
+        "label": "Preprocessing",
+        "href": "https://github.com/Rudolf-Staline/Coding-week-project/blob/main/src/data_processing.py",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Participation au projet collectif de Coding Week. Le dépôt documente préparation, modèles, explications et interface ; la répartition individuelle détaillée reste à préciser.",
+      "en": "Contribution to a Coding Week team project. The repository documents preprocessing, models, explanations and interface; detailed individual ownership remains to be clarified."
+    },
+    "decision": {
+      "fr": "Accorder une attention particulière au rappel, puis rendre visibles les variables qui pèsent sur la prédiction.",
+      "en": "Prioritise recall in model evaluation, then expose the variables contributing to a prediction."
+    }
+  },
+  {
+    "id": "churn-dashboard",
+    "domain": "data",
+    "nature": "personal",
+    "status": "prototype",
+    "fr": {
+      "id": "churn-dashboard",
+      "title": "Churn Dashboard",
+      "group": "Machine learning",
+      "context": "Projet personnel · Prédiction et explicabilité",
+      "period": "Prototype",
+      "summary": "Relier l’entraînement à une API et à un tableau de bord pour consulter le risque de départ et ses facteurs associés.",
+      "result": "Une chaîne d’entraînement, une API FastAPI et une interface React présentant le risque estimé et les facteurs associés.",
+      "method": "Comparaison de régression logistique, Random Forest et Gradient Boosting, avec sélection par ROC-AUC, rappel puis F1.",
+      "paragraphs": [
+        "Le projet transforme un fichier de données clients en un outil de scoring. Le pipeline prépare les variables, compare les modèles et sauvegarde les artefacts nécessaires à l’inférence.",
+        "Une API expose la prédiction individuelle et par lot. Pour chaque client, elle renvoie une probabilité de départ, un niveau de risque et cinq facteurs locaux approximatifs ; l’interface rend ces sorties consultables."
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "FastAPI",
+        "React",
+        "TypeScript"
+      ],
+      "code": "https://github.com/Rudolf-Staline/explainable-churn-ml-dashboard",
+      "note": "Les données fournies sont synthétiques et servent à valider le fonctionnement. Les contributions sont des approximations, pas des valeurs SHAP ni des explications causales."
+    },
+    "en": {
+      "id": "churn-dashboard",
+      "title": "Churn Dashboard",
+      "group": "Machine learning",
+      "context": "Personal prediction and explainability project",
+      "period": "Prototype",
+      "summary": "Connect training to an API and dashboard for inspecting churn risk and its associated factors.",
+      "result": "A training pipeline, FastAPI prediction API and React interface for individual and batch scoring.",
+      "method": "Compare logistic regression, Random Forest and Gradient Boosting; select using ROC-AUC, recall and F1.",
+      "paragraphs": [
+        "The pipeline prepares customer data, compares models and saves the artefacts required for inference.",
+        "FastAPI exposes individual and batch predictions. For each customer it returns churn probability, a risk level and five approximate local factors. React makes these outputs inspectable."
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "FastAPI",
+        "React",
+        "TypeScript"
+      ],
+      "code": "https://github.com/Rudolf-Staline/explainable-churn-ml-dashboard",
+      "note": "Supplied data are synthetic. Local factors are approximations, not SHAP values or causal explanations."
+    },
+    "sources": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Rudolf-Staline/explainable-churn-ml-dashboard",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement d’une chaîne de comparaison de modèles, d’une API FastAPI et d’une interface de restitution.",
+      "en": "Model comparison pipeline, FastAPI service and results interface."
+    },
+    "decision": {
+      "fr": "Exposer la prédiction individuelle et par lot, avec des facteurs locaux consultables pour chaque client.",
+      "en": "Expose individual and batch predictions with inspectable approximate local factors."
+    }
+  },
+  {
+    "id": "02",
+    "domain": "science",
+    "nature": "academic",
+    "status": "prototype",
+    "fr": {
+      "id": "02",
+      "title": "Feux intelligents",
+      "group": "Expérimentation",
+      "context": "Learning by Doing · Centrale Casablanca",
+      "period": "2025 - 2026",
+      "summary": "Relier la détection de véhicules par caméra à la commande de feux sur un carrefour miniature.",
+      "problem": "Adapter les phases aux flux observés en respectant les combinaisons de voies compatibles.",
+      "result": "Une maquette de carrefour dont les feux réagissent à une estimation visuelle du trafic.",
+      "method": "Estimation des flux avec YOLOv8 et K-Means ; sélection de phases compatibles et pilotage des feux sur Raspberry Pi.",
+      "paragraphs": [
+        "Une voie attend au rouge pendant qu’une autre, presque vide, garde le vert. Ce projet de Learning by Doing, à Centrale Casablanca (2025-2026), fait varier la commande des feux selon les véhicules observés, en respectant les mouvements compatibles dans le carrefour.",
+        "Une caméra filme la maquette. YOLOv8 détecte les véhicules et K-Means intervient dans l’estimation des flux par voie. Une logique de décision choisit ensuite les phases à partir des combinaisons de voies compatibles.",
+        "Un Raspberry Pi pilote la maquette physique : la chaîne complète tourne sur un carrefour miniature, de la détection des véhicules à la commande des feux."
+      ],
+      "stack": [
+        "YOLOv8",
+        "Computer Vision",
+        "K-Means",
+        "Raspberry Pi",
+        "Python"
+      ],
+      "code": null,
+      "note": "Maquette académique : pas de validation de sécurité routière ni de gain mesuré sur un carrefour réel. La répartition détaillée des contributions collectives reste à préciser."
+    },
+    "en": {
+      "id": "02",
+      "title": "Adaptive traffic lights",
+      "group": "Experimentation",
+      "context": "Learning by Doing at Centrale Casablanca",
+      "period": "2025 - 2026",
+      "summary": "Connect camera-based vehicle detection to traffic-light control on a miniature intersection.",
+      "problem": "Adapt traffic light phases to observed traffic while allowing only compatible lane movements.",
+      "result": "YOLOv8 and K-Means traffic estimation, phase selection and Raspberry Pi control of a physical model.",
+      "method": "Estimate traffic from camera frames and choose compatible traffic phases before controlling the lights.",
+      "paragraphs": [
+        "The project connects perception to a physical system: a camera estimates traffic on a miniature intersection.",
+        "YOLOv8 and K-Means feed a decision rule that respects compatible lanes. A Raspberry Pi applies the selected phase to the model’s lights."
+      ],
+      "stack": [
+        "YOLOv8",
+        "Computer Vision",
+        "K-Means",
+        "Raspberry Pi",
+        "Python"
+      ],
+      "code": null,
+      "note": "Academic scale model: no road-safety validation or measured benefit at a real junction. Detailed individual contributions within the team remain to be clarified."
+    },
+    "sources": [
+      {
+        "label": "CV · Rudolf Hounlete",
+        "kind": "author"
+      }
+    ],
+    "role": {
+      "fr": "Participation au projet collectif Learning by Doing : chaîne vision, décision et commande documentée dans le CV. Attribution individuelle de chaque module à préciser.",
+      "en": "Participation in a Learning by Doing team project: the CV describes the vision, decision and control pipeline. Individual ownership of each module remains to be clarified."
+    },
+    "decision": {
+      "fr": "Choisir les phases à partir des voies compatibles et du trafic observé sur la maquette.",
+      "en": "Choose phases according to compatible lanes and the traffic observed on the model."
+    }
+  },
+  {
+    "id": "biohub",
+    "domain": "data",
+    "nature": "competition",
+    "status": "research",
+    "fr": {
+      "id": "biohub",
+      "title": "BioHub Cell Tracker",
+      "group": "Expérimentation",
+      "context": "Kaggle · Suivi cellulaire",
+      "period": "Baseline V0",
+      "summary": "Relier des cellules dans des volumes 3D successifs, y compris lorsqu’elles se divisent.",
+      "result": "Une chaîne reproductible de lecture Zarr, détection, association temporelle et export de soumission audité.",
+      "method": "Détecteur Laplacien de Gauss à sigma configuré ; association hongroise en unités physiques et hypothèses de division.",
+      "paragraphs": [
+        "Relier des cellules dans des volumes 3D successifs, y compris lorsqu’elles se divisent.",
+        "Détecteur Laplacien de Gauss à sigma configuré ; association hongroise en unités physiques et hypothèses de division.",
+        "Une chaîne reproductible de lecture Zarr, détection, association temporelle et export de soumission audité."
+      ],
+      "stack": [
+        "Python",
+        "NumPy",
+        "SciPy",
+        "Zarr",
+        "pandas"
+      ],
+      "code": "https://github.com/Rudolf-Staline/biohub-cell-tracker",
+      "note": "Baseline V0 sans précision biologique ni classement établis. Les tests historiques ne sont pas réexécutés ici."
+    },
+    "en": {
+      "id": "biohub",
+      "title": "BioHub Cell Tracker",
+      "group": "Experimentation",
+      "context": "Kaggle cell tracking",
+      "period": "Baseline V0",
+      "summary": "Link cells across successive 3D volumes, including candidate division events.",
+      "result": "A reproducible Zarr-reading, detection, temporal association and audited submission-export pipeline.",
+      "method": "Laplacian-of-Gaussian detection with a configured sigma; Hungarian matching in physical units and division hypotheses.",
+      "paragraphs": [
+        "Link cells across successive 3D volumes, including candidate division events.",
+        "Laplacian-of-Gaussian detection with a configured sigma; Hungarian matching in physical units and division hypotheses.",
+        "A reproducible Zarr-reading, detection, temporal association and audited submission-export pipeline."
+      ],
+      "stack": [
+        "Python",
+        "NumPy",
+        "SciPy",
+        "Zarr",
+        "pandas"
+      ],
+      "code": "https://github.com/Rudolf-Staline/biohub-cell-tracker",
+      "note": "V0 baseline with no established biological accuracy or leaderboard result. Historical tests were not rerun here."
+    },
+    "sources": [
+      {
+        "label": "Detection",
+        "href": "https://github.com/Rudolf-Staline/biohub-cell-tracker/blob/main/src/biohub_tracker/detection.py",
+        "kind": "public"
+      },
+      {
+        "label": "Tracking",
+        "href": "https://github.com/Rudolf-Staline/biohub-cell-tracker/blob/main/src/biohub_tracker/tracking.py",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Construction de la baseline : lecture Zarr, détection multi-échelle, association temporelle et export audité.",
+      "en": "Baseline construction: Zarr reading, multiscale detection, temporal assignment and audited export."
+    },
+    "decision": {
+      "fr": "Effectuer les associations en unités physiques et contrôler les invariants du graphe avant l’export.",
+      "en": "Use physical coordinates for assignment and check graph invariants before submission export."
+    }
+  },
+  {
+    "id": "03",
+    "domain": "finance",
+    "nature": "personal",
+    "status": "research",
+    "fr": {
+      "id": "03",
+      "title": "Analyse Forex",
+      "group": "Logiciel",
+      "context": "Projet personnel",
+      "period": "2026",
+      "summary": "Construire un backtest chronologique et établir, hors échantillon, que les coûts absorbent le signal testé.",
+      "problem": "Séparer données, signaux et évaluation, et garder une chronologie sans information future.",
+      "result": "Une campagne enregistrée de 10 817 trades hors échantillon donne une espérance nette de −0,0371 R. Le coût moyen (0,0414 R) absorbe le signal brut (0,0043 R).",
+      "method": "Python, Pandas, Streamlit et SQLite ; données, signaux et backtests séparés ; validation walk-forward fixée à l’avance.",
+      "paragraphs": [
+        "Un signal de trading doit être évalué avec les informations réellement disponibles au moment de la décision. Le scanner sépare données, signaux, backtests et suivi des sessions.",
+        "La confirmation des pivots a été corrigée pour éviter de placer un signal avant sa date de connaissance. Le README signale que les résultats antérieurs étaient surévalués.",
+        "La décomposition enregistrée sur six paires donne une espérance nette négative. L’intervalle conservateur groupé [−0,0739 ; −0,0101] R reste sous zéro. Cette campagne montre pourquoi les coûts doivent entrer dans la conclusion.",
+        "Le rapport narratif et le fichier numérique concernent des campagnes différentes. Les rapprocher de leurs versions et données reste nécessaire ; le dépôt conserve aussi des outils de supervision paper/demo."
+      ],
+      "stack": [
+        "Python",
+        "Pandas",
+        "Backtesting",
+        "Architecture logicielle"
+      ],
+      "code": "https://github.com/Rudolf-Staline/forex-supervised-scanner",
+      "note": "Un rapport antérieur reste non concluant sur 677 trades. Ces campagnes sont distinctes. Le rejet d’une stratégie n’implique pas l’arrêt du logiciel."
+    },
+    "en": {
+      "id": "03",
+      "title": "Forex research platform",
+      "group": "Software",
+      "context": "Personal project",
+      "period": "2026",
+      "summary": "Build a chronological backtest and establish that transaction costs absorb the tested signal out of sample.",
+      "problem": "Separate data, signals and evaluation, and use only information available at the time of each decision.",
+      "result": "A recorded campaign of 10,817 out-of-sample trades has net expectancy of −0.0371 R. Average costs (0.0414 R) absorb the raw signal (0.0043 R).",
+      "method": "Python, Streamlit and SQLite; separate data and signal modules; confirmed pivots and a predeclared walk-forward protocol.",
+      "paragraphs": [
+        "A trading signal must be evaluated using information available at decision time. The scanner separates data, signals, backtests and session tracking.",
+        "Pivot confirmation was corrected to prevent signals from being placed before they were knowable. The README acknowledges that earlier results were overstated.",
+        "The recorded six-pair campaign has negative net expectancy. Its conservative grouped interval [−0.0739, −0.0101] R stays below zero, illustrating the importance of transaction costs.",
+        "The narrative report and numerical artefact refer to different campaigns. Their versions and data still need reconciliation; the repository also retains paper/demo supervision tools."
+      ],
+      "stack": [
+        "Python",
+        "Pandas",
+        "Backtesting",
+        "Software architecture"
+      ],
+      "code": "https://github.com/Rudolf-Staline/forex-supervised-scanner",
+      "note": "An earlier 677-trade report remains inconclusive. These are different campaigns. Rejecting a strategy does not imply that software development stopped."
+    },
+    "sources": [
+      {
+        "label": "Recorded decomposition",
+        "href": "https://github.com/Rudolf-Staline/forex-supervised-scanner/blob/main/apps/forex-scanner/reports/real/edge_decomposition.json",
+        "kind": "public"
+      },
+      {
+        "label": "Validation report",
+        "href": "https://github.com/Rudolf-Staline/forex-supervised-scanner/blob/main/apps/forex-scanner/docs/edge_validation_report.md",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement de l’application Python, des modules de signaux et de backtesting, et d’un protocole de validation fixé à l’avance.",
+      "en": "Python application, signal and backtesting modules, and a validation protocol fixed in advance."
+    },
+    "decision": {
+      "fr": "N’utiliser un signal qu’après sa confirmation et inclure les coûts de transaction dans le verdict.",
+      "en": "Only act on confirmed signals and include transaction costs in the final verdict."
+    }
+  },
+  {
+    "id": "05",
+    "domain": "science",
+    "nature": "academic",
+    "status": "research",
+    "fr": {
+      "id": "05",
+      "title": "Propagation de solitons",
+      "group": "Expérimentation",
+      "context": "Formation expérimentale · Centrale Casablanca",
+      "period": "2026",
+      "summary": "Étudier la propagation d’une impulsion dans une ligne électrique et comparer l’expérience à la simulation.",
+      "problem": "Relier des mesures à l’oscilloscope à un modèle numérique de propagation non linéaire.",
+      "result": "Une comparaison entre acquisitions expérimentales et simulation d’une chaîne de vingt cellules.",
+      "method": "Montage d’une ligne électrique non linéaire, acquisitions à l’oscilloscope, simulation LTspice et traitement des signaux en Python.",
+      "paragraphs": [
+        "Une impulsion injectée dans une ligne électrique non linéaire change-t-elle de forme en se propageant ? Ce projet expérimental de Centrale Casablanca étudie la propagation de solitons, cellule par cellule.",
+        "Sur le montage, les signaux sont acquis à l’oscilloscope à chaque cellule. En parallèle, une chaîne de vingt cellules simulée dans LTspice sert de référence numérique. Le traitement des signaux se fait en Python, ce qui permet de comparer directement mesures et simulation.",
+        "Le projet rapproche aussi la propagation électrique de deux analogies, hydraulique et mécanique."
+      ],
+      "stack": [
+        "Python",
+        "LTspice",
+        "Traitement du signal",
+        "Simulation numérique",
+        "Instrumentation"
+      ],
+      "code": null,
+      "note": "Travail académique documenté dans le CV. Rapport expérimental et mesures brutes à joindre ; aucun score de comparaison numérique revendiqué."
+    },
+    "en": {
+      "id": "05",
+      "title": "Soliton propagation",
+      "group": "Experimentation",
+      "context": "Experimental physics at Centrale Casablanca",
+      "period": "2026",
+      "summary": "Study pulse propagation in an electrical line and compare measurements with simulation.",
+      "problem": "Compare oscilloscope measurements with a numerical model of nonlinear wave propagation.",
+      "result": "Cell-by-cell oscilloscope acquisition, a 20-cell LTspice simulation and Python signal analysis.",
+      "method": "Nonlinear electrical line, oscilloscope measurements, LTspice simulation and Python analysis.",
+      "paragraphs": [
+        "The experiment follows an impulse along a nonlinear electrical line, using cell-by-cell oscilloscope acquisitions.",
+        "A 20-cell LTspice model and Python analysis are compared with the measured signals to inspect the evolution of the pulse."
+      ],
+      "stack": [
+        "Python",
+        "LTspice",
+        "Signal processing",
+        "Numerical simulation",
+        "Instrumentation"
+      ],
+      "code": null,
+      "note": "Academic work described in the CV. Experimental report and raw measurements still need to be attached; no numerical agreement is claimed."
+    },
+    "sources": [
+      {
+        "label": "CV · Rudolf Hounlete",
+        "kind": "author"
+      }
+    ],
+    "role": {
+      "fr": "Projet expérimental : acquisitions à l’oscilloscope, simulation LTspice et traitement des signaux avec Python.",
+      "en": "Oscilloscope acquisitions, LTspice simulation and Python signal analysis."
+    },
+    "decision": {
+      "fr": "Comparer les signaux cellule par cellule pour suivre l’évolution de l’impulsion dans la ligne.",
+      "en": "Compare signals cell by cell to follow the evolving pulse."
+    }
+  },
+  {
+    "id": "horizon-planner",
+    "fr": {
+      "id": "horizon-planner",
+      "title": "Horizon Planner",
+      "group": "",
+      "context": "Projet personnel · code public",
+      "period": "",
+      "summary": "Réorganiser une semaine sans déplacer les engagements fixes.",
+      "method": "Un moteur TypeScript pur énumère les placements admissibles, respecte fenêtres et conflits puis classe les propositions selon distance temporelle, énergie et urgence. Une tâche peut être fractionnée si aucun créneau continu ne convient.",
+      "result": "Implémentation consultable dans les fichiers sources.",
+      "paragraphs": [
+        "Le problème n’est pas seulement de remplir des cases libres : les engagements fixes doivent rester en place et les tâches flexibles disposent de fenêtres admissibles. Le moteur distingue ces contraintes du classement des placements possibles.",
+        "La logique de planification est isolée de React dans un module TypeScript pur. Cette séparation permet d’examiner les propositions sans faire dépendre le raisonnement de l’affichage du calendrier. La solution est heuristique : une proposition admissible n’est pas une preuve d’optimalité globale."
+      ],
+      "note": "Heuristique explicite, sans preuve d’optimalité globale ni apprentissage des préférences. L’exploitation multiutilisateur n’a pas été testée dans cet audit.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Supabase",
+        "Vitest"
+      ],
+      "code": "https://github.com/Rudolf-Staline/horizon-planner"
+    },
+    "en": {
+      "id": "horizon-planner",
+      "title": "Horizon Planner",
+      "group": "",
+      "context": "Personal project · public code",
+      "period": "",
+      "summary": "Replanning a week while keeping fixed commitments in place.",
+      "method": "A pure TypeScript scheduling engine filters feasible slots by windows and conflicts, then ranks them by time displacement, energy and urgency. Flexible tasks can be split when no continuous slot fits.",
+      "result": "Implementation available in the source files.",
+      "paragraphs": [
+        "The task is more than filling empty calendar slots: fixed commitments must stay in place, while flexible tasks have admissible windows. The engine distinguishes these constraints from the ranking of feasible placements.",
+        "Scheduling logic is isolated from React in a pure TypeScript module. This makes proposals inspectable without tying the reasoning to calendar rendering. The approach is heuristic: a feasible proposal is not proof of global optimality."
+      ],
+      "note": "An explicit heuristic, without a global optimality guarantee or learned preferences. Multi-user operation was not tested in this audit.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Supabase",
+        "Vitest"
+      ],
+      "code": "https://github.com/Rudolf-Staline/horizon-planner"
+    },
+    "domain": "software",
+    "nature": "personal",
+    "status": "prototype",
+    "sources": [
+      {
+        "label": "PLANNING_ENGINE.md",
+        "href": "https://github.com/Rudolf-Staline/horizon-planner/blob/1c4b18fb9f1b6b3452d4a161de8575e9f16f3d10/docs/PLANNING_ENGINE.md",
+        "kind": "public"
+      },
+      {
+        "label": "scheduling.ts",
+        "href": "https://github.com/Rudolf-Staline/horizon-planner/blob/1c4b18fb9f1b6b3452d4a161de8575e9f16f3d10/src/domain/scheduling.ts",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement du projet personnel documenté dans ce dépôt. Les collaborations éventuelles ne sont pas détaillées dans les sources consultées.",
+      "en": "Development of the personal project documented in this repository. Any collaborators are not detailed in the reviewed sources."
+    },
+    "decision": {
+      "fr": "Un moteur TypeScript pur énumère les placements admissibles, respecte fenêtres et conflits puis classe les propositions selon distance temporelle, énergie et urgence. Une tâche peut être fractionnée si aucun créneau continu ne convient.",
+      "en": "A pure TypeScript scheduling engine filters feasible slots by windows and conflicts, then ranks them by time displacement, energy and urgency. Flexible tasks can be split when no continuous slot fits."
+    }
+  },
+  {
+    "id": "ecc-laundry",
+    "fr": {
+      "id": "ecc-laundry",
+      "title": "ECC Laundry",
+      "group": "",
+      "context": "Projet personnel · code public",
+      "period": "",
+      "summary": "Réserver les machines d’une buanderie avec des règles communes à tous les utilisateurs.",
+      "method": "Les migrations PostgreSQL portent quotas, durées, horaires et transitions ; l’application Next.js rend les disponibilités et les réservations. Les règles sont appliquées en base plutôt que seulement dans le navigateur.",
+      "result": "Implémentation consultable dans les fichiers sources.",
+      "paragraphs": [
+        "Réserver les machines d’une buanderie avec des règles communes à tous les utilisateurs.",
+        "Les migrations PostgreSQL portent quotas, durées, horaires et transitions ; l’application Next.js rend les disponibilités et les réservations. Les règles sont appliquées en base plutôt que seulement dans le navigateur."
+      ],
+      "note": "Projet indépendant, non officiel et non administré par l’École Centrale Casablanca. Aucun nombre d’utilisateurs ou résultat d’exploitation n’est établi.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Supabase"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Ecc-laundry"
+    },
+    "en": {
+      "id": "ecc-laundry",
+      "title": "ECC Laundry",
+      "group": "",
+      "context": "Personal project · public code",
+      "period": "",
+      "summary": "Booking shared laundry machines under consistent reservation rules.",
+      "method": "PostgreSQL migrations enforce quotas, durations, opening hours and state transitions. Next.js displays availability and bookings; the database owns the reservation rules.",
+      "result": "Implementation available in the source files.",
+      "paragraphs": [
+        "Booking shared laundry machines under consistent reservation rules.",
+        "PostgreSQL migrations enforce quotas, durations, opening hours and state transitions. Next.js displays availability and bookings; the database owns the reservation rules."
+      ],
+      "note": "An independent, unofficial project, not operated by École Centrale Casablanca. User counts and operational outcomes are not established.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Supabase"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Ecc-laundry"
+    },
+    "domain": "software",
+    "nature": "personal",
+    "status": "prototype",
+    "sources": [
+      {
+        "label": "README.md",
+        "href": "https://github.com/Rudolf-Staline/Ecc-laundry/blob/b4d2810f2a1b972a672b7ee3079183967712b0e9/README.md",
+        "kind": "public"
+      },
+      {
+        "label": "0002_functions.sql",
+        "href": "https://github.com/Rudolf-Staline/Ecc-laundry/blob/b4d2810f2a1b972a672b7ee3079183967712b0e9/supabase/migrations/0002_functions.sql",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement du projet personnel documenté dans ce dépôt. Les collaborations éventuelles ne sont pas détaillées dans les sources consultées.",
+      "en": "Development of the personal project documented in this repository. Any collaborators are not detailed in the reviewed sources."
+    },
+    "decision": {
+      "fr": "Les migrations PostgreSQL portent quotas, durées, horaires et transitions ; l’application Next.js rend les disponibilités et les réservations. Les règles sont appliquées en base plutôt que seulement dans le navigateur.",
+      "en": "PostgreSQL migrations enforce quotas, durations, opening hours and state transitions. Next.js displays availability and bookings; the database owns the reservation rules."
+    }
+  },
+  {
+    "id": "omed-player",
+    "fr": {
+      "id": "omed-player",
+      "title": "Omed Player",
+      "group": "",
+      "context": "Projet personnel · code public",
+      "period": "",
+      "summary": "Réunir fichiers audio, playlists et podcasts dans un lecteur web.",
+      "method": "Le moteur Howler suit les changements du store Zustand, gère la piste active et l’historique. Des modules séparés traitent les fichiers, les flux RSS et la synchronisation Google Drive.",
+      "result": "Implémentation consultable dans les fichiers sources.",
+      "paragraphs": [
+        "Réunir fichiers audio, playlists et podcasts dans un lecteur web.",
+        "Le moteur Howler suit les changements du store Zustand, gère la piste active et l’historique. Des modules séparés traitent les fichiers, les flux RSS et la synchronisation Google Drive."
+      ],
+      "note": "La synchronisation dépend d’OAuth ; les fonctions IA sont simulées sans clé. Les fichiers locaux dépendent des API du navigateur. Aurora apparaît dans le thème et les noms de synchronisation, sans établir un second produit indépendant.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Howler",
+        "Zustand"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Omed-Player"
+    },
+    "en": {
+      "id": "omed-player",
+      "title": "Omed Player",
+      "group": "",
+      "context": "Personal project · public code",
+      "period": "",
+      "summary": "Bringing audio files, playlists and podcasts into one web player.",
+      "method": "A Howler engine subscribes to Zustand state and manages the active track and listening history. Separate modules handle files, RSS feeds and Google Drive synchronisation.",
+      "result": "Implementation available in the source files.",
+      "paragraphs": [
+        "Bringing audio files, playlists and podcasts into one web player.",
+        "A Howler engine subscribes to Zustand state and manages the active track and listening history. Separate modules handle files, RSS feeds and Google Drive synchronisation."
+      ],
+      "note": "Sync requires OAuth; AI features use placeholders without credentials. Local files depend on browser APIs. Aurora appears in theme and sync names, which does not establish a separate product.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Howler",
+        "Zustand"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Omed-Player"
+    },
+    "domain": "software",
+    "nature": "personal",
+    "status": "prototype",
+    "sources": [
+      {
+        "label": "README.md",
+        "href": "https://github.com/Rudolf-Staline/Omed-Player/blob/83079447213ca22804abfbb2d0e44c39151a3256/README.md",
+        "kind": "public"
+      },
+      {
+        "label": "audio_engine.ts",
+        "href": "https://github.com/Rudolf-Staline/Omed-Player/blob/83079447213ca22804abfbb2d0e44c39151a3256/src/core/audio_engine.ts",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement du projet personnel documenté dans ce dépôt. Les collaborations éventuelles ne sont pas détaillées dans les sources consultées.",
+      "en": "Development of the personal project documented in this repository. Any collaborators are not detailed in the reviewed sources."
+    },
+    "decision": {
+      "fr": "Le moteur Howler suit les changements du store Zustand, gère la piste active et l’historique. Des modules séparés traitent les fichiers, les flux RSS et la synchronisation Google Drive.",
+      "en": "A Howler engine subscribes to Zustand state and manages the active track and listening history. Separate modules handle files, RSS feeds and Google Drive synchronisation."
+    }
+  },
+  {
+    "id": "omed-trading",
+    "fr": {
+      "id": "omed-trading",
+      "title": "Omed Trading",
+      "group": "",
+      "context": "Projet personnel · code public",
+      "period": "",
+      "summary": "Explorer des indicateurs de marché dans une interface d’analyse.",
+      "method": "Un score déterministe combine tendance multi-horizon, momentum, volume et niveaux de prix. Le module de risque calcule des niveaux à partir de l’ATR et du risque saisi ; une interface React consomme le backend Python.",
+      "result": "Implémentation consultable dans les fichiers sources.",
+      "paragraphs": [
+        "Explorer des indicateurs de marché dans une interface d’analyse.",
+        "Un score déterministe combine tendance multi-horizon, momentum, volume et niveaux de prix. Le module de risque calcule des niveaux à partir de l’ATR et du risque saisi ; une interface React consomme le backend Python."
+      ],
+      "note": "Les scores sont heuristiques : aucune probabilité calibrée, rentabilité ou validation hors échantillon n’est démontrée. Projet distinct du scanner Forex validé séparément.",
+      "stack": [
+        "Python",
+        "React",
+        "TypeScript",
+        "NumPy"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Omed-Trading"
+    },
+    "en": {
+      "id": "omed-trading",
+      "title": "Omed Trading",
+      "group": "",
+      "context": "Personal project · public code",
+      "period": "",
+      "summary": "Exploring market indicators through an analysis interface.",
+      "method": "A deterministic score combines multi-timeframe trends, momentum, volume and price levels. A risk module derives levels from ATR and the entered risk budget, with a React interface over a Python backend.",
+      "result": "Implementation available in the source files.",
+      "paragraphs": [
+        "Exploring market indicators through an analysis interface.",
+        "A deterministic score combines multi-timeframe trends, momentum, volume and price levels. A risk module derives levels from ATR and the entered risk budget, with a React interface over a Python backend."
+      ],
+      "note": "Scores are heuristic: no calibrated probability, profitability or out-of-sample validation is demonstrated. This is distinct from the separately evaluated Forex scanner.",
+      "stack": [
+        "Python",
+        "React",
+        "TypeScript",
+        "NumPy"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Omed-Trading"
+    },
+    "domain": "finance",
+    "nature": "personal",
+    "status": "prototype",
+    "sources": [
+      {
+        "label": "scorer.py",
+        "href": "https://github.com/Rudolf-Staline/Omed-Trading/blob/b7560368d9a31545d18b9288ea299e8b6227cd7c/backend/analyzer/scorer.py",
+        "kind": "public"
+      },
+      {
+        "label": "risk_manager.py",
+        "href": "https://github.com/Rudolf-Staline/Omed-Trading/blob/b7560368d9a31545d18b9288ea299e8b6227cd7c/backend/analyzer/risk_manager.py",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement du projet personnel documenté dans ce dépôt. Les collaborations éventuelles ne sont pas détaillées dans les sources consultées.",
+      "en": "Development of the personal project documented in this repository. Any collaborators are not detailed in the reviewed sources."
+    },
+    "decision": {
+      "fr": "Un score déterministe combine tendance multi-horizon, momentum, volume et niveaux de prix. Le module de risque calcule des niveaux à partir de l’ATR et du risque saisi ; une interface React consomme le backend Python.",
+      "en": "A deterministic score combines multi-timeframe trends, momentum, volume and price levels. A risk module derives levels from ATR and the entered risk budget, with a React interface over a Python backend."
+    }
+  },
+  {
+    "id": "clarte",
+    "fr": {
+      "id": "clarte",
+      "title": "Clarté",
+      "group": "",
+      "context": "Projet personnel · code public",
+      "period": "",
+      "summary": "Concevoir un journal Android qui conserve ses données localement.",
+      "method": "Kotlin et Jetpack Compose structurent l’interface, Room conserve le journal et Firebase permet une sauvegarde optionnelle. Le code de chiffrement emploie AES-GCM, PBKDF2 et Android Keystore.",
+      "result": "Implémentation consultable dans les fichiers sources.",
+      "paragraphs": [
+        "Concevoir un journal Android qui conserve ses données localement.",
+        "Kotlin et Jetpack Compose structurent l’interface, Room conserve le journal et Firebase permet une sauvegarde optionnelle. Le code de chiffrement emploie AES-GCM, PBKDF2 et Android Keystore."
+      ],
+      "note": "Le code de chiffrement n’équivaut pas à un audit de sécurité indépendant. Les réflexions IA peuvent être simulées. Aucun usage clinique ni effet thérapeutique n’est revendiqué.",
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Room",
+        "Firebase"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Clarte"
+    },
+    "en": {
+      "id": "clarte",
+      "title": "Clarté",
+      "group": "",
+      "context": "Personal project · public code",
+      "period": "",
+      "summary": "Building an Android journal with local data storage.",
+      "method": "Kotlin and Jetpack Compose provide the interface, Room stores the journal, and Firebase supports optional backup. Encryption code uses AES-GCM, PBKDF2 and Android Keystore.",
+      "result": "Implementation available in the source files.",
+      "paragraphs": [
+        "Building an Android journal with local data storage.",
+        "Kotlin and Jetpack Compose provide the interface, Room stores the journal, and Firebase supports optional backup. Encryption code uses AES-GCM, PBKDF2 and Android Keystore."
+      ],
+      "note": "Encryption code is not an independent security audit. AI reflections may be simulated. No clinical use or therapeutic effect is claimed.",
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Room",
+        "Firebase"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Clarte"
+    },
+    "domain": "software",
+    "nature": "personal",
+    "status": "prototype",
+    "sources": [
+      {
+        "label": "README.md",
+        "href": "https://github.com/Rudolf-Staline/Clarte/blob/93577da4c6347efc92c9c35d8c0893124d8d5c0b/README.md",
+        "kind": "public"
+      },
+      {
+        "label": "EncryptionManager.kt",
+        "href": "https://github.com/Rudolf-Staline/Clarte/blob/93577da4c6347efc92c9c35d8c0893124d8d5c0b/app/src/main/java/com/example/security/EncryptionManager.kt",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement du projet personnel documenté dans ce dépôt. Les collaborations éventuelles ne sont pas détaillées dans les sources consultées.",
+      "en": "Development of the personal project documented in this repository. Any collaborators are not detailed in the reviewed sources."
+    },
+    "decision": {
+      "fr": "Kotlin et Jetpack Compose structurent l’interface, Room conserve le journal et Firebase permet une sauvegarde optionnelle. Le code de chiffrement emploie AES-GCM, PBKDF2 et Android Keystore.",
+      "en": "Kotlin and Jetpack Compose provide the interface, Room stores the journal, and Firebase supports optional backup. Encryption code uses AES-GCM, PBKDF2 and Android Keystore."
+    }
+  },
+  {
+    "id": "anglais",
+    "fr": {
+      "id": "anglais",
+      "title": "The Tokyo Algorithm",
+      "group": "",
+      "context": "Projet personnel · code public",
+      "period": "",
+      "summary": "Présenter un parcours à travers Tokyo dans un support web interactif en anglais.",
+      "method": "Une page HTML organise des diapositives, une progression, une navigation au clavier et des gestes tactiles.",
+      "result": "Implémentation consultable dans les fichiers sources.",
+      "paragraphs": [
+        "Présenter un parcours à travers Tokyo dans un support web interactif en anglais.",
+        "Une page HTML organise des diapositives, une progression, une navigation au clavier et des gestes tactiles."
+      ],
+      "note": "Le dépôt Anglais ne démontre pas une application d’apprentissage des langues : il contient une présentation et des vidéos de fond.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Anglais"
+    },
+    "en": {
+      "id": "anglais",
+      "title": "The Tokyo Algorithm",
+      "group": "",
+      "context": "Personal project · public code",
+      "period": "",
+      "summary": "Presenting a Tokyo itinerary in an interactive English-language web presentation.",
+      "method": "A single HTML page implements slides, progress, keyboard navigation and touch gestures.",
+      "result": "Implementation available in the source files.",
+      "paragraphs": [
+        "Presenting a Tokyo itinerary in an interactive English-language web presentation.",
+        "A single HTML page implements slides, progress, keyboard navigation and touch gestures."
+      ],
+      "note": "The Anglais repository demonstrates a presentation with background videos, not a language-learning application.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Anglais"
+    },
+    "domain": "software",
+    "nature": "academic",
+    "status": "prototype",
+    "sources": [
+      {
+        "label": "index.html.html",
+        "href": "https://github.com/Rudolf-Staline/Anglais/blob/066db5b96e59ac93439a04278f198a7ebd90635f/index.html.html",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement du projet personnel documenté dans ce dépôt. Les collaborations éventuelles ne sont pas détaillées dans les sources consultées.",
+      "en": "Development of the personal project documented in this repository. Any collaborators are not detailed in the reviewed sources."
+    },
+    "decision": {
+      "fr": "Une page HTML organise des diapositives, une progression, une navigation au clavier et des gestes tactiles.",
+      "en": "A single HTML page implements slides, progress, keyboard navigation and touch gestures."
+    }
+  },
+  {
+    "id": "rudolfos",
+    "fr": {
+      "id": "rudolfos",
+      "title": "RudolfOS",
+      "group": "",
+      "context": "Projet personnel · code public",
+      "period": "",
+      "summary": "Explorer une interface personnelle regroupant tâches et outils du quotidien.",
+      "method": "Des modules React distincts portent tâches, calendrier et finances. Le module de tâches applique des mises à jour optimistes puis écrit dans Supabase, avec relecture en cas d’échec.",
+      "result": "Implémentation consultable dans les fichiers sources.",
+      "paragraphs": [
+        "Explorer une interface personnelle regroupant tâches et outils du quotidien.",
+        "Des modules React distincts portent tâches, calendrier et finances. Le module de tâches applique des mises à jour optimistes puis écrit dans Supabase, avec relecture en cas d’échec."
+      ],
+      "note": "Prototype applicatif, pas un système d’exploitation. Le README est celui du template Vite et ne documente pas le déploiement ou les tests.",
+      "stack": [
+        "React",
+        "JavaScript",
+        "Supabase"
+      ],
+      "code": "https://github.com/Rudolf-Staline/RudolfOs"
+    },
+    "en": {
+      "id": "rudolfos",
+      "title": "RudolfOS",
+      "group": "",
+      "context": "Personal project · public code",
+      "period": "",
+      "summary": "Exploring a personal workspace for tasks and everyday tools.",
+      "method": "Separate React modules cover tasks, calendars and finances. The task module applies optimistic updates, writes to Supabase and reloads after failures.",
+      "result": "Implementation available in the source files.",
+      "paragraphs": [
+        "Exploring a personal workspace for tasks and everyday tools.",
+        "Separate React modules cover tasks, calendars and finances. The task module applies optimistic updates, writes to Supabase and reloads after failures."
+      ],
+      "note": "An application prototype, not an operating system. The README is the Vite template and does not establish deployment or test results.",
+      "stack": [
+        "React",
+        "JavaScript",
+        "Supabase"
+      ],
+      "code": "https://github.com/Rudolf-Staline/RudolfOs"
+    },
+    "domain": "software",
+    "nature": "personal",
+    "status": "prototype",
+    "sources": [
+      {
+        "label": "README.md",
+        "href": "https://github.com/Rudolf-Staline/RudolfOs/blob/e818f251c9927af03367d452c63c176888254a23/README.md",
+        "kind": "public"
+      },
+      {
+        "label": "TasksCore.jsx",
+        "href": "https://github.com/Rudolf-Staline/RudolfOs/blob/e818f251c9927af03367d452c63c176888254a23/src/TasksCore.jsx",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement du projet personnel documenté dans ce dépôt. Les collaborations éventuelles ne sont pas détaillées dans les sources consultées.",
+      "en": "Development of the personal project documented in this repository. Any collaborators are not detailed in the reviewed sources."
+    },
+    "decision": {
+      "fr": "Des modules React distincts portent tâches, calendrier et finances. Le module de tâches applique des mises à jour optimistes puis écrit dans Supabase, avec relecture en cas d’échec.",
+      "en": "Separate React modules cover tasks, calendars and finances. The task module applies optimistic updates, writes to Supabase and reloads after failures."
+    }
+  },
+  {
+    "id": "lifeos",
+    "fr": {
+      "id": "lifeos",
+      "title": "LifeOS",
+      "group": "",
+      "context": "Projet personnel · code public",
+      "period": "",
+      "summary": "Centraliser finances et collections personnelles dans une application web modulaire.",
+      "method": "Des modules JavaScript utilisent une couche Store pour les accès Supabase et un journal d’audit. Le code distingue transactions, catégories, budgets et objets personnels.",
+      "result": "Implémentation consultable dans les fichiers sources.",
+      "paragraphs": [
+        "Centraliser finances et collections personnelles dans une application web modulaire.",
+        "Des modules JavaScript utilisent une couche Store pour les accès Supabase et un journal d’audit. Le code distingue transactions, catégories, budgets et objets personnels."
+      ],
+      "note": "L’étendue des modules ne prouve pas leur validation complète. Architecture distincte de RudolfOS ; filiation chronologique non établie.",
+      "stack": [
+        "JavaScript",
+        "Supabase",
+        "PostgreSQL"
+      ],
+      "code": "https://github.com/Rudolf-Staline/LifeOs"
+    },
+    "en": {
+      "id": "lifeos",
+      "title": "LifeOS",
+      "group": "",
+      "context": "Personal project · public code",
+      "period": "",
+      "summary": "Managing personal finances and collections in a modular web application.",
+      "method": "JavaScript modules use a Store layer for Supabase access and an audit log. The code separates transactions, categories, budgets and personal items.",
+      "result": "Implementation available in the source files.",
+      "paragraphs": [
+        "Managing personal finances and collections in a modular web application.",
+        "JavaScript modules use a Store layer for Supabase access and an audit log. The code separates transactions, categories, budgets and personal items."
+      ],
+      "note": "The number of modules does not establish complete validation. The architecture differs from RudolfOS; a chronological lineage is not established.",
+      "stack": [
+        "JavaScript",
+        "Supabase",
+        "PostgreSQL"
+      ],
+      "code": "https://github.com/Rudolf-Staline/LifeOs"
+    },
+    "domain": "software",
+    "nature": "personal",
+    "status": "prototype",
+    "sources": [
+      {
+        "label": "store.js",
+        "href": "https://github.com/Rudolf-Staline/LifeOs/blob/eaef43b5895e04df32da9334ac87adde98232985/js/store.js",
+        "kind": "public"
+      },
+      {
+        "label": "app.js",
+        "href": "https://github.com/Rudolf-Staline/LifeOs/blob/eaef43b5895e04df32da9334ac87adde98232985/js/app.js",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement du projet personnel documenté dans ce dépôt. Les collaborations éventuelles ne sont pas détaillées dans les sources consultées.",
+      "en": "Development of the personal project documented in this repository. Any collaborators are not detailed in the reviewed sources."
+    },
+    "decision": {
+      "fr": "Des modules JavaScript utilisent une couche Store pour les accès Supabase et un journal d’audit. Le code distingue transactions, catégories, budgets et objets personnels.",
+      "en": "JavaScript modules use a Store layer for Supabase access and an audit log. The code separates transactions, categories, budgets and personal items."
+    }
+  },
+  {
+    "id": "expenses-tracker",
+    "fr": {
+      "id": "expenses-tracker",
+      "title": "Expense Manager",
+      "group": "",
+      "context": "Projet personnel · code public",
+      "period": "",
+      "summary": "Conserver l’historique des dépenses sans réécrire les prix du passé.",
+      "method": "Le service Rust sélectionne le prix applicable à la date de dépense et le copie dans l’enregistrement au sein d’une transaction SQLite. Tauri expose les commandes au frontend.",
+      "result": "Implémentation consultable dans les fichiers sources.",
+      "paragraphs": [
+        "Conserver l’historique des dépenses sans réécrire les prix du passé.",
+        "Le service Rust sélectionne le prix applicable à la date de dépense et le copie dans l’enregistrement au sein d’une transaction SQLite. Tauri expose les commandes au frontend."
+      ],
+      "note": "Le code est présent sur une branche de fonctionnalité ; installation et empaquetage de bureau non revérifiés.",
+      "stack": [
+        "Rust",
+        "Tauri",
+        "SQLx",
+        "SQLite"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Expenses-tracker-"
+    },
+    "en": {
+      "id": "expenses-tracker",
+      "title": "Expense Manager",
+      "group": "",
+      "context": "Personal project · public code",
+      "period": "",
+      "summary": "Tracking expenses while preserving historical prices.",
+      "method": "A Rust service selects the price valid on the expense date and stores it in the expense record within a SQLite transaction. Tauri exposes commands to the frontend.",
+      "result": "Implementation available in the source files.",
+      "paragraphs": [
+        "Tracking expenses while preserving historical prices.",
+        "A Rust service selects the price valid on the expense date and stores it in the expense record within a SQLite transaction. Tauri exposes commands to the frontend."
+      ],
+      "note": "The implementation lives on a feature branch; desktop installation and packaging were not revalidated.",
+      "stack": [
+        "Rust",
+        "Tauri",
+        "SQLx",
+        "SQLite"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Expenses-tracker-"
+    },
+    "domain": "software",
+    "nature": "personal",
+    "status": "prototype",
+    "sources": [
+      {
+        "label": "expense_service.rs",
+        "href": "https://github.com/Rudolf-Staline/Expenses-tracker-/blob/53e008dde56227605cd75627eb58adfe3d9d32de/life_manager/crates/expense_manager/src/expense_service.rs",
+        "kind": "public"
+      },
+      {
+        "label": "commands.rs",
+        "href": "https://github.com/Rudolf-Staline/Expenses-tracker-/blob/53e008dde56227605cd75627eb58adfe3d9d32de/life_manager/src-tauri/src/commands.rs",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement du projet personnel documenté dans ce dépôt. Les collaborations éventuelles ne sont pas détaillées dans les sources consultées.",
+      "en": "Development of the personal project documented in this repository. Any collaborators are not detailed in the reviewed sources."
+    },
+    "decision": {
+      "fr": "Le service Rust sélectionne le prix applicable à la date de dépense et le copie dans l’enregistrement au sein d’une transaction SQLite. Tauri expose les commandes au frontend.",
+      "en": "A Rust service selects the price valid on the expense date and stores it in the expense record within a SQLite transaction. Tauri exposes commands to the frontend."
+    }
+  },
+  {
+    "id": "omed-scripture",
+    "fr": {
+      "id": "omed-scripture",
+      "title": "Omed Scripture",
+      "group": "",
+      "context": "Projet personnel · code public",
+      "period": "",
+      "summary": "Lire, annoter et retrouver des textes dans une application web utilisable hors ligne.",
+      "method": "L’architecture sépare les fournisseurs de textes, le cache des chapitres, les données personnelles Zustand et les sauvegardes Drive. La restauration valide les données et prévoit une copie locale préalable.",
+      "result": "Implémentation consultable dans les fichiers sources.",
+      "paragraphs": [
+        "Lire, annoter et retrouver des textes dans une application web utilisable hors ligne.",
+        "L’architecture sépare les fournisseurs de textes, le cache des chapitres, les données personnelles Zustand et les sauvegardes Drive. La restauration valide les données et prévoit une copie locale préalable."
+      ],
+      "note": "Famille comprenant Omed-Bible et une variante dans test. La recette bêta publique laisse à vérifier OAuth réel, installation PWA, hors-ligne et lecteurs d’écran.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Zustand",
+        "PWA"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Omed-Scripture"
+    },
+    "en": {
+      "id": "omed-scripture",
+      "title": "Omed Scripture",
+      "group": "",
+      "context": "Personal project · public code",
+      "period": "",
+      "summary": "Reading, annotating and finding texts in an offline-capable web application.",
+      "method": "The architecture separates text providers, chapter caching, Zustand personal data and Drive backups. Restore paths validate incoming data and create a local snapshot first.",
+      "result": "Implementation available in the source files.",
+      "paragraphs": [
+        "Reading, annotating and finding texts in an offline-capable web application.",
+        "The architecture separates text providers, chapter caching, Zustand personal data and Drive backups. Restore paths validate incoming data and create a local snapshot first."
+      ],
+      "note": "A project family including Omed-Bible and a variant in test. Public beta QA leaves real OAuth, PWA installation, offline behaviour and screen readers for further verification.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Zustand",
+        "PWA"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Omed-Scripture"
+    },
+    "domain": "software",
+    "nature": "personal",
+    "status": "prototype",
+    "sources": [
+      {
+        "label": "ARCHITECTURE.md",
+        "href": "https://github.com/Rudolf-Staline/Omed-Scripture/blob/f7dfa699dff19c87d1aa7c7bae121f0d8a505035/docs/ARCHITECTURE.md",
+        "kind": "public"
+      },
+      {
+        "label": "BETA_QA_RESULTS.md",
+        "href": "https://github.com/Rudolf-Staline/Omed-Scripture/blob/f7dfa699dff19c87d1aa7c7bae121f0d8a505035/docs/BETA_QA_RESULTS.md",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement du projet personnel documenté dans ce dépôt. Les collaborations éventuelles ne sont pas détaillées dans les sources consultées.",
+      "en": "Development of the personal project documented in this repository. Any collaborators are not detailed in the reviewed sources."
+    },
+    "decision": {
+      "fr": "L’architecture sépare les fournisseurs de textes, le cache des chapitres, les données personnelles Zustand et les sauvegardes Drive. La restauration valide les données et prévoit une copie locale préalable.",
+      "en": "The architecture separates text providers, chapter caching, Zustand personal data and Drive backups. Restore paths validate incoming data and create a local snapshot first."
+    }
+  },
+  {
+    "id": "base",
+    "fr": {
+      "id": "base",
+      "title": "BaseKit",
+      "group": "",
+      "context": "Projet personnel · code public",
+      "period": "",
+      "summary": "Séparer le langage visuel et le rendu des interfaces métier.",
+      "method": "Un monorepo réunit tokens, composants, API et moteur déclaratif. Le renderer transforme les arbres UINode en éléments React via un registre et fournit un état de repli pour les composants inconnus.",
+      "result": "Implémentation consultable dans les fichiers sources.",
+      "paragraphs": [
+        "Séparer le langage visuel et le rendu des interfaces métier.",
+        "Un monorepo réunit tokens, composants, API et moteur déclaratif. Le renderer transforme les arbres UINode en éléments React via un registre et fournit un état de repli pour les composants inconnus."
+      ],
+      "note": "La préparation de publication npm ne prouve pas la publication effective ni une adoption externe. Les composants avancés ont des limites documentées.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "pnpm",
+        "Design tokens"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Base"
+    },
+    "en": {
+      "id": "base",
+      "title": "BaseKit",
+      "group": "",
+      "context": "Personal project · public code",
+      "period": "",
+      "summary": "Separating visual foundations from application-specific interfaces.",
+      "method": "A monorepo contains tokens, components, API helpers and a declarative engine. The renderer maps UINode trees to React elements through a registry, with a fallback for unknown components.",
+      "result": "Implementation available in the source files.",
+      "paragraphs": [
+        "Separating visual foundations from application-specific interfaces.",
+        "A monorepo contains tokens, components, API helpers and a declarative engine. The renderer maps UINode trees to React elements through a registry, with a fallback for unknown components."
+      ],
+      "note": "npm publishing preparation does not establish an actual release or external adoption. Advanced components have documented limitations.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "pnpm",
+        "Design tokens"
+      ],
+      "code": "https://github.com/Rudolf-Staline/Base"
+    },
+    "domain": "software",
+    "nature": "personal",
+    "status": "prototype",
+    "sources": [
+      {
+        "label": "README.md",
+        "href": "https://github.com/Rudolf-Staline/Base/blob/9ff1e75d1877ce605d4f00ffaea0c8cdeab41317/README.md",
+        "kind": "public"
+      },
+      {
+        "label": "renderNode.ts",
+        "href": "https://github.com/Rudolf-Staline/Base/blob/9ff1e75d1877ce605d4f00ffaea0c8cdeab41317/packages/core/src/render/renderNode.ts",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement du projet personnel documenté dans ce dépôt. Les collaborations éventuelles ne sont pas détaillées dans les sources consultées.",
+      "en": "Development of the personal project documented in this repository. Any collaborators are not detailed in the reviewed sources."
+    },
+    "decision": {
+      "fr": "Un monorepo réunit tokens, composants, API et moteur déclaratif. Le renderer transforme les arbres UINode en éléments React via un registre et fournit un état de repli pour les composants inconnus.",
+      "en": "A monorepo contains tokens, components, API helpers and a declarative engine. The renderer maps UINode trees to React elements through a registry, with a fallback for unknown components."
+    }
+  },
+  {
+    "id": "house-prices-advanced-regression-techniques",
+    "fr": {
+      "id": "house-prices-advanced-regression-techniques",
+      "title": "House Prices",
+      "group": "",
+      "context": "Projet personnel · code public",
+      "period": "",
+      "summary": "Comparer des modèles de régression sur les prix immobiliers du défi Kaggle.",
+      "method": "Variables de surface, d’âge et de qualité, cible log1p, modèles régularisés et boosting. Le rapport documente une RMSE logarithmique locale de 0,126678 pour Lasso en validation croisée à cinq folds.",
+      "result": "Implémentation consultable dans les fichiers sources.",
+      "paragraphs": [
+        "Comparer des modèles de régression sur les prix immobiliers du défi Kaggle.",
+        "Variables de surface, d’âge et de qualité, cible log1p, modèles régularisés et boosting. Le rapport documente une RMSE logarithmique locale de 0,126678 pour Lasso en validation croisée à cinq folds."
+      ],
+      "note": "Aucun score Kaggle confirmé. Le prétraitement est réalisé avant la validation croisée et certaines imputations utilisent train et test concaténés : ce score ne démontre pas une évaluation entièrement isolée.",
+      "stack": [
+        "Python",
+        "pandas",
+        "scikit-learn"
+      ],
+      "code": "https://github.com/Rudolf-Staline/House-Prices-Advanced-Regression-Techniques"
+    },
+    "en": {
+      "id": "house-prices-advanced-regression-techniques",
+      "title": "House Prices",
+      "group": "",
+      "context": "Personal project · public code",
+      "period": "",
+      "summary": "Comparing regression models on the Kaggle House Prices dataset.",
+      "method": "Area, age and quality features, a log1p target, regularised models and boosting. The report records a local five-fold cross-validation log RMSE of 0.126678 for Lasso.",
+      "result": "Implementation available in the source files.",
+      "paragraphs": [
+        "Comparing regression models on the Kaggle House Prices dataset.",
+        "Area, age and quality features, a log1p target, regularised models and boosting. The report records a local five-fold cross-validation log RMSE of 0.126678 for Lasso."
+      ],
+      "note": "No confirmed Kaggle score. Preprocessing runs before cross-validation and some imputations use concatenated train and test data: the score is not evidence of fully isolated evaluation.",
+      "stack": [
+        "Python",
+        "pandas",
+        "scikit-learn"
+      ],
+      "code": "https://github.com/Rudolf-Staline/House-Prices-Advanced-Regression-Techniques"
+    },
+    "domain": "data",
+    "nature": "personal",
+    "status": "research",
+    "sources": [
+      {
+        "label": "advanced_report.md",
+        "href": "https://github.com/Rudolf-Staline/House-Prices-Advanced-Regression-Techniques/blob/9dced9e93911ca36f99ac0436440734c08ed5089/projects/kaggle-house-prices/reports/advanced_report.md",
+        "kind": "public"
+      },
+      {
+        "label": "advanced_model.py",
+        "href": "https://github.com/Rudolf-Staline/House-Prices-Advanced-Regression-Techniques/blob/9dced9e93911ca36f99ac0436440734c08ed5089/projects/kaggle-house-prices/src/advanced_model.py",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Développement du projet personnel documenté dans ce dépôt. Les collaborations éventuelles ne sont pas détaillées dans les sources consultées.",
+      "en": "Development of the personal project documented in this repository. Any collaborators are not detailed in the reviewed sources."
+    },
+    "decision": {
+      "fr": "Variables de surface, d’âge et de qualité, cible log1p, modèles régularisés et boosting. Le rapport documente une RMSE logarithmique locale de 0,126678 pour Lasso en validation croisée à cinq folds.",
+      "en": "Area, age and quality features, a log1p target, regularised models and boosting. The report records a local five-fold cross-validation log RMSE of 0.126678 for Lasso."
+    }
+  },
+  {
+    "id": "hotosm",
+    "title": "HOTOSM · Segmentation routière",
+    "domain": "data",
+    "nature": "competition",
+    "status": "research",
+    "fr": {
+      "id": "hotosm",
+      "title": "HOTOSM · Segmentation routière",
+      "group": "",
+      "context": "Étude expérimentale · documentation locale",
+      "period": "",
+      "summary": "Extraire un réseau routier à partir d’images aériennes.",
+      "method": "U-Net à encodeur ResNet18, augmentation, AdamW, puis vectorisation héritée du starter.",
+      "result": "Pipeline et export de soumission documentés ; pas de score officiel confirmé.",
+      "note": "Le holdout aléatoire ne garantit pas la séparation géographique. Le F1 des masques ne remplace pas l’évaluation des lignes et du graphe.",
+      "paragraphs": [
+        "Extraire un réseau routier à partir d’images aériennes.",
+        "U-Net à encodeur ResNet18, augmentation, AdamW, puis vectorisation héritée du starter.",
+        "Pipeline et export de soumission documentés ; pas de score officiel confirmé."
+      ],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "U-Net",
+        "Shapely"
+      ],
+      "code": null
+    },
+    "en": {
+      "id": "hotosm",
+      "title": "HOTOSM · Road Segmentation",
+      "group": "",
+      "context": "Experimental study · local documentation",
+      "period": "",
+      "summary": "Extracting a road network from aerial imagery.",
+      "method": "ResNet18-encoder U-Net, augmentation and AdamW, followed by the starter’s vectorisation.",
+      "result": "Documented pipeline and submission export; no confirmed official score.",
+      "note": "The random holdout does not guarantee geographic separation. Mask F1 is not a substitute for line and graph evaluation.",
+      "paragraphs": [
+        "Extracting a road network from aerial imagery.",
+        "ResNet18-encoder U-Net, augmentation and AdamW, followed by the starter’s vectorisation.",
+        "Documented pipeline and submission export; no confirmed official score."
+      ],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "U-Net",
+        "Shapely"
+      ],
+      "code": null
+    },
+    "sources": [
+      {
+        "label": "HOTOSM · README et train.py, dossier local",
+        "kind": "document"
+      }
+    ],
+    "role": {
+      "fr": "Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.",
+      "en": "Exploratory work documented in the project files; scope described below."
+    },
+    "decision": {
+      "fr": "U-Net à encodeur ResNet18, augmentation, AdamW, puis vectorisation héritée du starter.",
+      "en": "ResNet18-encoder U-Net, augmentation and AdamW, followed by the starter’s vectorisation."
+    }
+  },
+  {
+    "id": "name-that-llm",
+    "title": "Name That LLM",
+    "domain": "data",
+    "nature": "competition",
+    "status": "research",
+    "fr": {
+      "id": "name-that-llm",
+      "title": "Name That LLM",
+      "group": "",
+      "context": "Étude expérimentale · documentation locale",
+      "period": "",
+      "summary": "Identifier un modèle de langage à partir du texte qu’il produit.",
+      "method": "Comparer TF-IDF, stylométrie et représentations DeBERTa avec cinq plis disjoints par prompt ; sélection dans les plis internes.",
+      "result": "Balanced accuracy OOF de la procédure V4 sélectionnée : 0,3756, contre 0,3115 pour la logistique caractères.",
+      "note": "Scores locaux documentés sur 2 699 passages ; aucun score public reproduit. L’intervalle bootstrap mesure la variabilité entre prompts à modèles fixés.",
+      "paragraphs": [
+        "Identifier un modèle de langage à partir du texte qu’il produit.",
+        "Comparer TF-IDF, stylométrie et représentations DeBERTa avec cinq plis disjoints par prompt ; sélection dans les plis internes.",
+        "Balanced accuracy OOF de la procédure V4 sélectionnée : 0,3756, contre 0,3115 pour la logistique caractères."
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "DeBERTa",
+        "GroupKFold"
+      ],
+      "code": null
+    },
+    "en": {
+      "id": "name-that-llm",
+      "title": "Name That LLM",
+      "group": "",
+      "context": "Experimental study · local documentation",
+      "period": "",
+      "summary": "Identifying a language model from its generated text.",
+      "method": "Compare TF-IDF, stylometry and DeBERTa representations across five prompt-disjoint folds, with selection inside inner folds.",
+      "result": "Selected V4 procedure: OOF balanced accuracy 0.3756, versus 0.3115 for character logistic regression.",
+      "note": "Documented local scores on 2,699 passages; no public score reproduced. Bootstrap uncertainty measures prompt variation with fixed models.",
+      "paragraphs": [
+        "Identifying a language model from its generated text.",
+        "Compare TF-IDF, stylometry and DeBERTa representations across five prompt-disjoint folds, with selection inside inner folds.",
+        "Selected V4 procedure: OOF balanced accuracy 0.3756, versus 0.3115 for character logistic regression."
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "DeBERTa",
+        "GroupKFold"
+      ],
+      "code": null
+    },
+    "sources": [
+      {
+        "label": "NameThatLLM_phase2 · phase2_resultats.md",
+        "kind": "document"
+      }
+    ],
+    "role": {
+      "fr": "Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.",
+      "en": "Exploratory work documented in the project files; scope described below."
+    },
+    "decision": {
+      "fr": "Comparer TF-IDF, stylométrie et représentations DeBERTa avec cinq plis disjoints par prompt ; sélection dans les plis internes.",
+      "en": "Compare TF-IDF, stylometry and DeBERTa representations across five prompt-disjoint folds, with selection inside inner folds."
+    }
+  },
+  {
+    "id": "obscura",
+    "title": "Obscura",
+    "domain": "data",
+    "nature": "competition",
+    "status": "research",
+    "fr": {
+      "id": "obscura",
+      "title": "Obscura",
+      "group": "",
+      "context": "Étude expérimentale · documentation locale",
+      "period": "",
+      "summary": "Prédire cinq indicateurs atmosphériques à partir d’images et de variables environnementales.",
+      "method": "Images Sentinel-2, variables météo et terrain ; validation groupée par site, erreur quadratique moyenne masquée.",
+      "result": "Un dossier d’expérimentation et des fichiers de métriques sont présents. Aucun classement revendiqué.",
+      "note": "Cibles normalisées sans unités physiques accessibles ; valeurs absentes à masquer. Généralisation à des sites inconnus à évaluer séparément.",
+      "paragraphs": [
+        "Prédire cinq indicateurs atmosphériques à partir d’images et de variables environnementales.",
+        "Images Sentinel-2, variables météo et terrain ; validation groupée par site, erreur quadratique moyenne masquée.",
+        "Un dossier d’expérimentation et des fichiers de métriques sont présents. Aucun classement revendiqué."
+      ],
+      "stack": [
+        "Python",
+        "Sentinel-2",
+        "GroupKFold"
+      ],
+      "code": null
+    },
+    "en": {
+      "id": "obscura",
+      "title": "Obscura",
+      "group": "",
+      "context": "Experimental study · local documentation",
+      "period": "",
+      "summary": "Predicting five atmospheric indicators from imagery and environmental features.",
+      "method": "Sentinel-2 imagery, weather and terrain variables; site-grouped validation with masked RMSE.",
+      "result": "Experiment files and saved metrics are present. No leaderboard position is claimed.",
+      "note": "Normalised targets have no accessible physical units; missing labels must be masked. Generalisation to unseen sites requires separate evaluation.",
+      "paragraphs": [
+        "Predicting five atmospheric indicators from imagery and environmental features.",
+        "Sentinel-2 imagery, weather and terrain variables; site-grouped validation with masked RMSE.",
+        "Experiment files and saved metrics are present. No leaderboard position is claimed."
+      ],
+      "stack": [
+        "Python",
+        "Sentinel-2",
+        "GroupKFold"
+      ],
+      "code": null
+    },
+    "sources": [
+      {
+        "label": "OBSCURA · README, outputs/metrics.json",
+        "kind": "document"
+      }
+    ],
+    "role": {
+      "fr": "Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.",
+      "en": "Exploratory work documented in the project files; scope described below."
+    },
+    "decision": {
+      "fr": "Images Sentinel-2, variables météo et terrain ; validation groupée par site, erreur quadratique moyenne masquée.",
+      "en": "Sentinel-2 imagery, weather and terrain variables; site-grouped validation with masked RMSE."
+    }
+  },
+  {
+    "id": "climate-risk-health",
+    "title": "Climate Risk & Health",
+    "domain": "data",
+    "nature": "competition",
+    "status": "research",
+    "fr": {
+      "id": "climate-risk-health",
+      "title": "Climate Risk & Health",
+      "group": "",
+      "context": "Étude expérimentale · documentation locale",
+      "period": "",
+      "summary": "Étudier la sensibilité au climat dans un défi de classification.",
+      "method": "Seuil fixé à 0,5 ; critère combinant 60 % de F1 et 40 % d’AUC.",
+      "result": "Journal de recherche disponible pour 3 146 lignes d’entraînement.",
+      "note": "Ce projet est distinct du défi UIT sur le stockage de l’eau. Aucun rang ou résultat clinique validé revendiqué.",
+      "paragraphs": [
+        "Étudier la sensibilité au climat dans un défi de classification.",
+        "Seuil fixé à 0,5 ; critère combinant 60 % de F1 et 40 % d’AUC.",
+        "Journal de recherche disponible pour 3 146 lignes d’entraînement."
+      ],
+      "stack": [
+        "Python",
+        "Classification",
+        "Validation"
+      ],
+      "code": null
+    },
+    "en": {
+      "id": "climate-risk-health",
+      "title": "Climate Risk & Health",
+      "group": "",
+      "context": "Experimental study · local documentation",
+      "period": "",
+      "summary": "Studying climate sensitivity in a classification challenge.",
+      "method": "Fixed 0.5 threshold; evaluation combines 60% F1 and 40% AUC.",
+      "result": "Research log available for 3,146 training rows.",
+      "note": "This is separate from the ITU water storage challenge. No rank or validated clinical outcome is claimed.",
+      "paragraphs": [
+        "Studying climate sensitivity in a classification challenge.",
+        "Fixed 0.5 threshold; evaluation combines 60% F1 and 40% AUC.",
+        "Research log available for 3,146 training rows."
+      ],
+      "stack": [
+        "Python",
+        "Classification",
+        "Validation"
+      ],
+      "code": null
+    },
+    "sources": [
+      {
+        "label": "Climate · journal_recherche_climate.md",
+        "kind": "document"
+      }
+    ],
+    "role": {
+      "fr": "Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.",
+      "en": "Exploratory work documented in the project files; scope described below."
+    },
+    "decision": {
+      "fr": "Seuil fixé à 0,5 ; critère combinant 60 % de F1 et 40 % d’AUC.",
+      "en": "Fixed 0.5 threshold; evaluation combines 60% F1 and 40% AUC."
+    }
+  },
+  {
+    "id": "aurora-player",
+    "title": "Aurora Player",
+    "domain": "software",
+    "nature": "personal",
+    "status": "prototype",
+    "fr": {
+      "id": "aurora-player",
+      "title": "Aurora Player",
+      "group": "",
+      "context": "Étude expérimentale · documentation locale",
+      "period": "",
+      "summary": "Structurer les fondations d’un lecteur audio indépendant.",
+      "method": "Séparation domaine, application, infrastructure et interface ; file de lecture, flux RSS et persistance IndexedDB.",
+      "result": "Fondation React/TypeScript et tests présents dans le workspace public Forex.",
+      "note": "Le produit est distinct du scanner Forex. Relation avec les anciens thèmes Aurora d’Omed Player à préciser ; fonctions non exécutées lors de cet audit.",
+      "paragraphs": [
+        "Structurer les fondations d’un lecteur audio indépendant.",
+        "Séparation domaine, application, infrastructure et interface ; file de lecture, flux RSS et persistance IndexedDB.",
+        "Fondation React/TypeScript et tests présents dans le workspace public Forex."
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "IndexedDB"
+      ],
+      "code": "https://github.com/Rudolf-Staline/forex-supervised-scanner/tree/main/apps/aurora-player"
+    },
+    "en": {
+      "id": "aurora-player",
+      "title": "Aurora Player",
+      "group": "",
+      "context": "Experimental study · local documentation",
+      "period": "",
+      "summary": "Structuring the foundations of a standalone audio player.",
+      "method": "Domain, application, infrastructure and UI layers; playback queue, RSS feeds and IndexedDB persistence.",
+      "result": "React/TypeScript foundation and tests in the public Forex workspace.",
+      "note": "A separate product from the Forex scanner. Its relationship to older Aurora themes in Omed Player needs clarification; features were not executed in this audit.",
+      "paragraphs": [
+        "Structuring the foundations of a standalone audio player.",
+        "Domain, application, infrastructure and UI layers; playback queue, RSS feeds and IndexedDB persistence.",
+        "React/TypeScript foundation and tests in the public Forex workspace."
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "IndexedDB"
+      ],
+      "code": "https://github.com/Rudolf-Staline/forex-supervised-scanner/tree/main/apps/aurora-player"
+    },
+    "sources": [
+      {
+        "label": "Source workspace",
+        "href": "https://github.com/Rudolf-Staline/forex-supervised-scanner/tree/main/apps/aurora-player",
+        "kind": "public"
+      }
+    ],
+    "role": {
+      "fr": "Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.",
+      "en": "Exploratory work documented in the project files; scope described below."
+    },
+    "decision": {
+      "fr": "Séparation domaine, application, infrastructure et interface ; file de lecture, flux RSS et persistance IndexedDB.",
+      "en": "Domain, application, infrastructure and UI layers; playback queue, RSS feeds and IndexedDB persistence."
+    }
+  },
+  {
+    "id": "abaqus-structures",
+    "title": "Abaqus · Plaques, poutres & structures",
+    "domain": "science",
+    "nature": "academic",
+    "status": "research",
+    "fr": {
+      "id": "abaqus-structures",
+      "title": "Abaqus · Plaques, poutres & structures",
+      "group": "",
+      "context": "Étude expérimentale · documentation locale",
+      "period": "",
+      "summary": "Confronter un calcul de flexion à une simulation par éléments finis.",
+      "method": "Études académiques de plaques, poutres, portiques et treillis ; comparaison analytique et numérique, variation de géométrie et de matériau.",
+      "result": "Le devoir sur la plaque rapporte −0,006032 mm analytiques et −0,006066 mm numériques sous 1 N, soit 0,57 % d’écart dans le cas de référence.",
+      "note": "Résultats consignés dans les rendus académiques, non recalculés ici. Ils ne constituent pas une validation de dimensionnement d’un ouvrage réel.",
+      "paragraphs": [
+        "Confronter un calcul de flexion à une simulation par éléments finis.",
+        "Études académiques de plaques, poutres, portiques et treillis ; comparaison analytique et numérique, variation de géométrie et de matériau.",
+        "Le devoir sur la plaque rapporte −0,006032 mm analytiques et −0,006066 mm numériques sous 1 N, soit 0,57 % d’écart dans le cas de référence."
+      ],
+      "stack": [
+        "Abaqus",
+        "Éléments finis",
+        "Mécanique"
+      ],
+      "code": null
+    },
+    "en": {
+      "id": "abaqus-structures",
+      "title": "Abaqus · Plates, beams & structures",
+      "group": "",
+      "context": "Experimental study · local documentation",
+      "period": "",
+      "summary": "Comparing analytical bending calculations with finite-element simulation.",
+      "method": "Academic studies of plates, beams, frames and trusses; analytical/numerical comparison with geometry and material variations.",
+      "result": "The plate assignment records −0.006032 mm analytically and −0.006066 mm numerically under 1 N, a 0.57% difference for the reference case.",
+      "note": "Results recorded in academic reports, not recomputed here. They do not constitute engineering approval for a real structure.",
+      "paragraphs": [
+        "Comparing analytical bending calculations with finite-element simulation.",
+        "Academic studies of plates, beams, frames and trusses; analytical/numerical comparison with geometry and material variations.",
+        "The plate assignment records −0.006032 mm analytically and −0.006066 mm numerically under 1 N, a 0.57% difference for the reference case."
+      ],
+      "stack": [
+        "Abaqus",
+        "Finite elements",
+        "Mechanics"
+      ],
+      "code": null
+    },
+    "sources": [
+      {
+        "label": "Devoir_Plaque et rendus TP5 à TP9 · documents académiques",
+        "kind": "document"
+      }
+    ],
+    "role": {
+      "fr": "Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.",
+      "en": "Exploratory work documented in the project files; scope described below."
+    },
+    "decision": {
+      "fr": "Études académiques de plaques, poutres, portiques et treillis ; comparaison analytique et numérique, variation de géométrie et de matériau.",
+      "en": "Academic studies of plates, beams, frames and trusses; analytical/numerical comparison with geometry and material variations."
+    }
+  },
+  {
+    "id": "hyperglass",
+    "title": "HyperGlass Desktop",
+    "domain": "software",
+    "nature": "personal",
+    "status": "research",
+    "fr": {
+      "id": "hyperglass",
+      "title": "HyperGlass Desktop",
+      "group": "",
+      "context": "Étude expérimentale · documentation locale",
+      "period": "",
+      "summary": "Personnaliser un bureau Linux en conservant une procédure de restauration.",
+      "method": "Extension GNOME, styles GTK et installateur Python utilisateur ; sauvegarde des paramètres avant modification et désinstallation ciblée.",
+      "result": "Un paquet d’installation, une extension et des contrôles de restauration sont documentés.",
+      "note": "Adaptation indépendante, sans affiliation Xiaomi. Compatibilité graphique réelle à vérifier ; transparence et flou optique sont distingués.",
+      "paragraphs": [
+        "Personnaliser un bureau Linux en conservant une procédure de restauration.",
+        "Extension GNOME, styles GTK et installateur Python utilisateur ; sauvegarde des paramètres avant modification et désinstallation ciblée.",
+        "Un paquet d’installation, une extension et des contrôles de restauration sont documentés."
+      ],
+      "stack": [
+        "Python",
+        "JavaScript",
+        "GNOME",
+        "GTK"
+      ],
+      "code": null
+    },
+    "en": {
+      "id": "hyperglass",
+      "title": "HyperGlass Desktop",
+      "group": "",
+      "context": "Experimental study · local documentation",
+      "period": "",
+      "summary": "Customising a Linux desktop while retaining a restoration path.",
+      "method": "GNOME extension, GTK styles and a user-scoped Python installer; settings are backed up before changes and selectively restored.",
+      "result": "An installer, extension and restoration checks are documented.",
+      "note": "Independent adaptation, not affiliated with Xiaomi. Real graphical compatibility needs verification; transparency is distinguished from optical blur.",
+      "paragraphs": [
+        "Customising a Linux desktop while retaining a restoration path.",
+        "GNOME extension, GTK styles and a user-scoped Python installer; settings are backed up before changes and selectively restored.",
+        "An installer, extension and restoration checks are documented."
+      ],
+      "stack": [
+        "Python",
+        "JavaScript",
+        "GNOME",
+        "GTK"
+      ],
+      "code": null
+    },
+    "sources": [
+      {
+        "label": "HyperGlass-Desktop · README.md et install.py",
+        "kind": "document"
+      }
+    ],
+    "role": {
+      "fr": "Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.",
+      "en": "Exploratory work documented in the project files; scope described below."
+    },
+    "decision": {
+      "fr": "Extension GNOME, styles GTK et installateur Python utilisateur ; sauvegarde des paramètres avant modification et désinstallation ciblée.",
+      "en": "GNOME extension, GTK styles and a user-scoped Python installer; settings are backed up before changes and selectively restored."
+    }
+  },
+  {
+    "id": "waxal-modular",
+    "title": "WAXAL · Architecture modulaire",
+    "domain": "data",
+    "nature": "competition",
+    "status": "research",
+    "fr": {
+      "id": "waxal-modular",
+      "title": "WAXAL · Architecture modulaire",
+      "group": "",
+      "context": "Étude expérimentale · documentation locale",
+      "period": "",
+      "summary": "Étudier une post-correction linguistique contrôlée par le signal audio.",
+      "method": "Séparer transcription native, correction linguistique et vérification de concordance acoustique, avant transcription finale.",
+      "result": "Le rapport consolidé décrit une architecture implémentée et testée par composants, puis une simplification vers un routage par langue.",
+      "note": "La validation complète de la concordance acoustique n’a pas été atteinte. Ne pas attribuer le résultat de compétition à cette architecture exploratoire.",
+      "paragraphs": [
+        "Étudier une post-correction linguistique contrôlée par le signal audio.",
+        "Séparer transcription native, correction linguistique et vérification de concordance acoustique, avant transcription finale.",
+        "Le rapport consolidé décrit une architecture implémentée et testée par composants, puis une simplification vers un routage par langue."
+      ],
+      "stack": [
+        "Python",
+        "ASR",
+        "CTC"
+      ],
+      "code": null
+    },
+    "en": {
+      "id": "waxal-modular",
+      "title": "WAXAL · Modular architecture",
+      "group": "",
+      "context": "Experimental study · local documentation",
+      "period": "",
+      "summary": "Exploring language correction constrained by the audio signal.",
+      "method": "Separate native transcription, language correction and acoustic consistency checks before producing the final transcript.",
+      "result": "The consolidated report describes implementation and component testing, followed by simplification to language-specific routing.",
+      "note": "Full acoustic consistency validation was not reached. The competition result must not be attributed to this exploratory architecture.",
+      "paragraphs": [
+        "Exploring language correction constrained by the audio signal.",
+        "Separate native transcription, language correction and acoustic consistency checks before producing the final transcript.",
+        "The consolidated report describes implementation and component testing, followed by simplification to language-specific routing."
+      ],
+      "stack": [
+        "Python",
+        "ASR",
+        "CTC"
+      ],
+      "code": null
+    },
+    "sources": [
+      {
+        "label": "Rapport technique consolidé WAXAL · phase B",
+        "kind": "document"
+      }
+    ],
+    "role": {
+      "fr": "Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.",
+      "en": "Exploratory work documented in the project files; scope described below."
+    },
+    "decision": {
+      "fr": "Séparer transcription native, correction linguistique et vérification de concordance acoustique, avant transcription finale.",
+      "en": "Separate native transcription, language correction and acoustic consistency checks before producing the final transcript."
+    }
+  },
+  {
+    "id": "fongbe-asr",
+    "title": "Fongbe · Reconnaissance vocale tonale",
+    "domain": "data",
+    "nature": "competition",
+    "status": "research",
+    "fr": {
+      "id": "fongbe-asr",
+      "title": "Fongbe · Reconnaissance vocale tonale",
+      "group": "",
+      "context": "Étude expérimentale · documentation locale",
+      "period": "",
+      "summary": "Préserver les distinctions tonales dans une chaîne de transcription frugale.",
+      "method": "Code d’entraînement CTC sur w2v-BERT, locuteurs de validation séparés, normalisation tonale, syllabification et préparation d’un export quantifié.",
+      "result": "Chaîne expérimentale et scripts de préparation documentés ; pas de score officiel revendiqué.",
+      "note": "Un premier essai utilisait des données non autorisées pour la compétition : il reste hors compétition. La nouvelle chaîne prévoit les données autorisées, sans résultat final établi. Aucun audio ni transcription redistribué.",
+      "paragraphs": [
+        "Préserver les distinctions tonales dans une chaîne de transcription frugale.",
+        "Code d’entraînement CTC sur w2v-BERT, locuteurs de validation séparés, normalisation tonale, syllabification et préparation d’un export quantifié.",
+        "Chaîne expérimentale et scripts de préparation documentés ; pas de score officiel revendiqué."
+      ],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "CTC",
+        "ASR"
+      ],
+      "code": null
+    },
+    "en": {
+      "id": "fongbe-asr",
+      "title": "Fongbe · Tonal Speech Recognition",
+      "group": "",
+      "context": "Experimental study · local documentation",
+      "period": "",
+      "summary": "Preserving tonal distinctions in a resource-conscious speech recognition pipeline.",
+      "method": "CTC training with w2v-BERT, speaker-disjoint validation, tonal normalisation, syllabification and quantised export preparation.",
+      "result": "Documented experimental pipeline and preparation scripts; no official score claimed.",
+      "note": "An earlier experiment used data not permitted in the competition and remains outside its results. The new pipeline specifies authorised data, with no established final result. No audio or transcripts are redistributed.",
+      "paragraphs": [
+        "Preserving tonal distinctions in a resource-conscious speech recognition pipeline.",
+        "CTC training with w2v-BERT, speaker-disjoint validation, tonal normalisation, syllabification and quantised export preparation.",
+        "Documented experimental pipeline and preparation scripts; no official score claimed."
+      ],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "CTC",
+        "ASR"
+      ],
+      "code": null
+    },
+    "sources": [
+      {
+        "label": "Fongbe · train_competition.py et rapport du premier essai",
+        "kind": "document"
+      }
+    ],
+    "role": {
+      "fr": "Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.",
+      "en": "Exploratory work documented in the project files; scope described below."
+    },
+    "decision": {
+      "fr": "Code d’entraînement CTC sur w2v-BERT, locuteurs de validation séparés, normalisation tonale, syllabification et préparation d’un export quantifié.",
+      "en": "CTC training with w2v-BERT, speaker-disjoint validation, tonal normalisation, syllabification and quantised export preparation."
+    }
+  }
+]

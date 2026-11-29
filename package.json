@@ -8,7 +8,12 @@
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "tsc -b --noEmit",
-    "test:static": "node scripts/verify-static.mjs"
+    "test:static": "node scripts/verify-static.mjs",
+    "test": "npm run test:static && playwright test",
+    "test:browser": "playwright test",
+    "test:runtime": "node scripts/check-runtime.mjs",
+    "screenshots": "node scripts/visual-review.mjs final",
+    "format": "prettier --write src/App.tsx src/atelier.css src/data/catalogue.ts src/data/entries.json src/routes.ts scripts/*.mjs tests/*.ts playwright.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",
@@ -18,14 +23,21 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10.4.20",
+    "lighthouse": "^13.6.0",
     "postcss": "^8.4.49",
+    "prettier": "^3.10.1",
     "sharp": "^0.35.5",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.6.3",
-    "vite": "^5.4.11"
+    "vite": "^8.4.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

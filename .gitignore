@@ -33,3 +33,7 @@ dist-ssr
 node_modules/
 dist/
 __pycache__/
+
+.private/
+
+/Dossier_maitre_Rudolf_Hounlete.docx
