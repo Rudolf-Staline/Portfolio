@@ -1,6 +1,6 @@
 # Rudolf Hounlete — Portfolio
 
-Portfolio multipage français/anglais : 30 études de cas et huit pages de navigation par langue, soit 76 pages statiques, plus une 404. React, TypeScript strict et Vite. Préparé pour Vercel, **non déployé par la refonte**.
+Portfolio multipage français/anglais : 22 études de cas et huit pages de navigation par langue, soit 60 pages statiques, plus une 404. React, TypeScript strict et Vite. Préparé pour Vercel, **non déployé par la refonte**.
 
 ## Démarrer
 

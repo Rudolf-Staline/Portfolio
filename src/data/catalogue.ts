@@ -65,6 +65,8 @@ export const labels = {
 };
 
 const hiddenProjects = new Set([
+  "horizon-planner", "ecc-laundry", "clarte", "expenses-tracker",
+  "omed-scripture", "base", "abaqus-structures", "hyperglass",
   "omed-player", "anglais", "rudolfos", "lifeos", "aurora-player",
 ]);
 export const catalogue = (entries as Entry[]).filter((entry) => !hiddenProjects.has(entry.id));
