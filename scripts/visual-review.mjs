@@ -12,7 +12,7 @@ const pages = [
   ["catalogue", "/projets/"],
   ["risksim", "/projets/risksim/"],
   ["financial", "/projets/financial-stress/"],
-  ["horizon", "/projets/horizon-planner/"],
+  ["dossier-jaune", "/projets/dossier-jaune/"],
   ["research", "/recherche/"],
   ["journey", "/parcours/"],
 ];

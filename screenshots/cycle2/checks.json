@@ -1,0 +1,296 @@
+[
+  {
+    "name": "home",
+    "width": 320,
+    "overflow": false,
+    "scrollWidth": 320,
+    "errors": []
+  },
+  {
+    "name": "catalogue",
+    "width": 320,
+    "overflow": false,
+    "scrollWidth": 320,
+    "errors": []
+  },
+  {
+    "name": "risksim",
+    "width": 320,
+    "overflow": false,
+    "scrollWidth": 320,
+    "errors": []
+  },
+  {
+    "name": "financial",
+    "width": 320,
+    "overflow": false,
+    "scrollWidth": 320,
+    "errors": []
+  },
+  {
+    "name": "horizon",
+    "width": 320,
+    "overflow": false,
+    "scrollWidth": 320,
+    "errors": []
+  },
+  {
+    "name": "research",
+    "width": 320,
+    "overflow": false,
+    "scrollWidth": 320,
+    "errors": []
+  },
+  {
+    "name": "journey",
+    "width": 320,
+    "overflow": false,
+    "scrollWidth": 320,
+    "errors": []
+  },
+  {
+    "name": "home",
+    "width": 390,
+    "overflow": false,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "name": "catalogue",
+    "width": 390,
+    "overflow": false,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "name": "risksim",
+    "width": 390,
+    "overflow": false,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "name": "financial",
+    "width": 390,
+    "overflow": false,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "name": "horizon",
+    "width": 390,
+    "overflow": false,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "name": "research",
+    "width": 390,
+    "overflow": false,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "name": "journey",
+    "width": 390,
+    "overflow": false,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "name": "home",
+    "width": 768,
+    "overflow": false,
+    "scrollWidth": 768,
+    "errors": []
+  },
+  {
+    "name": "catalogue",
+    "width": 768,
+    "overflow": false,
+    "scrollWidth": 768,
+    "errors": []
+  },
+  {
+    "name": "risksim",
+    "width": 768,
+    "overflow": false,
+    "scrollWidth": 768,
+    "errors": []
+  },
+  {
+    "name": "financial",
+    "width": 768,
+    "overflow": false,
+    "scrollWidth": 768,
+    "errors": []
+  },
+  {
+    "name": "horizon",
+    "width": 768,
+    "overflow": false,
+    "scrollWidth": 768,
+    "errors": []
+  },
+  {
+    "name": "research",
+    "width": 768,
+    "overflow": false,
+    "scrollWidth": 768,
+    "errors": []
+  },
+  {
+    "name": "journey",
+    "width": 768,
+    "overflow": false,
+    "scrollWidth": 768,
+    "errors": []
+  },
+  {
+    "name": "home",
+    "width": 1024,
+    "overflow": false,
+    "scrollWidth": 1024,
+    "errors": []
+  },
+  {
+    "name": "catalogue",
+    "width": 1024,
+    "overflow": false,
+    "scrollWidth": 1024,
+    "errors": []
+  },
+  {
+    "name": "risksim",
+    "width": 1024,
+    "overflow": false,
+    "scrollWidth": 1024,
+    "errors": []
+  },
+  {
+    "name": "financial",
+    "width": 1024,
+    "overflow": false,
+    "scrollWidth": 1024,
+    "errors": []
+  },
+  {
+    "name": "horizon",
+    "width": 1024,
+    "overflow": false,
+    "scrollWidth": 1024,
+    "errors": []
+  },
+  {
+    "name": "research",
+    "width": 1024,
+    "overflow": false,
+    "scrollWidth": 1024,
+    "errors": []
+  },
+  {
+    "name": "journey",
+    "width": 1024,
+    "overflow": false,
+    "scrollWidth": 1024,
+    "errors": []
+  },
+  {
+    "name": "home",
+    "width": 1440,
+    "overflow": false,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "name": "catalogue",
+    "width": 1440,
+    "overflow": false,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "name": "risksim",
+    "width": 1440,
+    "overflow": false,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "name": "financial",
+    "width": 1440,
+    "overflow": false,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "name": "horizon",
+    "width": 1440,
+    "overflow": false,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "name": "research",
+    "width": 1440,
+    "overflow": false,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "name": "journey",
+    "width": 1440,
+    "overflow": false,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "name": "home",
+    "width": 1920,
+    "overflow": false,
+    "scrollWidth": 1920,
+    "errors": []
+  },
+  {
+    "name": "catalogue",
+    "width": 1920,
+    "overflow": false,
+    "scrollWidth": 1920,
+    "errors": []
+  },
+  {
+    "name": "risksim",
+    "width": 1920,
+    "overflow": false,
+    "scrollWidth": 1920,
+    "errors": []
+  },
+  {
+    "name": "financial",
+    "width": 1920,
+    "overflow": false,
+    "scrollWidth": 1920,
+    "errors": []
+  },
+  {
+    "name": "horizon",
+    "width": 1920,
+    "overflow": false,
+    "scrollWidth": 1920,
+    "errors": []
+  },
+  {
+    "name": "research",
+    "width": 1920,
+    "overflow": false,
+    "scrollWidth": 1920,
+    "errors": []
+  },
+  {
+    "name": "journey",
+    "width": 1920,
+    "overflow": false,
+    "scrollWidth": 1920,
+    "errors": []
+  }
+]

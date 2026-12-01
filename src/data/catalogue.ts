@@ -64,14 +64,16 @@ export const labels = {
   },
 };
 
-export const catalogue = entries as Entry[];
+const hiddenProjects = new Set([
+  "omed-player", "anglais", "rudolfos", "lifeos", "aurora-player",
+]);
+export const catalogue = (entries as Entry[]).filter((entry) => !hiddenProjects.has(entry.id));
 export const featured = [
   "risksim",
   "financial-stress",
   "dossier-jaune",
   "automl",
   "05",
-  "horizon-planner",
 ];
 export const getEntry = (id: string) => catalogue.find((p) => p.id === id);
 const repo = (name: string, path = "") =>

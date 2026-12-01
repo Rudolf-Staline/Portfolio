@@ -45,11 +45,10 @@ for (const route of allRoutes) {
     `${route}: English alternate`,
   );
   assert(!html.includes("<!--app-html-->"));
-  assert(!html.includes("/projects/generated/"));
   assert(!html.includes("rudolf43.chatgpt.site"));
   if (m.section === "projects")
     assert.equal(
-      (html.match(/class="project-row"/g) || []).length,
+      (html.match(/class="project-card"/g) || []).length,
       catalogue.length,
       "all projects available without JavaScript",
     );

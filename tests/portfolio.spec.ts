@@ -4,12 +4,12 @@ test("catalogue search, accents, combined filters and reset", async ({
   page,
 }) => {
   await page.goto("/projets/");
-  const rows = page.locator(".project-row");
+  const rows = page.locator(".project-card");
   const count = await rows.count();
-  expect(count).toBeGreaterThan(30);
-  await page.getByRole("searchbox").fill("clarte");
+  expect(count).toBeGreaterThan(20);
+  await page.getByRole("searchbox").fill("geoai");
   await expect(rows).toHaveCount(1);
-  await expect(rows).toContainText("Clarté");
+  await expect(rows).toContainText("GeoAI");
   await page.getByRole("button", { name: "Réinitialiser" }).click();
   await page.getByLabel("Domaine", { exact: true }).selectOption("science");
   await page.getByLabel("Nature", { exact: true }).selectOption("academic");
@@ -98,7 +98,7 @@ test("no JavaScript: catalogue, navigation, studies still usable", async ({
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4173/projets/");
-  expect(await page.locator(".project-row").count()).toBeGreaterThan(30);
+  expect(await page.locator(".project-card").count()).toBeGreaterThan(20);
   await page.getByRole("link", { name: "RiskSim" }).first().click();
   await expect(page.locator("#results")).toContainText("application Windows");
   await context.close();
@@ -116,7 +116,7 @@ for (const width of [320, 390, 768, 1024, 1440, 1920])
       "/recherche/",
       "/parcours/",
       "/projets/risksim/",
-      "/en/projects/horizon-planner/",
+      "/en/projects/automl/",
       "/contact/",
     ]) {
       await page.goto(path);

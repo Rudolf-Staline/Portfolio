@@ -13,11 +13,10 @@
     "test:browser": "playwright test",
     "test:runtime": "node scripts/check-runtime.mjs",
     "screenshots": "node scripts/visual-review.mjs final",
-    "format": "prettier --write src/App.tsx src/atelier.css src/data/catalogue.ts src/data/entries.json src/routes.ts scripts/*.mjs tests/*.ts playwright.config.ts"
+    "format": "prettier --write src/App.tsx src/portfolio.css src/data/catalogue.ts src/data/entries.json src/routes.ts scripts/*.mjs tests/*.ts playwright.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",
-    "@fontsource-variable/newsreader": "^5.3.0",
     "@phosphor-icons/react": "^2.1.10",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

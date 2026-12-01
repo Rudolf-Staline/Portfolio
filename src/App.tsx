@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import {
   catalogue,
-  featured,
   getEntry,
   labels,
   type Entry,
@@ -18,7 +17,8 @@ import type { Locale } from "./data/architecture";
 import { contact } from "./data/profile";
 import Architecture from "./components/Architecture";
 import { cvVersions } from "./data/cvs";
-import { portraitSet, portraitSizes, imageSet } from "./images";
+import { portraitSet, imageSet } from "./images";
+import { projectVisuals } from "./data/projectVisuals";
 const words = {
   fr: {
     projects: "Projets",
@@ -186,239 +186,49 @@ function EvidenceArt({ id, locale }: { id: string; locale: Locale }) {
     );
   return null;
 }
-function Row({
-  entry,
-  locale,
-  number,
-}: {
-  entry: Entry;
-  locale: Locale;
-  number: number;
-}) {
+function ProjectArt({ entry, locale }: { entry: Entry; locale: Locale }) {
+  const visual = projectVisuals[entry.id];
+  const src = visual?.src || `/projects/illustrations/${entry.id}.svg`;
+  const capture = visual?.kind === "capture";
+  return <figure className="project-art">
+    <img src={src} alt={capture ? visual.alt : ""} loading="lazy" />
+    <figcaption>{capture ? t(locale, "Capture du projet", "Project screenshot") : t(locale, "Illustration conceptuelle", "Conceptual illustration")}</figcaption>
+  </figure>;
+}
+function Row({ entry, locale, number }: { entry: Entry; locale: Locale; number: number }) {
   const p = entry[locale];
-  return (
-    <article className="project-row">
-      <span className="folio">{String(number).padStart(2, "0")}</span>
-      <div>
-        <span className="row-domain">
-          {labels[locale].domains[entry.domain]}
-        </span>
-        <h2>
-          <ProjectLink id={entry.id} locale={locale}>
-            {p.title}
-            <Arrow />
-          </ProjectLink>
-        </h2>
-        <p>{p.summary}</p>
-        <span className="row-tech">{p.stack.join(" · ")}</span>
-      </div>
-      <div className="row-meta">
-        <span>{labels[locale].natures[entry.nature]}</span>
-        <span>{labels[locale].statuses[entry.status]}</span>
-      </div>
-    </article>
-  );
+  return <article className="project-card">
+    <ProjectLink id={entry.id} locale={locale} className="card-image-link" ><ProjectArt entry={entry} locale={locale} /></ProjectLink>
+    <div className="card-topline"><span>{String(number).padStart(2, "0")} / {labels[locale].domains[entry.domain]}</span><span>{labels[locale].statuses[entry.status]}</span></div>
+    <h3><ProjectLink id={entry.id} locale={locale}>{p.title}<Arrow /></ProjectLink></h3>
+    <p>{p.summary}</p>
+    <div className="card-details">
+      <div><span>{t(locale, "Approche", "Approach")}</span><p>{p.method}</p></div>
+      <div><span>{t(locale, "Résultat", "Outcome")}</span><p>{p.result}</p></div>
+    </div>
+    <span className="card-stack">{p.stack.slice(0, 3).join(" · ")}</span>
+    <ProjectLink id={entry.id} locale={locale} className="card-cta">{t(locale, "Découvrir le projet en détail", "Explore the full project")} <Arrow /></ProjectLink>
+  </article>;
 }
 function Home({ locale: l }: { locale: Locale }) {
-  return (
-    <>
-      <section className="hero">
-        <div className="hero-top">
-          <Label>{t(l, "Bénin → Casablanca", "Benin → Casablanca")}</Label>
-          <span>
-            {t(
-              l,
-              "Élève ingénieur · Promotion 2028",
-              "Engineering student · Class of 2028",
-            )}
-          </span>
-        </div>
-        <div className="hero-layout">
-          <div className="hero-copy">
-            <h1>
-              Rudolf
-              <br />
-              <em>
-                Hounlete<span className="red">.</span>
-              </em>
-            </h1>
-            <p className="hero-intro">
-              {t(
-                l,
-                "Comprendre un problème. Construire un modèle. Le mettre à l’épreuve.",
-                "Understand the problem. Build a model. Put it to the test.",
-              )}
-            </p>
-            <p className="hero-description">
-              {t(
-                l,
-                "À Centrale Casablanca, je relie mathématiques appliquées, expérimentation et développement logiciel. Des données au système qui les utilise, je m’intéresse autant à la méthode qu’au résultat.",
-                "At Centrale Casablanca, I bring together applied mathematics, experimentation and software development. From data to the systems that use it, I care about how a result is obtained—and what it can actually support.",
-              )}
-            </p>
-            <div className="actions">
-              <a className="button" href={sectionPath("projects", l)}>
-                {t(l, "Explorer mes travaux", "Explore my work")} <Arrow />
-              </a>
-              <a className="text-link" href={sectionPath("journey", l)}>
-                {t(l, "Mon parcours", "My background")} →
-              </a>
-            </div>
-          </div>
-          <figure className="portrait">
-            <div className="portrait-mat">
-              <img
-                src="/images/portrait.webp"
-                srcSet={portraitSet}
-                sizes={portraitSizes}
-                width="1000"
-                height="1000"
-                alt="Rudolf Hounlete"
-              />
-            </div>
-            <figcaption>
-              <span>01 — {t(l, "En chemin", "A work in progress")}</span>
-              <span>
-                {t(l, "Ingénierie généraliste", "Generalist engineering")}
-              </span>
-            </figcaption>
-          </figure>
-        </div>
-        <div className="hero-fields">
-          <span>{t(l, "Mathématiques & données", "Mathematics & data")}</span>
-          <span>{t(l, "Logiciels & produits", "Software & products")}</span>
-          <span>{t(l, "Physique & simulation", "Physics & simulation")}</span>
-        </div>
-      </section>
-      <aside
-        className="competition-note"
-        aria-label={t(l, "Repères de compétition", "Competition highlights")}
-      >
-        <span>{t(l, "Résultats déclarés", "Author-reported results")}</span>
-        <p>
-          <strong>2 / 77</strong> African Credit Scoring{" "}
-          <span aria-hidden="true">·</span> <strong>4 / 262</strong> Financial
-          Stress
-        </p>
-        <a className="text-link" href={sectionPath("awards", l)}>
-          {t(l, "Distinctions & sources", "Awards & sources")} ↗
-        </a>
-      </aside>
-      <section className="selection">
-        <div className="section-heading">
-          <div>
-            <Label>01 / {t(l, "Sélection", "Selected work")}</Label>
-            <h2>
-              {t(l, "Des problèmes concrets,", "Real problems,")}
-              <br />
-              <em>
-                {t(
-                  l,
-                  "plusieurs façons de penser.",
-                  "different ways of thinking.",
-                )}
-              </em>
-            </h2>
-          </div>
-          <a className="text-link" href={sectionPath("projects", l)}>
-            {t(l, "Tous les projets", "All projects")} ({catalogue.length}) ↗
-          </a>
-        </div>
-        <div className="feature-main">
-          <div className="feature-visual">
-            <EvidenceArt id="risksim" locale={l} />
-          </div>
-          <div className="feature-copy">
-            <Label>
-              01 / {t(l, "Simulation · Stage", "Simulation · Internship")}
-            </Label>
-            <h3>
-              <ProjectLink id="risksim" locale={l}>
-                RiskSim <Arrow />
-              </ProjectLink>
-            </h3>
-            <p className="feature-deck">
-              {t(
-                l,
-                "Donner une forme lisible à l’incertitude.",
-                "Making uncertainty understandable.",
-              )}
-            </p>
-            <p>
-              {t(
-                l,
-                "Un registre de risques, des scénarios de coûts, une interface pour comparer les hypothèses. Un travail en binôme où j’ai pris en charge la restitution et l’outil autour du moteur.",
-                "A risk register, cost scenarios and an interface for comparing assumptions. Built in a pair, with my contribution focused on the analysis interface and the application around the engine.",
-              )}
-            </p>
-            <ProjectLink id="risksim" locale={l} className="text-link">
-              {t(l, "Lire l’étude", "Read the case study")} →
-            </ProjectLink>
-          </div>
-        </div>
-        <div className="feature-pair">
-          {["financial-stress", "automl"].map((id, i) => {
-            const p = getEntry(id)![l];
-            return (
-              <article key={id}>
-                <EvidenceArt id={id} locale={l} />
-                <Label>
-                  0{i + 2} /{" "}
-                  {t(l, "Modélisation & validation", "Modelling & validation")}
-                </Label>
-                <h3>
-                  <ProjectLink id={id} locale={l}>
-                    {p.title}
-                    <Arrow />
-                  </ProjectLink>
-                </h3>
-                <p>{p.summary}</p>
-              </article>
-            );
-          })}
-        </div>
-        <div className="selected-index">
-          {featured
-            .slice(4)
-            .concat("dossier-jaune")
-            .map((id, i) => (
-              <Row key={id} entry={getEntry(id)!} locale={l} number={i + 4} />
-            ))}
-        </div>
-      </section>
-      <section className="manifesto">
-        <Label>02 / {t(l, "Une démarche", "An approach")}</Label>
-        <h2>
-          {t(l, "Un résultat a de la valeur", "A result matters")}
-          <br />
-          <em>
-            {t(
-              l,
-              "quand on connaît ses limites.",
-              "when its limits are understood.",
-            )}
-          </em>
-        </h2>
-        <div>
-          <p>
-            {t(
-              l,
-              "Une stratégie Forex rejetée après évaluation, un protocole revu pour éviter une fuite de données, un modèle simple conservé après comparaison : ces décisions font aussi partie du travail d’ingénieur.",
-              "Rejecting a Forex strategy after evaluation, revising a protocol to prevent leakage, keeping a simpler model after comparison: these decisions are part of engineering too.",
-            )}
-          </p>
-          <a className="text-link" href={sectionPath("research", l)}>
-            {t(
-              l,
-              "Notes, méthodes & expériences",
-              "Notes, methods & experiments",
-            )}{" "}
-            ↗
-          </a>
-        </div>
-      </section>
-    </>
-  );
+  const [selected, setSelected] = useState(catalogue[0].id);
+  const entry = getEntry(selected) || catalogue[0];
+  const p = entry[l];
+  return <div className="observatory">
+    <section className="obs-intro">
+      <div className="obs-intro-main"><p className="obs-kicker"><span /> {t(l, "PORTFOLIO D’INGÉNIEUR", "ENGINEERING PORTFOLIO")} / 2026</p><h1>{t(l, "Donner forme", "Giving shape")}<br /><em>{t(l, "aux idées.", "to ideas.")}</em></h1><p className="obs-deck">{t(l, "Des données aux décisions, j’explore, j’expérimente et je construis des outils qui répondent à des problèmes concrets.", "From data to decisions, I explore, experiment and build tools for real-world problems.")}</p><a className="obs-action" href="#travaux">{t(l, "Explorer mes travaux", "Explore my work")} <span>↓</span></a></div>
+      <div className="obs-identity"><div className="obs-photo"><img src="/images/portrait.webp" srcSet={portraitSet} sizes="(max-width: 767px) 42vw, 220px" width="1000" height="1000" alt="Rudolf Hounlete" /></div><div><span>01 / {t(l, "À PROPOS", "ABOUT")}</span><h2>Rudolf<br />Hounlete<span>.</span></h2><p>{t(l, "Élève ingénieur à Centrale Casablanca. Originaire du Bénin.", "Engineering student at Centrale Casablanca. Originally from Benin.")}</p><a href={sectionPath("journey",l)}>{t(l, "Découvrir mon parcours", "My background")} ↗</a></div></div>
+      <div className="obs-vertical" aria-hidden="true">DATA / SCIENCE / SOFTWARE</div>
+    </section>
+    <section className="obs-work" id="travaux">
+      <div className="obs-section-head"><div><p className="obs-kicker">02 / {t(l, "TRAVAUX", "WORK")}</p><h2>{t(l, "Le travail en", "Work in")} <em>{t(l, "exploration.", "focus.")}</em></h2></div><p>{t(l, "Sélectionnez un projet pour en découvrir l’approche et le résultat.", "Select a project to explore its approach and outcome.")}</p></div>
+      <div className="obs-workspace">
+        <div className="obs-list"><div className="obs-list-head"><span>INDEX / {catalogue.length}</span><a href={sectionPath("projects", l)}>{t(l, "Filtrer", "Filter")} ↗</a></div><div className="obs-list-scroll">{catalogue.map((item, i) => <button key={item.id} type="button" className={item.id === selected ? "is-active" : ""} aria-pressed={item.id === selected} onClick={() => setSelected(item.id)}><span>{String(i+1).padStart(2,"0")}</span><strong>{item[l].title}</strong><span aria-hidden="true">↗</span></button>)}</div><noscript><a href={sectionPath("projects",l)}>{t(l,"Voir tous les projets", "See all projects")} ↗</a></noscript></div>
+        <article className="obs-feature" aria-live="polite"><div className="obs-feature-head"><span>{labels[l].domains[entry.domain]}</span><span>{labels[l].statuses[entry.status]}</span></div><ProjectArt entry={entry} locale={l} /><div className="obs-feature-body"><div><span className="obs-mini">{t(l,"PROJET SÉLECTIONNÉ", "SELECTED PROJECT")}</span><h3>{p.title}</h3><p>{p.summary}</p></div><div className="obs-detail"><span className="obs-mini">{t(l,"L’APPROCHE", "APPROACH")}</span><p>{p.method}</p><span className="obs-mini">{t(l,"RÉSULTAT", "OUTCOME")}</span><p>{p.result}</p></div></div><div className="obs-feature-foot"><span>{p.stack.slice(0,3).join(" / ")}</span><ProjectLink id={entry.id} locale={l}>{t(l,"Voir le projet", "View project")} ↗</ProjectLink></div></article>
+      </div>
+    </section>
+    <section className="obs-close"><span>03 / {t(l,"DÉMARCHE", "APPROACH")}</span><h2>{t(l,"Faire, vérifier,", "Build, test,")}<br /><em>{t(l,"apprendre.", "learn.")}</em></h2><div><p>{t(l,"Un modèle utile commence par une bonne question et se construit avec des résultats que l’on peut expliquer.", "A useful model starts with a good question and results that can be explained.")}</p><a href={sectionPath("research",l)}>{t(l,"Explorer ma démarche", "Explore my approach")} ↗</a></div></section>
+  </div>;
 }
 function Catalogue({ locale: l }: { locale: Locale }) {
   const [query, setQuery] = useState(""),
@@ -531,14 +341,14 @@ function Catalogue({ locale: l }: { locale: Locale }) {
           </button>
         </div>
         {filtered.length ? (
-          filtered.map((e) => (
+          <div className="project-grid">{filtered.map((e) => (
             <Row
               key={e.id}
               entry={e}
               locale={l}
               number={catalogue.indexOf(e) + 1}
             />
-          ))
+          ))}</div>
         ) : (
           <div className="empty">
             <h2>
@@ -587,6 +397,7 @@ function Study({ entry: e, locale: l }: { entry: Entry; locale: Locale }) {
           <span>{p.stack.join(" / ")}</span>
         </div>
       </header>
+      <div className="study-cover"><ProjectArt entry={e} locale={l} /></div>
       <div className="study-layout">
         <aside className="study-nav">
           <Label>{t(l, "Dans cette étude", "In this study")}</Label>
@@ -811,7 +622,6 @@ function ScienceDemo({ locale: l }: { locale: Locale }) {
 function Research({ locale: l }: { locale: Locale }) {
   const ids = [
     "05",
-    "abaqus-structures",
     "name-that-llm",
     "03",
     "geoai",
@@ -842,9 +652,11 @@ function Research({ locale: l }: { locale: Locale }) {
           )}
         </p>
       </div>
-      {ids.map((id, i) => (
-        <Row key={id} entry={getEntry(id)!} locale={l} number={i + 1} />
-      ))}
+      <div className="research-list">
+        {ids.map((id, i) => (
+          <Row key={id} entry={getEntry(id)!} locale={l} number={i + 1} />
+        ))}
+      </div>
     </>
   );
 }
@@ -978,7 +790,7 @@ const capacities = [
       "Build usable software",
       "Separate domain logic, storage and interface; make errors and decisions understandable.",
     ],
-    ids: ["risksim", "dossier-jaune", "horizon-planner", "base"],
+    ids: ["risksim", "dossier-jaune", "automl"],
     tech: "React · TypeScript · FastAPI · PostgreSQL",
   },
   {
@@ -1111,8 +923,8 @@ function CV({ locale: l }: { locale: Locale }) {
         title="Curriculum vitæ."
         description={t(
           l,
-          "Une version française existante, disponible en PDF et en format modifiable.",
-          "The existing French CV, available as a PDF and an editable document.",
+          "Le CV à une page, disponible en PDF et en format Word modifiable.",
+          "The one-page CV, available as a PDF and an editable document.",
         )}
       />
       <div className="cv-layout">
@@ -1147,15 +959,15 @@ function CV({ locale: l }: { locale: Locale }) {
           <p>
             {t(
               l,
-              "Ce CV est une archive du document disponible au début de la refonte. Il décrit une sélection de 14 projets ; le catalogue du site est plus étendu et reflète les corrections de l’audit.",
-              "This CV is the document available at the start of the redesign. It covers 14 selected projects; the website catalogue is broader and incorporates the audit corrections.",
+              "Le CV présente le stage RiskSim, une sélection de projets et les résultats de compétition. Le catalogue du site reste plus étendu et détaille la méthode et les limites de chaque travail.",
+              "The CV covers the RiskSim internship, a selection of projects and competition results. The website catalogue is broader and details the method and limitations of each piece of work.",
             )}
           </p>
           <p className="note">
             {t(
               l,
-              "Le document conserve un ancien lien de portfolio et le jalon historique de 393 tests AutoML. Les classements y sont déclaratifs. Aucune version anglaise ou spécialisée fictive n’est proposée.",
-              "The document retains an earlier portfolio URL and the historical 393-test AutoML milestone. Rankings are author-reported. No invented English or specialised version is offered.",
+              "Le document reprend le jalon de 393 tests AutoML. Les classements y sont déclaratifs, avec leur provenance. Aucune version anglaise ou spécialisée fictive n’est proposée.",
+              "The document includes the 393-test AutoML milestone. Rankings are author-reported, with their provenance. No invented English or specialised version is offered.",
             )}
           </p>
           {cvVersions.map((cv) => (
