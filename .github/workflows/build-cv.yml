@@ -1,43 +1,60 @@
-name: Build CV PDF
+name: Build CV PDF and DOCX
 
 on:
   workflow_dispatch:
   push:
     branches:
       - main
+      - portfolio-redesign
     paths:
-      - "cv/CV_Rudolf_HOUNLETE.html"
+      - "design/cv/**"
+      - "public/images/portrait.webp"
       - ".github/workflows/build-cv.yml"
 
 permissions:
   contents: write
 
+concurrency:
+  group: cv-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Install WeasyPrint
-        run: pip install --disable-pip-version-check weasyprint==66.0
-
-      - name: Render CV PDF
-        run: weasyprint cv/CV_Rudolf_HOUNLETE.html public/CV_Rudolf_HOUNLETE.pdf
-
-      - name: Commit generated PDF
+      - name: Install document dependencies
         run: |
-          if git diff --quiet -- public/CV_Rudolf_HOUNLETE.pdf; then
-            echo "CV PDF is already up to date."
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core
+          pip install --disable-pip-version-check python-docx==1.2.0 Pillow==11.3.0 reportlab==4.4.3
+      - name: Generate both CV formats from shared content and portrait
+        run: |
+          python design/cv/build_cv.py
+          python design/cv/build_visual_cv.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from docx import Document
+          d=json.loads(Path("design/cv/content.json").read_text())
+          assert d["projects"][0]["id"]=="risksim"
+          assert d["projects"][1]["id"]=="automl"
+          assert "5e" in next(p["proof"] for p in d["projects"] if p["id"]=="financial-stress")
+          assert "220" not in json.dumps(next(p for p in d["projects"] if p["id"]=="neurogolf"))
+          assert Path("public/CV_Rudolf_HOUNLETE.pdf").read_bytes().startswith(b"%PDF")
+          doc=Document("public/CV_Rudolf_HOUNLETE.docx")
+          assert doc.paragraphs
+          PY
+      - name: Commit generated CV files
+        run: |
+          if git diff --quiet -- public/CV_Rudolf_HOUNLETE.pdf public/CV_Rudolf_HOUNLETE.docx; then
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/CV_Rudolf_HOUNLETE.pdf
-          git commit -m "build(cv): regenerate portfolio PDF"
+          git add public/CV_Rudolf_HOUNLETE.pdf public/CV_Rudolf_HOUNLETE.docx
+          git commit -m "build(cv): regenerate PDF and DOCX from updated content"
           git push
