@@ -1825,3 +1825,8 @@ p {
     max-width: 100%;
   }
 }
+
+/* Consistent monochrome portrait, preserving the original image asset. */
+img[src="/images/portrait.webp"] {
+  filter: grayscale(100%);
+}
