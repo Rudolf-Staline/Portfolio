@@ -249,9 +249,9 @@
       "result": "Le rapport local décrit un assemblage Sunbird/MMS par langue. Bronze déclaré par l’auteur ; aucun score présenté comme revérifié ici.",
       "method": "Le rapport consolidé distingue socle CTC, architecture modulaire de post-correction et routage par langue.",
       "paragraphs": [
-        "Séparer les locuteurs entre entraînement et validation, et distinguer une erreur de reconnaissance d’un échec technique ou d’une sortie vide.",
-        "Le rapport consolidé distingue socle CTC, architecture modulaire de post-correction et routage par langue.",
-        "Le rapport local décrit un assemblage Sunbird/MMS par langue. Bronze déclaré par l’auteur ; aucun score présenté comme revérifié ici."
+        "J’ai préparé les enregistrements en lingala, luganda et shona et construit une chaîne d’entraînement CTC avec évaluation WER/CER par langue.",
+        "La validation sépare les locuteurs afin d’évaluer des voix inédites. L’audit de 4 253 prédictions historiques distingue erreurs de transcription, sorties vides et échecs techniques.",
+        "L’architecture exploratoire de correction linguistique et contrôle acoustique a ensuite été simplifiée vers un routage Sunbird/MMS par langue, documenté dans le rapport consolidé."
       ],
       "stack": [
         "Python",
@@ -274,9 +274,9 @@
       "result": "The local report describes a language-specific Sunbird/MMS ensemble. Bronze reported by the author; no score is claimed as independently reverified here.",
       "method": "The consolidated report separates a CTC foundation, modular post-correction and language-specific routing.",
       "paragraphs": [
-        "Séparer les locuteurs entre entraînement et validation, et distinguer une erreur de reconnaissance d’un échec technique ou d’une sortie vide.",
-        "The consolidated report separates a CTC foundation, modular post-correction and language-specific routing.",
-        "The local report describes a language-specific Sunbird/MMS ensemble. Bronze reported by the author; no score is claimed as independently reverified here."
+        "I prepared Lingala, Luganda and Shona recordings and built a CTC training pipeline with language-specific WER/CER evaluation.",
+        "Validation separates speakers to evaluate unseen voices. An audit of 4,253 historical predictions distinguishes transcription errors, empty outputs and technical failures.",
+        "The exploratory linguistic correction and acoustic verification architecture was subsequently simplified into language-specific Sunbird/MMS routing, documented in the consolidated report."
       ],
       "stack": [
         "Python",

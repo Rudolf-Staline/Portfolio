@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   catalogue,
+  majorProjects,
   getEntry,
   labels,
   type Entry,
@@ -192,7 +193,7 @@ function ProjectArt({ entry, locale }: { entry: Entry; locale: Locale }) {
   const capture = visual?.kind === "capture";
   return <figure className="project-art">
     <img src={src} alt={capture ? visual.alt : ""} loading="lazy" />
-    <figcaption>{capture ? t(locale, "Capture du projet", "Project screenshot") : t(locale, "Illustration conceptuelle", "Conceptual illustration")}</figcaption>
+    <figcaption>{capture ? t(locale, "Capture du projet", "Project screenshot") : visual?.kind === "generated" ? t(locale, "Illustration générée par IA", "AI-generated illustration") : t(locale, "Schéma conceptuel", "Conceptual diagram")}</figcaption>
   </figure>;
 }
 function Row({ entry, locale, number }: { entry: Entry; locale: Locale; number: number }) {
@@ -208,26 +209,28 @@ function Row({ entry, locale, number }: { entry: Entry; locale: Locale; number: 
     </div>
     <span className="card-stack">{p.stack.slice(0, 3).join(" · ")}</span>
     <ProjectLink id={entry.id} locale={locale} className="card-cta">{t(locale, "Découvrir le projet en détail", "Explore the full project")} <Arrow /></ProjectLink>
+    {p.code && <a className="code-link" href={p.code}>{t(locale, "Code source", "Source code")} <Arrow /></a>}
   </article>;
 }
 function Home({ locale: l }: { locale: Locale }) {
-  const [selected, setSelected] = useState(catalogue[0].id);
-  const entry = getEntry(selected) || catalogue[0];
+  const [selected, setSelected] = useState(majorProjects[0].id);
+  const entry = getEntry(selected) || majorProjects[0];
   const p = entry[l];
   return <div className="observatory">
     <section className="obs-intro">
-      <div className="obs-intro-main"><p className="obs-kicker"><span /> {t(l, "PORTFOLIO D’INGÉNIEUR", "ENGINEERING PORTFOLIO")} / 2026</p><h1>{t(l, "Donner forme", "Giving shape")}<br /><em>{t(l, "aux idées.", "to ideas.")}</em></h1><p className="obs-deck">{t(l, "Des données aux décisions, j’explore, j’expérimente et je construis des outils qui répondent à des problèmes concrets.", "From data to decisions, I explore, experiment and build tools for real-world problems.")}</p><a className="obs-action" href="#travaux">{t(l, "Explorer mes travaux", "Explore my work")} <span>↓</span></a></div>
+      <div className="obs-intro-main"><p className="obs-kicker"><span /> {t(l, "RUDOLF HOUNLETE / INGÉNIEUR EN FORMATION", "RUDOLF HOUNLETE / ENGINEERING STUDENT")} / 2026</p><h1>{t(l, "Donner forme", "Giving shape")}<br /><em>{t(l, "aux idées.", "to ideas.")}</em></h1><p className="obs-deck">{t(l, "Élève ingénieur à Centrale Casablanca (2028). Je relie mathématiques appliquées, intelligence artificielle et développement logiciel pour construire des outils concrets.", "Engineering student at Centrale Casablanca (2028). I connect applied mathematics, artificial intelligence and software development to build practical tools.")}</p><a className="obs-action" href="#travaux">{t(l, "Explorer mes travaux", "Explore my work")} <span>↓</span></a><div className="hero-links"><a href={sectionPath("cv",l)}>{t(l,"Consulter mon CV","View my CV")} ↗</a><a href={sectionPath("contact",l)}>{t(l,"Stage et collaboration","Internships & collaboration")} ↗</a></div></div>
       <div className="obs-identity"><div className="obs-photo"><img src="/images/portrait.webp" srcSet={portraitSet} sizes="(max-width: 767px) 42vw, 220px" width="1000" height="1000" alt="Rudolf Hounlete" /></div><div><span>01 / {t(l, "À PROPOS", "ABOUT")}</span><h2>Rudolf<br />Hounlete<span>.</span></h2><p>{t(l, "Élève ingénieur à Centrale Casablanca. Originaire du Bénin.", "Engineering student at Centrale Casablanca. Originally from Benin.")}</p><a href={sectionPath("journey",l)}>{t(l, "Découvrir mon parcours", "My background")} ↗</a></div></div>
       <div className="obs-vertical" aria-hidden="true">DATA / SCIENCE / SOFTWARE</div>
     </section>
     <section className="obs-work" id="travaux">
-      <div className="obs-section-head"><div><p className="obs-kicker">02 / {t(l, "TRAVAUX", "WORK")}</p><h2>{t(l, "Le travail en", "Work in")} <em>{t(l, "exploration.", "focus.")}</em></h2></div><p>{t(l, "Sélectionnez un projet pour en découvrir l’approche et le résultat.", "Select a project to explore its approach and outcome.")}</p></div>
+      <div className="obs-section-head"><div><p className="obs-kicker">02 / {t(l, "TRAVAUX", "WORK")}</p><h2>{t(l, "Les projets", "Selected")} <em>{t(l, "majeurs.", "work.")}</em></h2></div><p>{t(l, "Sélectionnez un projet pour en découvrir l’approche et le résultat.", "Select a project to explore its approach and outcome.")}</p></div>
       <div className="obs-workspace">
-        <div className="obs-list"><div className="obs-list-head"><span>INDEX / {catalogue.length}</span><a href={sectionPath("projects", l)}>{t(l, "Filtrer", "Filter")} ↗</a></div><div className="obs-list-scroll">{catalogue.map((item, i) => <button key={item.id} type="button" className={item.id === selected ? "is-active" : ""} aria-pressed={item.id === selected} onClick={() => setSelected(item.id)}><span>{String(i+1).padStart(2,"0")}</span><strong>{item[l].title}</strong><span aria-hidden="true">↗</span></button>)}</div><noscript><a href={sectionPath("projects",l)}>{t(l,"Voir tous les projets", "See all projects")} ↗</a></noscript></div>
-        <article className="obs-feature" aria-live="polite"><div className="obs-feature-head"><span>{labels[l].domains[entry.domain]}</span><span>{labels[l].statuses[entry.status]}</span></div><ProjectArt entry={entry} locale={l} /><div className="obs-feature-body"><div><span className="obs-mini">{t(l,"PROJET SÉLECTIONNÉ", "SELECTED PROJECT")}</span><h3>{p.title}</h3><p>{p.summary}</p></div><div className="obs-detail"><span className="obs-mini">{t(l,"L’APPROCHE", "APPROACH")}</span><p>{p.method}</p><span className="obs-mini">{t(l,"RÉSULTAT", "OUTCOME")}</span><p>{p.result}</p></div></div><div className="obs-feature-foot"><span>{p.stack.slice(0,3).join(" / ")}</span><ProjectLink id={entry.id} locale={l}>{t(l,"Voir le projet", "View project")} ↗</ProjectLink></div></article>
+        <div className="obs-list"><div className="obs-list-head"><span>INDEX / {majorProjects.length}</span><a href={sectionPath("projects", l)}>{t(l, "Tous les travaux", "All work")} ↗</a></div><div className="obs-list-scroll">{majorProjects.map((item, i) => <button key={item.id} type="button" className={item.id === selected ? "is-active" : ""} aria-pressed={item.id === selected} onClick={() => setSelected(item.id)}><span>{String(i+1).padStart(2,"0")}</span><strong>{item[l].title}</strong><span aria-hidden="true">↗</span></button>)}</div><noscript><a href={sectionPath("projects",l)}>{t(l,"Voir tous les projets", "See all projects")} ↗</a></noscript></div>
+        <article className="obs-feature" aria-live="polite"><div className="obs-feature-head"><span>{labels[l].domains[entry.domain]}</span><span>{labels[l].statuses[entry.status]}</span></div><ProjectArt entry={entry} locale={l} /><div className="obs-feature-body"><div><span className="obs-mini">{t(l,"PROJET SÉLECTIONNÉ", "SELECTED PROJECT")}</span><h3>{p.title}</h3><p>{p.summary}</p></div><div className="obs-detail"><span className="obs-mini">{t(l,"L’APPROCHE", "APPROACH")}</span><p>{p.method}</p><span className="obs-mini">{t(l,"RÉSULTAT", "OUTCOME")}</span><p>{p.result}</p></div></div><div className="obs-feature-foot"><span>{p.stack.slice(0,3).join(" / ")}</span><div className="feature-actions">{p.code && <a href={p.code}>{t(l,"Code source","Source code")} ↗</a>}<ProjectLink id={entry.id} locale={l}>{t(l,"Voir le projet", "View project")} ↗</ProjectLink></div></div></article>
       </div>
     </section>
-    <section className="obs-close"><span>03 / {t(l,"DÉMARCHE", "APPROACH")}</span><h2>{t(l,"Faire, vérifier,", "Build, test,")}<br /><em>{t(l,"apprendre.", "learn.")}</em></h2><div><p>{t(l,"Un modèle utile commence par une bonne question et se construit avec des résultats que l’on peut expliquer.", "A useful model starts with a good question and results that can be explained.")}</p><a href={sectionPath("research",l)}>{t(l,"Explorer ma démarche", "Explore my approach")} ↗</a></div></section>
+    <section className="home-capabilities"><Label>03 / {t(l,"COMPÉTENCES","SKILLS")}</Label><h2>{t(l,"Du modèle au produit.","From model to product.")}</h2><div className="home-skill-grid">{capacities.map((cap,i)=><article key={i}><span>0{i+1}</span><h3>{cap[l][0]}</h3><p>{cap.tech}</p><ProjectLink id={cap.ids[0]} locale={l}>{getEntry(cap.ids[0])![l].title} ↗</ProjectLink></article>)}</div><a href={sectionPath("skills",l)}>{t(l,"Toutes mes compétences","All skills")} ↗</a></section>
+    <section className="obs-close"><span>04 / {t(l,"DÉMARCHE", "APPROACH")}</span><h2>{t(l,"Faire, vérifier,", "Build, test,")}<br /><em>{t(l,"apprendre.", "learn.")}</em></h2><div><p>{t(l,"Un modèle utile commence par une bonne question et se construit avec des résultats que l’on peut expliquer.", "A useful model starts with a good question and results that can be explained.")}</p><a href={sectionPath("research",l)}>{t(l,"Explorer ma démarche", "Explore my approach")} ↗</a></div></section>
   </div>;
 }
 function Catalogue({ locale: l }: { locale: Locale }) {
@@ -341,14 +344,16 @@ function Catalogue({ locale: l }: { locale: Locale }) {
           </button>
         </div>
         {filtered.length ? (
-          <div className="project-grid">{filtered.map((e) => (
-            <Row
-              key={e.id}
-              entry={e}
-              locale={l}
-              number={catalogue.indexOf(e) + 1}
-            />
-          ))}</div>
+          <div className="curated-groups">
+            {([true,false] as const).map(major => {
+              const group = filtered.filter(e => majorProjects.some(p => p.id === e.id) === major);
+              if (!group.length) return null;
+              return <section className="curated-section" key={String(major)}>
+                <div className="curated-head"><Label>{major ? "01" : "02"} / {group.length}</Label><h2>{major ? t(l,"Projets majeurs","Selected projects") : t(l,"Explorations","Explorations")}</h2><p>{major ? t(l,"Les réalisations les plus substantielles, de la conception aux résultats.","Substantial work, from design to results.") : t(l,"Expériences, prototypes et pistes de recherche secondaires.","Experiments, prototypes and secondary research directions.")}</p></div>
+                <div className="project-grid">{group.map(e => <Row key={e.id} entry={e} locale={l} number={catalogue.indexOf(e)+1} />)}</div>
+              </section>;
+            })}
+          </div>
         ) : (
           <div className="empty">
             <h2>
@@ -397,6 +402,7 @@ function Study({ entry: e, locale: l }: { entry: Entry; locale: Locale }) {
           <span>{p.stack.join(" / ")}</span>
         </div>
       </header>
+      <div className="study-quicklinks">{p.code && <a href={p.code}>{t(l,"Code source sur GitHub","Source code on GitHub")} <Arrow /></a>}<a href="#results">{t(l,"Résultats et limites","Results and limitations")} ↓</a><a href="#sources">{t(l,"Sources et preuves","Sources and evidence")} ↓</a></div>
       <div className="study-cover"><ProjectArt entry={e} locale={l} /></div>
       <div className="study-layout">
         <aside className="study-nav">
@@ -1039,9 +1045,8 @@ function Contact({ locale: l }: { locale: Locale }) {
           <a href="https://github.com/Rudolf-Staline">
             GitHub / Rudolf-Staline <Arrow />
           </a>
-          <a href={sectionPath("cv", l)}>
-            {t(l, "Consulter le CV", "View CV")} <Arrow />
-          </a>
+          <a href="/CV_Rudolf_HOUNLETE.pdf" download>{t(l,"Télécharger le CV PDF","Download CV PDF")} ↓</a>
+          <a href={sectionPath("cv", l)}>{t(l, "Consulter le CV", "View CV")} <Arrow /></a>
         </div>
         <p>
           {t(
