@@ -1851,3 +1851,5 @@ img[src="/images/portrait.webp"] {
 .feature-actions a{white-space:nowrap}
 @media(max-width:767px){.home-skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-capabilities{padding:36px 0}.feature-actions{gap:8px}.curated-section+.curated-section{margin-top:40px}}
 @media(max-width:390px){.home-skill-grid{grid-template-columns:1fr}}
+
+.context-gallery{display:grid;gap:16px;margin:24px 0 40px}.context-gallery img{display:block;width:100%;height:auto;border-radius:3px}.context-gallery figcaption{font-size:.75rem;color:var(--muted);margin-top:6px}.context-gallery figure{margin:0}

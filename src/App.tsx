@@ -19,7 +19,7 @@ import { contact } from "./data/profile";
 import Architecture from "./components/Architecture";
 import { cvVersions } from "./data/cvs";
 import { portraitSet, imageSet } from "./images";
-import { projectVisuals } from "./data/projectVisuals";
+import { projectVisuals, contextualGallery } from "./data/projectVisuals";
 const words = {
   fr: {
     projects: "Projets",
@@ -192,7 +192,7 @@ function ProjectArt({ entry, locale }: { entry: Entry; locale: Locale }) {
   const src = visual?.src || `/projects/illustrations/${entry.id}.svg`;
   const capture = visual?.kind === "capture";
   return <figure className="project-art">
-    <img src={src} alt={capture ? visual.alt : ""} loading="lazy" />
+    <img src={src} srcSet={visual ? imageSet(entry.id) : undefined} sizes="(max-width: 767px) 90vw, 45vw" alt={capture ? visual.alt : ""} loading="lazy" />
     <figcaption>{capture ? t(locale, "Capture du projet", "Project screenshot") : visual?.kind === "generated" ? t(locale, "Illustration générée par IA", "AI-generated illustration") : t(locale, "Schéma conceptuel", "Conceptual diagram")}</figcaption>
   </figure>;
 }
@@ -425,6 +425,7 @@ function Study({ entry: e, locale: l }: { entry: Entry; locale: Locale }) {
             <p>{e.role[l]}</p>
           </section>
           <EvidenceArt id={e.id} locale={l} />
+          {contextualGallery[e.id]?.length > 0 && <section className="context-gallery"><h3>{t(l,"Illustrations du contexte","Context illustrations")}</h3><p className="note">{t(l,"Scènes fictives générées par IA : elles illustrent le sujet et ne documentent pas des événements réels.","Fictional AI-generated scenes: they illustrate the topic and do not document real events.")}</p>{contextualGallery[e.id].map(name=><figure key={name}><img src={`/projects/context/${name}.jpg`} alt="" loading="lazy" /><figcaption>{t(l,"Illustration générée par IA","AI-generated illustration")}</figcaption></figure>)}</section>}
           <section id="method" className="study-prose">
             <Label>02 / {t(l, "Méthode & choix", "Method & decisions")}</Label>
             <h2>
