@@ -100,45 +100,20 @@ a { color: inherit; text-decoration: none; }
 }
 .foot b { color: var(--ink); }
 
-
-/* Two-page editorial CV: readable, explicit page breaks. */
-html, body { height: auto; }
-body { font-size: 10pt; line-height: 1.46; }
-.page { width: 210mm; height: 297mm; padding: 14mm 15mm 12mm; overflow: visible; display:flex; flex-direction:column; break-after:page; }
-.page:last-child { break-after:auto; }
-.header { gap: 6mm; }
-.name { font-size: 27pt; }
-.role { font-size: 9pt; }
-.contact { font-size: 8pt; }
-.rule { margin: 4mm 0 5mm; }
-.content { grid-template-columns: minmax(0,1fr) 53mm; gap: 6mm; flex:1; }
-.section { margin-bottom: 5mm; }
-.label { font-size: 8pt; margin-bottom: 3mm; }
-.profile { font-size: 10pt; line-height: 1.46; }
-.entry h3, .project h3 { font-size: 12pt; }
-.entry .org, .entry .date { font-size: 8.5pt; }
-.entry li { margin-bottom: 1.4mm; }
-.project { padding: 3mm 0 3.5mm; break-inside:avoid; }
-.project-head { flex-wrap:wrap; gap:1mm 3mm; }
-.project .proof { font-size: 7.5pt; white-space:normal; }
-.project p { font-size: 9.5pt; color:var(--ink); margin-top: 1.4mm; }
-.project .stack { font-size: 7.6pt; color:var(--muted); margin-top: 1.8mm; }
-.skill-group h3 { font-size: 8pt; }
-.skill-group p, .cert b, .distinction span, .distinction b, .edu h3 { font-size: 9pt; }
-.cert span, .side-note, .edu p, .edu time { font-size: 8pt; }
-.edu { padding-top:2mm; margin-bottom:1mm; }
-.sidebar { padding-left: 4mm; }
-.foot { margin-top:auto; padding-top:2mm; font-size:7pt; }
-.page-two .content { grid-template-columns: minmax(0,1fr); }
-.page-two .project { padding:4mm 0; }
-.page-two .project p { max-width: 166mm; }
-.page-two .header { align-items:center; }
-.page-two .name { font-size:20pt; }
-.page-kicker { color:var(--muted); font-weight:700; font-size:8pt; letter-spacing:1pt; text-transform:uppercase; }
-@media screen { body { background:#e9e9e7; } .page { background:white; margin:8mm auto; } }
+/* Fit the approved design to one A4 sheet without clipping. */
+.page { padding: 9mm 13mm 6mm; height: auto; min-height: 0; overflow: visible; }
+body { font-size: 7.8pt; line-height: 1.30; }
+.section { margin-bottom: 2.2mm; }
+.project { padding-top: 0.85mm; }
+.project .stack { margin-top: 0.15mm; }
+.edu { padding-top: 0.8mm; }
+.profile { font-size: 8pt; line-height: 1.32; }
 </style>
 </head>
-<body><div class="page"><header class="header">
+<body>
+<div class="page">
+
+  <header class="header">
     <div>
       <div class="name">Rudolf Hounlete<span class="red">.</span></div>
       <div class="role">Élève ingénieur généraliste, Centrale Casablanca — données · IA appliquée · logiciel</div>
@@ -150,7 +125,17 @@ body { font-size: 10pt; line-height: 1.46; }
       github.com/Rudolf-Staline<br>
       rudolf-hounlete-portfolio.vercel.app
     </div>
-  </header><div class="rule"></div><div class="content"><main><section class="section"><h2 class="label">Profil</h2><p class="profile">Élève ingénieur généraliste, je développe des systèmes techniques qui associent modélisation, validation expérimentale et intégration logicielle. Mes réalisations couvrent l’automatisation du machine learning, la gestion documentaire et la simulation de risques.</p></section><section class="section">
+  </header>
+  <div class="rule"></div>
+
+  <div class="content">
+    <main>
+      <section class="section">
+        <h2 class="label">Profil</h2>
+        <p class="profile">Je construis des produits techniques de bout en bout : données, modèles, backend et interface. Une application Windows livrée en stage, cinq compétitions de machine learning classées, une CLI AutoML couverte de tests — et quatorze projets documentés avec leur méthode et leurs limites sur mon portfolio.</p>
+      </section>
+
+      <section class="section">
         <h2 class="label">Expérience</h2>
         <div class="entry">
           <div class="entry-head"><h3>Stage — développement logiciel</h3><span class="date">Juil. → août 2026</span></div>
@@ -160,13 +145,61 @@ body { font-size: 10pt; line-height: 1.46; }
             <li>Proposé puis développé l’interface React/TypeScript reliée au moteur ; préparé la distribution Windows et la documentation.</li>
           </ul>
         </div>
-      </section><section class="section"><h2 class="label">Projets majeurs · ingénierie logicielle</h2><article class="project"><div class="project-head"><h3>Autonomous AutoML</h3><span class="proof">393 tests au jalon Build Week</span></div><p>Conçu un outil individuel de machine learning automatisé : du CSV au pipeline évalué, aux prédictions et au rapport HTML, pour la classification et la régression.</p><p>Prétraitements ajustés dans chaque pli, contrôles de fuite de données et recherche Optuna sous budget. Suivi des essais dans SQLite, reprise après interruption et vérification des exports. Développement assisté par Codex.</p><p class="stack">Python · scikit-learn · Optuna · SQLite · Pytest</p></article>
-<article class="project"><div class="project-head"><h3>Dossier Jaune — Framatex</h3><span class="proof">Projet d’innovation · prototype</span></div><p>Développé une plateforme documentaire pour les commandes textiles : espaces interne et client, droits par sous-dossier, versions et annotations PDF.</p><p>Organisation des circuits de validation et recherche textuelle avec FTS5 sous SQLite et tsvector/GIN sous PostgreSQL ; contrôle des accès avant restitution.</p><p class="stack">Python · FastAPI · PostgreSQL · JavaScript</p></article></section><section class="section">
+      </section>
+
+      <section class="section">
+        <h2 class="label">Projets sélectionnés</h2>
+        <article class="project">
+          <div class="project-head"><h3>Autonomous AutoML</h3><span class="proof">393 tests automatisés</span></div>
+          <p>CLI du CSV au modèle évalué, aux prédictions et au rapport HTML ; prétraitements ajustés par pli, contrôles de fuite, essais organisés dans SQLite pour reprendre une expérience interrompue.</p>
+          <p class="stack">Python · scikit-learn · Optuna · SQLite</p>
+        </article>
+        <article class="project">
+          <div class="project-head"><h3>Dossier Jaune</h3><span class="proof">Prototype en cours</span></div>
+          <p>Espace documentaire par commande pour des équipes textiles : espaces interne et client, droits par sous-dossier, annotations PDF versionnées.</p>
+          <p class="stack">React · TypeScript · Supabase</p>
+        </article>
+                <article class="project">
+          <div class="project-head"><h3>WAXAL ASR</h3><span class="proof">Bronze Zindi</span></div>
+          <p>Construit une chaîne de transcription en lingala, luganda et shona, de la préparation audio à l’entraînement CTC et à l’évaluation WER/CER par langue.</p>
+          <p class="stack">Python, PyTorch, CTC, traitement audio</p>
+        </article>
+                <article class="project">
+          <div class="project-head"><h3>Analyse Forex</h3><span class="proof">Protocole et verdict documentés</span></div>
+          <p>Développé une application séparant données, signaux et backtests ; exploité les pivots seulement après confirmation pour éviter l’information future.</p>
+          <p class="stack">Python, Pandas, Streamlit, SQLite</p>
+        </article>
+                <article class="project">
+          <div class="project-head"><h3>BioHub Cell Tracker</h3><span class="proof">Baseline V0 reproductible</span></div>
+          <p>Construit une chaîne de lecture Zarr, détection multi-échelle par Laplacien de Gauss et association des cellules entre volumes successifs.</p>
+          <p class="stack">Python, NumPy, SciPy, Zarr</p>
+        </article>
+        <article class="project">
+          <div class="project-head"><h3>GeoAI Aquaculture</h3><span class="proof">Bronze — Zindi</span></div>
+          <p>Séries radar et optiques incomplètes ; validation reproduisant les mois manquants du test, gradient boosting comparé à un GRU sur 1 821 observations.</p>
+          <p class="stack">Sentinel-1/2 · LightGBM · PyTorch</p>
+        </article>
+        <article class="project">
+          <div class="project-head"><h3>Financial Stress Prediction</h3><span class="proof">5ᵉ / 262 — Zindi</span></div>
+          <p>Variables mensuelles sur six mois de transactions ; comparaison des préparations et réglage LightGBM avec Optuna, résultats conservés par expérience.</p>
+          <p class="stack">Python · LightGBM · Optuna</p>
+        </article>
+        <article class="project">
+          <div class="project-head"><h3>NeuroGolf Championship</h3><span class="proof">Bronze — Kaggle</span></div>
+          <p>Règles de transformation de grilles ARC-AGI encodées en graphes ONNX de logique pure, sans poids entraînables, sous contrainte de compacité.</p>
+          <p class="stack">ONNX · ARC-AGI · logique algorithmique</p>
+        </article>
+      </section>
+
+      <section class="section">
         <h2 class="label">Formation</h2>
         <div class="edu"><time>2025 → 2028</time><div><h3>École Centrale Casablanca</h3><p>Cycle ingénieur généraliste · Maroc</p></div></div>
         <div class="edu"><time>2022 → 2025</time><div><h3>IMSP · Bénin</h3><p>Licence en technologies de l’information et de la communication (TIC) · MPSI / PCSI</p></div></div>
         <div class="edu"><time>2022</time><div><h3>Baccalauréat</h3><p>Séries mathématiques et sciences technologiques · Bénin</p></div></div>
-      </section></main><aside class="sidebar">
+      </section>
+    </main>
+
+    <aside class="sidebar">
       <section class="section">
         <h2 class="label">Compétences</h2>
         <div class="skill-group"><h3>Langages</h3><p>Python, TypeScript, Kotlin, SQL, C / C++</p></div>
@@ -183,8 +216,8 @@ body { font-size: 10pt; line-height: 1.46; }
 
       <section class="section">
         <h2 class="label">Langues</h2>
-        <div class="cert"><b>Français — C1</b></div>
-        <div class="cert"><b>Anglais — B2</b></div>
+        <div class="cert"><b>Français — C1</b><span>DALF C2 visé · oct. 2026</span></div>
+        <div class="cert"><b>Anglais — B2</b><span>Cambridge C1 visé · août 2026</span></div>
       </section>
 
       <section class="section">
@@ -201,7 +234,15 @@ body { font-size: 10pt; line-height: 1.46; }
         <h2 class="label">Intérêts</h2>
         <div class="skill-group"><p>Systèmes intelligents · finance quantitative · entrepreneuriat</p></div>
       </section>
-    </aside></div><footer class="foot"><span><b>Portfolio</b> — études de cas</span><span>rudolf-hounlete-portfolio.vercel.app</span><span>01 / 02</span></footer></div><div class="page page-two"><header class="header"><div><div class="name">Rudolf Hounlete<span class="red">.</span></div><div class="role">Projets majeurs · machine learning et modélisation</div></div><div class="page-kicker">CV / 2026</div></header><div class="rule"></div><div class="content"><main><section class="section"><h2 class="label">Recherche appliquée et validation</h2><article class="project"><div class="project-head"><h3>WAXAL ASR</h3><span class="proof">Médaille de bronze · Zindi</span></div><p>Construit une chaîne de reconnaissance vocale en lingala, luganda et shona : préparation audio, entraînement CTC, évaluation WER/CER par langue et séparation des locuteurs entre entraînement et validation.</p><p>Étudié une architecture modulaire de correction linguistique avec contrôle acoustique, puis un routage par langue Sunbird/MMS. Audit de 4 253 prédictions historiques.</p><p class="stack">Python · PyTorch · CTC · MMS · Traitement audio</p></article>
-<article class="project"><div class="project-head"><h3>Analyse quantitative Forex</h3><span class="proof">10 817 trades hors échantillon</span></div><p>Développé une application séparant données, signaux et backtests. Corrigé la confirmation temporelle des pivots pour éliminer l’information future et fixé le protocole walk-forward avant évaluation.</p><p>Intégré les coûts de transaction : espérance nette documentée de −0,0371 R. Conclusion négative conservée et stratégie clôturée plutôt que de sélectionner un résultat favorable.</p><p class="stack">Python · Pandas · Streamlit · SQLite · Backtesting</p></article>
-<article class="project"><div class="project-head"><h3>GeoAI Aquaculture</h3><span class="proof">Médaille de bronze · Zindi</span></div><p>Préparé des séries Sentinel radar et optiques incomplètes sur 1 821 observations. Validation à cinq plis et trois répétitions, séparation avant fenêtrage pour éviter les fuites.</p><p>Comparé LightGBM et un GRU masqué ; mélange 50/50 retenu pour sa robustesse. F1 OOF documenté : 0,981493.</p><p class="stack">Sentinel-1/2 · LightGBM · PyTorch · GRU</p></article>
-<article class="project"><div class="project-head"><h3>Financial Stress Prediction</h3><span class="proof">5ᵉ sur 262 · Zindi</span></div><p>Construit 257 variables à partir de 182 variables originales pour représenter six mois de transactions. Comparé les ablations et les configurations LightGBM sur un protocole séparant validation croisée et holdout.</p><p>EXP005 : ROC AUC 0,88514 en validation croisée et 0,88271 sur le jeu séparé.</p><p class="stack">Python · LightGBM · Optuna · Classification</p></article></section></main></div><footer class="foot"><span><b>Portfolio</b> — études de cas</span><span>rudolf-hounlete-portfolio.vercel.app</span><span>02 / 02</span></footer></div></body></html>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span><b>Portfolio</b> — études de cas vérifiables</span>
+    <span>rudolf-hounlete-portfolio.vercel.app</span>
+    <span>2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
