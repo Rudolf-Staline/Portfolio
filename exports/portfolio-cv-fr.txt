@@ -1,0 +1,145 @@
+Rudolf Hounlete.
+
+      Élève ingénieur généraliste, Centrale Casablanca — données · IA appliquée · logiciel
+
+      Casablanca, Maroc · nationalité béninoise
+
+      +212 7 75 39 01 60
+
+      rudolfhounlete1@gmail.com
+
+      github.com/Rudolf-Staline
+
+      rudolf-hounlete-portfolio.vercel.app
+
+        Profil
+
+        Je construis des produits techniques de bout en bout : données, modèles, backend et interface. Une application Windows livrée en stage, cinq compétitions de machine learning classées, une CLI AutoML couverte de tests — et quatorze projets documentés avec leur méthode et leurs limites sur mon portfolio.
+
+        Expérience
+
+          Stage — développement logiciel
+Juil. → août 2026
+
+          CHOUBEL CONSULTING, Casablanca — RiskSim, en binôme avec Daniel Awaga
+
+            Conçu le registre Excel, les visualisations et l’analyse de sensibilité pour comparer les scénarios de coûts et examiner la réserve budgétaire à prévoir ; le moteur Python est porté par mon binôme.
+
+            Proposé puis développé l’interface React/TypeScript reliée au moteur ; préparé la distribution Windows et la documentation.
+
+        Projets sélectionnés
+
+          Autonomous AutoML
+393 tests automatisés
+
+          CLI du CSV au modèle évalué, aux prédictions et au rapport HTML ; prétraitements ajustés par pli, contrôles de fuite, essais organisés dans SQLite pour reprendre une expérience interrompue.
+
+          Python · scikit-learn · Optuna · SQLite
+
+          Dossier Jaune
+Prototype en cours
+
+          Espace documentaire par commande pour des équipes textiles : espaces interne et client, droits par sous-dossier, annotations PDF versionnées.
+
+          React · TypeScript · Supabase
+
+          WAXAL ASR
+Bronze Zindi
+
+          Construit une chaîne de transcription en lingala, luganda et shona, de la préparation audio à l’entraînement CTC et à l’évaluation WER/CER par langue.
+
+          Python, PyTorch, CTC, traitement audio
+
+          Analyse Forex
+Protocole et verdict documentés
+
+          Développé une application séparant données, signaux et backtests ; exploité les pivots seulement après confirmation pour éviter l’information future.
+
+          Python, Pandas, Streamlit, SQLite
+
+          BioHub Cell Tracker
+Baseline V0 reproductible
+
+          Construit une chaîne de lecture Zarr, détection multi-échelle par Laplacien de Gauss et association des cellules entre volumes successifs.
+
+          Python, NumPy, SciPy, Zarr
+
+          GeoAI Aquaculture
+Bronze — Zindi
+
+          Séries radar et optiques incomplètes ; validation reproduisant les mois manquants du test, gradient boosting comparé à un GRU sur 1 821 observations.
+
+          Sentinel-1/2 · LightGBM · PyTorch
+
+          Financial Stress Prediction
+5ᵉ / 262 — Zindi
+
+          Variables mensuelles sur six mois de transactions ; comparaison des préparations et réglage LightGBM avec Optuna, résultats conservés par expérience.
+
+          Python · LightGBM · Optuna
+
+          NeuroGolf Championship
+Bronze — Kaggle
+
+          Règles de transformation de grilles ARC-AGI encodées en graphes ONNX de logique pure, sans poids entraînables, sous contrainte de compacité.
+
+          ONNX · ARC-AGI · logique algorithmique
+
+        Formation
+
+        2025 → 2028École Centrale Casablanca
+Cycle ingénieur généraliste · Maroc
+
+        2022 → 2025IMSP · Bénin
+Licence en technologies de l’information et de la communication (TIC) · MPSI / PCSI
+
+        2022Baccalauréat
+Séries mathématiques et sciences technologiques · Bénin
+
+        Compétences
+
+        Langages
+Python, TypeScript, Kotlin, SQL, C / C++
+
+        IA & données
+scikit-learn, LightGBM, PyTorch, Optuna, SHAP, Pandas, YOLOv8
+
+        Logiciel
+React, Vite, FastAPI, Flask, Jetpack Compose, PostgreSQL, SQLite, API REST
+
+        Ingénierie
+Git, Linux, tests automatisés, LaTeX, Raspberry Pi, LTspice
+
+        Certifications
+
+        Capstone : Project ManagementGoogle · 2025
+
+        Data Engineering Professional CertificateDeepLearning.AI · en cours
+
+        Langues
+
+        Français — C1DALF C2 visé · oct. 2026
+
+        Anglais — B2Cambridge C1 visé · août 2026
+
+        Distinctions
+
+        Stress financier · Zindi5ᵉ / 262
+
+        African Credit Scoring · Zindi2ᵉ / 77
+
+        NeuroGolf · KaggleBronze
+
+        GeoAI Aquaculture · ZindiBronze
+
+        WAXAL ASR · ZindiBronze
+
+        Classements et médailles déclarés par l’auteur et documentés, avec leurs limites de vérification, sur le portfolio.
+
+        Intérêts
+
+        Systèmes intelligents · finance quantitative · entrepreneuriat
+
+    Portfolio — études de cas vérifiables
+    rudolf-hounlete-portfolio.vercel.app
+    2026
