@@ -501,7 +501,6 @@ p {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  filter: grayscale(1);
 }
 
 .obs-identity span:first-child {
@@ -1377,7 +1376,6 @@ p {
   aspect-ratio: 1;
   object-fit: cover;
   border: 1px solid var(--line);
-  filter: grayscale(1);
 }
 
 .journey-intro p {
