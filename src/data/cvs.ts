@@ -4,21 +4,21 @@ export type CVVersion = {
   language: Locale;
   title: Record<Locale, string>;
   status: "archive" | "current";
-  files: { format: "PDF" | "DOCX"; href: string }[];
+  files: { format: "PDF" | "HTML"; href: string }[];
 };
 // Only existing, reviewed documents. Adding a version requires no component changes.
 export const cvVersions: CVVersion[] = [
   {
-    id: "general-fr-existing",
+    id: "general-fr-current",
     language: "fr",
     title: {
-      fr: "CV général · version existante",
-      en: "General CV · existing French version",
+      fr: "CV général · version actuelle",
+      en: "General CV · current French version",
     },
-    status: "archive",
+    status: "current",
     files: [
       { format: "PDF", href: "/CV_Rudolf_HOUNLETE.pdf" },
-      { format: "DOCX", href: "/CV_Rudolf_HOUNLETE.docx" },
+      { format: "HTML", href: "/CV_Rudolf_HOUNLETE.html" },
     ],
   },
 ];
