@@ -70,13 +70,7 @@ const hiddenProjects = new Set([
   "omed-player", "anglais", "rudolfos", "lifeos", "aurora-player",
 ]);
 export const catalogue = (entries as Entry[]).filter((entry) => !hiddenProjects.has(entry.id));
-export const featured = [
-  "risksim",
-  "financial-stress",
-  "dossier-jaune",
-  "automl",
-  "05",
-];
+export const featured = ["automl", "risksim", "dossier-jaune", "waxal", "03"];
 export const getEntry = (id: string) => catalogue.find((p) => p.id === id);
 const repo = (name: string, path = "") =>
   `https://github.com/Rudolf-Staline/${name}${path}`;

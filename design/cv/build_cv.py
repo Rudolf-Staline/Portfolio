@@ -234,7 +234,7 @@ def build(output):
     paragraph = document.add_paragraph()
     paragraph.paragraph_format.space_after = Pt(9)
     paragraph.paragraph_format.line_spacing = Pt(11)
-    link(paragraph, 'rudolf-portfolio.rudolf43.chatgpt.site', DATA['portfolio'], size=9.1, color=GRAY)
+    link(paragraph, 'rudolf-hounlete-portfolio.vercel.app', DATA['portfolio'], size=9.1, color=GRAY)
     set_font(paragraph.add_run('  ·  '), size=9.1, color=GRAY)
     link(paragraph, 'github.com/rudolf-staline', DATA['github'], size=9.1, color=GRAY)
     body(document, DATA['profile'], size=10.8, after=7)
@@ -246,7 +246,7 @@ def build(output):
     pf.keep_with_next = True
     pf.tab_stops.add_tab_stop(Pt(177))
     pf.tab_stops.add_tab_stop(Pt(354))
-    set_font(paragraph.add_run('3 bronzes\t2e sur 77\t4e sur 262'),
+    set_font(paragraph.add_run('3 bronzes\t2e sur 77\t5e sur 262'),
              size=16, bold=True, color=BLUE)
     paragraph = document.add_paragraph()
     pf = paragraph.paragraph_format
@@ -289,12 +289,12 @@ def build(output):
     project(document, 2, compact=True)
     project(document, 3, compact=True)
 
-    new_page(document, 'Projets de machine learning',
+    new_page(document, 'Projets techniques majeurs',
              'Modélisation, validation et développement de pipelines  ·  Projets 04 à 09')
     for n in range(4, 10):
         project(document, n)
 
-    new_page(document, 'Projets logiciels et expérimentaux',
+    new_page(document, 'Autres réalisations techniques',
              'Applications, systèmes physiques et analyse quantitative  ·  Projets 10 à 14')
     for n in range(10, 15):
         project(document, n)

@@ -86,7 +86,7 @@ txt('Rudolf',x,61,34,'R');txt('HOUNLETE',x,100,34,'C')
 txt('Machine learning',x,157,16,'B');txt('et développement logiciel',x,180,16,'B')
 y=218+para(D['profile'],x,218,w,9.2,13.3)
 line(x,y+17,w);y+=34
-for off,value,label in [(0,'3','bronzes Kaggle / Zindi'),(119,'2e / 77','African Credit Scoring'),(238,'4e / 262','Financial Stress')]:
+for off,value,label in [(0,'3','bronzes Kaggle / Zindi'),(119,'2e / 77','African Credit Scoring'),(238,'5e / 262','Financial Stress')]:
  txt(value,x+off,y,21,'C',BLUE);para(label,x+off,y+31,100,7.4,10.5,MUTED)
 y+=75
 mark('EXPÉRIENCE EN ENTREPRISE',x,y);y+=25
@@ -111,7 +111,7 @@ def page_header(n,title,sub):
  txt(sub,32,86,9,'R',MUTED)
  line(32,109,W-64)
 
-page_header(2,'Machine learning et outils métier','Projets 03 à 08 / Résultats, méthodes et contributions')
+page_header(2,'Projets techniques majeurs','Projets 03 à 08 / Résultats, méthodes et contributions')
 x1,x2,cw=32,310,253
 y=129
 for a,b in [(3,4),(5,6),(7,8)]:
@@ -122,7 +122,7 @@ for a,b in [(3,4),(5,6),(7,8)]:
 last=y
 assert last<790,('page2',last)
 footer(2);c.showPage()
-page_header(3,'Logiciel et expérimentation','Projets 09 à 14 / Applications, vision et systèmes physiques')
+page_header(3,'Autres réalisations techniques','Projets 09 à 14 / Applications, vision et systèmes physiques')
 y=132
 for a,b in [(9,10),(11,12),(13,14)]:
  h=max(project(D['projects'][a-1],a,x1,y,cw,False),project(D['projects'][b-1],b,x2,y,cw,False))

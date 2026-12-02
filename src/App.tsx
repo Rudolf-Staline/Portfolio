@@ -859,15 +859,15 @@ function Awards({ locale: l }: { locale: Locale }) {
     ],
     [
       "financial-stress",
-      "4 / 262",
+      "5 / 262",
       "Zindi",
       t(l, "Classement privé déclaré", "Reported private ranking"),
     ],
     [
       "neurogolf",
-      "220 / 2 963",
+      "Bronze",
       "Kaggle",
-      t(l, "Bronze déclaré", "Reported bronze"),
+      t(l, "Médaille déclarée", "Reported medal"),
     ],
     ["geoai", "Bronze", "Zindi", t(l, "Médaille déclarée", "Reported medal")],
     ["waxal", "Bronze", "Zindi", t(l, "Médaille déclarée", "Reported medal")],
