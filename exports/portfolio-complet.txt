@@ -1,0 +1,3697 @@
+# Portfolio — Textes des projets
+
+Source : 07c6a0a70253b372e214216cd65cd01b8470c2da
+
+## Autonomous AutoML [automl]
+
+### title
+
+Autonomous AutoML
+
+### context
+
+Projet individuel · Build Week
+
+### period
+
+2026
+
+### summary
+
+Passer d’un CSV à un modèle évalué et à un rapport, avec contrôle des fuites de données et reprise des expériences.
+
+### problem
+
+Un score peut être trop beau pour être vrai si une variable révèle la cible ou si le prétraitement voit les données de validation.
+
+### method
+
+Python, scikit-learn et Optuna ; SQLite pour le suivi des essais ; empreintes de fichiers et relecture des prédictions pour contrôler les exports.
+
+### result
+
+393 tests au jalon Build Week ; 451 tests déclarés dans le journal actuel. CLI, essais reprenables et rapport HTML.
+
+### note
+
+Tests documentés dans le dépôt, non réexécutés pendant la refonte. Le certificat généré par l’outil n’est pas une certification externe.
+
+### role
+
+Projet individuel : spécifications, pipeline tabulaire, suivi des essais et contrôles des exports, avec Codex comme assistant au développement.
+
+### paragraphs
+
+Autonomous AutoML est un outil en ligne de commande. Il prend un fichier CSV et une cible, entraîne des modèles de classification ou de régression, puis exporte le pipeline retenu, les prédictions et un rapport HTML autonome. Ce projet individuel a été réalisé pendant la Build Week.
+
+L’outil vise des scores crédibles. Les prétraitements sont ajustés dans chaque fold, de sorte que les données de validation n’influencent jamais l’entraînement, et il signale les variables qui copient la cible, les identifiants suspects et les informations qui n’existent qu’après le résultat. Optuna explore les modèles dans un budget fixé.
+
+Chaque essai, réussi ou non, est enregistré dans SQLite. Une expérience interrompue reprend où elle s’est arrêtée, et les fichiers exportés sont contrôlés par empreinte avant que les prédictions ne soient relues.
+
+Le jalon Build Week documentait 393 tests et trois démonstrations. Le journal actuel en déclare 451. Ces nombres ne constituent pas une exécution de tests réalisée pendant cette refonte. Codex a servi d’assistant au développement à partir de mes spécifications.
+
+### decision
+
+Ajuster les prétraitements dans chaque fold et conserver aussi les essais qui échouent. La fiabilité de l’évaluation passe avant la course au score.
+
+### stack
+
+Python · scikit-learn · Optuna · SQLite · Pytest
+
+### sources
+
+- Implementation status — https://github.com/Rudolf-Staline/autonomous-automl/blob/main/IMPLEMENTATION_STATUS.md
+- Fold evaluation — https://github.com/Rudolf-Staline/autonomous-automl/blob/main/src/autonomous_automl/evaluation/evaluator.py
+- Codex collaboration — https://github.com/Rudolf-Staline/autonomous-automl/blob/main/docs/CODEX_COLLABORATION.md
+
+---
+
+## RiskSim [risksim]
+
+### title
+
+RiskSim
+
+### context
+
+Stage · CHOUBEL CONSULTING
+
+### period
+
+Juil. - août 2026
+
+### summary
+
+Transformer un registre de risques en scénarios de coûts que l’on peut comparer et expliquer.
+
+### problem
+
+Laisser l’utilisateur modifier ses hypothèses, relancer la simulation et comparer des scénarios, à partir d’un registre de risques Excel.
+
+### method
+
+Simulation Monte Carlo (Python, NumPy) avec corrélations entre risques, percentiles et analyse de sensibilité ; interface React et TypeScript reliée au moteur.
+
+### result
+
+Une application Windows qui fonctionne en local : import et export Excel, édition des hypothèses, simulation et comparaison de scénarios.
+
+### note
+
+Les captures montrent la version S5 sur un scénario de démonstration. L’outil a été vérifié sur des cas synthétiques ; aucun dossier client réel n’a été utilisé.
+
+### role
+
+Développement en binôme. J’ai pris en charge le registre Excel, les visualisations, l’analyse de sensibilité, l’interface et la distribution Windows. Daniel Awaga a porté le moteur de calcul.
+
+### paragraphs
+
+RiskSim est un outil de simulation des coûts de projet, développé en binôme avec Daniel Awaga pendant le stage au service informatique de CHOUBEL CONSULTING à Casablanca, du 15 juillet au 28 août 2026. Il sert à évaluer le risque de dépasser un budget, notamment dans des études de faisabilité immobilière. Un registre peut contenir des risques rares mais coûteux, des aléas fréquents et des risques qui évoluent ensemble : la réserve à prévoir dépend de leur combinaison.
+
+À partir d’un registre Excel, le moteur Python simule de nombreux scénarios de coûts. L’utilisateur choisit les distributions, renseigne les corrélations entre risques, et obtient les percentiles P50, P80 et P90, la probabilité de dépasser le budget et le classement des risques qui pèsent le plus sur le résultat. Modifier une hypothèse et relancer le calcul montre tout de suite son effet.
+
+Daniel a porté le moteur de calcul. Ma contribution couvre le registre Excel, les visualisations des résultats, l’analyse de sensibilité, l’interface, ainsi que la distribution Windows et la documentation de prise en main. J’ai proposé de remplacer le prototype Streamlit par une interface React et TypeScript ; le tuteur a retenu cette proposition.
+
+Une règle de fonctionnement a compté : une matrice de corrélation invalide est refusée au lieu d’être corrigée en silence, pour que les hypothèses de l’utilisateur restent les siennes. Le périmètre porte sur les coûts ; la dimension des délais est reportée à une version suivante.
+
+### decision
+
+J’ai proposé le passage de Streamlit à React et TypeScript, retenu par le tuteur, pour faire évoluer l’interface autour du travail de l’utilisateur.
+
+### stack
+
+Python · NumPy · React · TypeScript · Monte Carlo
+
+### sources
+
+- CV · Rudolf Hounlete
+
+---
+
+## Dossier Jaune [dossier-jaune]
+
+### title
+
+Dossier Jaune
+
+### context
+
+Projet d’innovation · Centrale Casablanca
+
+### period
+
+2026
+
+### summary
+
+Donner aux équipes textiles et à leurs clients un espace commun pour suivre les pièces d’une commande.
+
+### problem
+
+Les pièces d’une commande textile circulent entre équipes et clients, avec des accès et des versions à maîtriser.
+
+### method
+
+Le code sépare accès, versions, recherche et circuits de validation. La recherche utilise FTS5 sous SQLite et tsvector/GIN sous PostgreSQL ; les droits sont appliqués avant restitution.
+
+### result
+
+Un prototype avec dossiers par commande, espace client, droits par sous-dossier et annotations PDF versionnées.
+
+### note
+
+Prototype d’innovation en cours. La recette métier est préparée, mais aucune validation par les collaborateurs n’est attestée dans le protocole public ; aucun gain industriel mesuré.
+
+### role
+
+Développement de la plateforme dans le cadre du projet d’innovation, traduction des besoins en parcours et évolution de l’ergonomie au fil des retours.
+
+### paragraphs
+
+Dans une commande textile, les documents circulent entre plusieurs intervenants. Le projet Dossier Jaune rassemble les pièces d’une commande dans un dossier commun, organisé en sous-dossiers métier.
+
+Le prototype prévoit un espace interne et un espace client. Chaque utilisateur accède aux documents selon ses droits. Un lecteur PDF permet d’annoter un fichier et de sauvegarder une nouvelle version.
+
+Je développe la plateforme et fais évoluer son ergonomie au fil des échanges du projet d’innovation. Le périmètre continue de s’affiner avec les retours du terrain.
+
+### decision
+
+Un dossier par commande, une création progressive et des droits par sous-dossier : l’organisation de l’outil suit celle du travail.
+
+### stack
+
+Python · FastAPI · PostgreSQL · JavaScript
+
+### sources
+
+- VERSION_0.20.md — https://github.com/Rudolf-Staline/Framatex/blob/c727a5aaadccde6946ec910362fb11ed59367c9f/VERSION_0.20.md
+- document_search.py — https://github.com/Rudolf-Staline/Framatex/blob/c727a5aaadccde6946ec910362fb11ed59367c9f/app/document_search.py
+- RECETTE_PILOTE.md — https://github.com/Rudolf-Staline/Framatex/blob/c727a5aaadccde6946ec910362fb11ed59367c9f/RECETTE_PILOTE.md
+
+---
+
+## WAXAL ASR [waxal]
+
+### title
+
+WAXAL ASR
+
+### context
+
+Google WAXAL ASR Challenge
+
+### period
+
+2026
+
+### summary
+
+Comparer et assembler des systèmes de reconnaissance vocale pour trois langues africaines.
+
+### problem
+
+Séparer les locuteurs entre entraînement et validation, et distinguer une erreur de reconnaissance d’un échec technique ou d’une sortie vide.
+
+### method
+
+Le rapport consolidé distingue socle CTC, architecture modulaire de post-correction et routage par langue.
+
+### result
+
+Le rapport local décrit un assemblage Sunbird/MMS par langue. Bronze déclaré par l’auteur ; aucun score présenté comme revérifié ici.
+
+### note
+
+Le dépôt public waxal concerne une autre variante wolof. La concordance acoustique de la variante modulaire n’a pas atteint une validation complète.
+
+### role
+
+Préparation audio, chaîne d’entraînement CTC et évaluation des erreurs par langue ; audit des prédictions historiques.
+
+### paragraphs
+
+J’ai préparé les enregistrements en lingala, luganda et shona et construit une chaîne d’entraînement CTC avec évaluation WER/CER par langue.
+
+La validation sépare les locuteurs afin d’évaluer des voix inédites. L’audit de 4 253 prédictions historiques distingue erreurs de transcription, sorties vides et échecs techniques.
+
+L’architecture exploratoire de correction linguistique et contrôle acoustique a ensuite été simplifiée vers un routage Sunbird/MMS par langue, documenté dans le rapport consolidé.
+
+### decision
+
+Séparer les locuteurs entre entraînement et validation pour évaluer la reconnaissance sur des voix inconnues.
+
+### stack
+
+Python · PyTorch · CTC · MMS · Traitement audio
+
+### sources
+
+- Rapport technique consolidé WAXAL · juillet–août 2026
+
+---
+
+## WAXAL · Architecture modulaire [waxal-modular]
+
+### title
+
+WAXAL · Architecture modulaire
+
+### context
+
+Étude expérimentale · documentation locale
+
+### summary
+
+Étudier une post-correction linguistique contrôlée par le signal audio.
+
+### method
+
+Séparer transcription native, correction linguistique et vérification de concordance acoustique, avant transcription finale.
+
+### result
+
+Le rapport consolidé décrit une architecture implémentée et testée par composants, puis une simplification vers un routage par langue.
+
+### note
+
+La validation complète de la concordance acoustique n’a pas été atteinte. Ne pas attribuer le résultat de compétition à cette architecture exploratoire.
+
+### role
+
+Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.
+
+### paragraphs
+
+Étudier une post-correction linguistique contrôlée par le signal audio.
+
+Séparer transcription native, correction linguistique et vérification de concordance acoustique, avant transcription finale.
+
+Le rapport consolidé décrit une architecture implémentée et testée par composants, puis une simplification vers un routage par langue.
+
+### decision
+
+Séparer transcription native, correction linguistique et vérification de concordance acoustique, avant transcription finale.
+
+### stack
+
+Python · ASR · CTC
+
+### sources
+
+- Rapport technique consolidé WAXAL · phase B
+
+---
+
+## Analyse Forex [03]
+
+### title
+
+Analyse Forex
+
+### context
+
+Projet personnel
+
+### period
+
+2026
+
+### summary
+
+Construire un backtest chronologique et établir, hors échantillon, que les coûts absorbent le signal testé.
+
+### problem
+
+Séparer données, signaux et évaluation, et garder une chronologie sans information future.
+
+### method
+
+Python, Pandas, Streamlit et SQLite ; données, signaux et backtests séparés ; validation walk-forward fixée à l’avance.
+
+### result
+
+Une campagne enregistrée de 10 817 trades hors échantillon donne une espérance nette de −0,0371 R. Le coût moyen (0,0414 R) absorbe le signal brut (0,0043 R).
+
+### note
+
+Un rapport antérieur reste non concluant sur 677 trades. Ces campagnes sont distinctes. Le rejet d’une stratégie n’implique pas l’arrêt du logiciel.
+
+### role
+
+Développement de l’application Python, des modules de signaux et de backtesting, et d’un protocole de validation fixé à l’avance.
+
+### paragraphs
+
+Un signal de trading doit être évalué avec les informations réellement disponibles au moment de la décision. Le scanner sépare données, signaux, backtests et suivi des sessions.
+
+La confirmation des pivots a été corrigée pour éviter de placer un signal avant sa date de connaissance. Le README signale que les résultats antérieurs étaient surévalués.
+
+La décomposition enregistrée sur six paires donne une espérance nette négative. L’intervalle conservateur groupé [−0,0739 ; −0,0101] R reste sous zéro. Cette campagne montre pourquoi les coûts doivent entrer dans la conclusion.
+
+Le rapport narratif et le fichier numérique concernent des campagnes différentes. Les rapprocher de leurs versions et données reste nécessaire ; le dépôt conserve aussi des outils de supervision paper/demo.
+
+### decision
+
+N’utiliser un signal qu’après sa confirmation et inclure les coûts de transaction dans le verdict.
+
+### stack
+
+Python · Pandas · Backtesting · Architecture logicielle
+
+### sources
+
+- Recorded decomposition — https://github.com/Rudolf-Staline/forex-supervised-scanner/blob/main/apps/forex-scanner/reports/real/edge_decomposition.json
+- Validation report — https://github.com/Rudolf-Staline/forex-supervised-scanner/blob/main/apps/forex-scanner/docs/edge_validation_report.md
+
+---
+
+## BioHub Cell Tracker [biohub]
+
+### title
+
+BioHub Cell Tracker
+
+### context
+
+Kaggle · Suivi cellulaire
+
+### period
+
+Baseline V0
+
+### summary
+
+Relier des cellules dans des volumes 3D successifs, y compris lorsqu’elles se divisent.
+
+### method
+
+Détecteur Laplacien de Gauss à sigma configuré ; association hongroise en unités physiques et hypothèses de division.
+
+### result
+
+Une chaîne reproductible de lecture Zarr, détection, association temporelle et export de soumission audité.
+
+### note
+
+Baseline V0 sans précision biologique ni classement établis. Les tests historiques ne sont pas réexécutés ici.
+
+### role
+
+Construction de la baseline : lecture Zarr, détection multi-échelle, association temporelle et export audité.
+
+### paragraphs
+
+Relier des cellules dans des volumes 3D successifs, y compris lorsqu’elles se divisent.
+
+Détecteur Laplacien de Gauss à sigma configuré ; association hongroise en unités physiques et hypothèses de division.
+
+Une chaîne reproductible de lecture Zarr, détection, association temporelle et export de soumission audité.
+
+### decision
+
+Effectuer les associations en unités physiques et contrôler les invariants du graphe avant l’export.
+
+### stack
+
+Python · NumPy · SciPy · Zarr · pandas
+
+### sources
+
+- Detection — https://github.com/Rudolf-Staline/biohub-cell-tracker/blob/main/src/biohub_tracker/detection.py
+- Tracking — https://github.com/Rudolf-Staline/biohub-cell-tracker/blob/main/src/biohub_tracker/tracking.py
+
+---
+
+## GeoAI Aquaculture [geoai]
+
+### title
+
+GeoAI Aquaculture
+
+### context
+
+GeoAI Aquaculture Pond Identification Challenge
+
+### period
+
+2026
+
+### summary
+
+Identifier des bassins aquacoles à partir de séries satellitaires incomplètes.
+
+### problem
+
+Douze mois d’observations à l’entraînement, mais seulement quatre à six mois radar consécutifs au test, avec des lacunes optiques en plus.
+
+### method
+
+1 821 observations, séparation avant fenêtrage, 5 plis × 3 répétitions ; LightGBM à 688 variables et GRU de 26 329 paramètres.
+
+### result
+
+Mélange LightGBM/GRU 50/50 : F1 OOF 0,981493 et AUC OOF 0,997225 documentés. Bronze déclaré par l’auteur.
+
+### note
+
+Les scores OOF sont locaux. La livraison finale est documentée, mais son lien avec la soumission médaillée reste à établir.
+
+### role
+
+Préparation des séries Sentinel, protocole de validation et comparaison de modèles de gradient boosting avec un GRU compact.
+
+### paragraphs
+
+Les observations originales sont réparties entre les plis avant la génération des fenêtres. Cette décision évite qu’une même série, vue sous deux fenêtres différentes, se retrouve à la fois dans l’entraînement et dans la validation.
+
+La livraison documentée retient un mélange à parts égales entre LightGBM et un GRU masqué. Le mélange 45/55 a une moyenne légèrement supérieure, mais le choix 50/50 suit une règle de robustesse et de simplicité ; il ne s’agit pas seulement de prendre le maximum observé.
+
+La calibration a été étudiée puis écartée : elle améliore certains indicateurs probabilistes tout en dégradant les critères retenus. La préparation finale décrit 14 568 vues, 344 itérations LightGBM et 20 époques GRU. Ce journal de livraison ne prouve pas à lui seul quel fichier a été soumis au classement.
+
+### decision
+
+Reproduire les mois manquants dans la validation pour mesurer les modèles dans des conditions proches de celles du test.
+
+### stack
+
+Python · LightGBM · PyTorch · GRU · Sentinel-1 / 2
+
+### sources
+
+- Final delivery — https://github.com/Rudolf-Staline/GeoAi/blob/main/docs/FINAL_DELIVERY.md
+- Fold construction — https://github.com/Rudolf-Staline/GeoAi/blob/main/src/geoai_aquaculture/validation/folds.py
+
+---
+
+## PediAppend [01]
+
+### title
+
+PediAppend
+
+### context
+
+Coding Week · Centrale Casablanca
+
+### period
+
+2026
+
+### summary
+
+Associer classification et explications SHAP dans un prototype académique consacré à l’appendicite pédiatrique.
+
+### problem
+
+Préparer les données, comparer des classifieurs en privilégiant le rappel, et expliquer la contribution de chaque variable.
+
+### method
+
+Préparation des données, comparaison de quatre classifieurs (SVM, Random Forest, LightGBM, CatBoost), explications SHAP, interface Flask.
+
+### result
+
+Un prototype web qui associe prédiction et explications, avec tests automatisés et graphiques d’évaluation.
+
+### note
+
+Prototype académique sans validation clinique. Le nettoyage apprend certaines transformations avant le split : le protocole doit être repris dans chaque partition avant de conclure sur la généralisation.
+
+### role
+
+Participation au projet collectif de Coding Week. Le dépôt documente préparation, modèles, explications et interface ; la répartition individuelle détaillée reste à préciser.
+
+### paragraphs
+
+PediAppend est un projet de la Coding Week de Centrale Casablanca. À partir du jeu de données de Regensburg (782 patients et 53 variables brutes issues d’observations cliniques, biologiques et échographiques), il prédit une appendicite pédiatrique et explique ses prédictions.
+
+Le projet couvre la préparation des données et la comparaison de quatre familles de classifieurs : SVM, Random Forest, LightGBM et CatBoost. Le rappel est l’indicateur suivi de près : dans ce contexte, manquer un cas n’a pas le même poids que signaler un cas à tort.
+
+Les analyses SHAP montrent quelles variables pèsent dans le modèle, notamment les observations échographiques, le diamètre de l’appendice et les marqueurs biologiques.
+
+Le prototype Flask permet de saisir les observations d’un patient et d’afficher la prédiction avec ses explications. Le dépôt contient le code, les tests automatisés et les graphiques d’évaluation. Il s’agit d’un projet académique : aucune validation clinique n’a été menée et l’outil n’est pas destiné aux soins.
+
+### decision
+
+Accorder une attention particulière au rappel, puis rendre visibles les variables qui pèsent sur la prédiction.
+
+### stack
+
+Python · scikit-learn · SHAP · Flask · Pytest
+
+### sources
+
+- Pipeline — https://github.com/Rudolf-Staline/Coding-week-project/blob/main/src/run.py
+- Preprocessing — https://github.com/Rudolf-Staline/Coding-week-project/blob/main/src/data_processing.py
+
+---
+
+## Stress financier [financial-stress]
+
+### title
+
+Stress financier
+
+### context
+
+Financial Stress Prediction Challenge
+
+### period
+
+2026
+
+### summary
+
+Représenter six mois de transactions pour prédire le stress financier.
+
+### problem
+
+Représenter l’évolution mensuelle des transactions sans perdre l’information que les totaux écrasent.
+
+### method
+
+Comparer des représentations mensuelles et leurs ablations sur un même protocole, en séparant validation croisée et jeu de validation.
+
+### result
+
+EXP005 : ROC AUC 0,88514 ± 0,00757 en validation croisée ; 0,88271 sur le jeu séparé. Le rang privé 5e/262 est déclaré par l’auteur.
+
+### note
+
+Métriques enregistrées, non reproduites lors de cet audit. Le classement privé n’a pas été vérifié nominativement.
+
+### role
+
+Construction de variables mensuelles et d’agrégats, comparaison des expériences, sélection de variables et réglage de LightGBM avec Optuna.
+
+### paragraphs
+
+Deux historiques peuvent avoir le même total et des trajectoires mensuelles opposées. L’expérience EXP005 construit 257 variables à partir de 182 variables originales, notamment des représentations mensuelles et des tendances.
+
+Un jeu de validation est séparé avant la validation croisée stratifiée à cinq plis sur l’entraînement. EXP005 utilise des paramètres LightGBM fixés ; l’usage d’Optuna appartient au travail exploratoire plus large et ne décrit pas un réglage imbriqué dans cette expérience.
+
+L’ablation EXP007 retire 12 variables et en conserve 245. L’AUC CV passe de 0,88514 à 0,88487, et l’AUC du jeu séparé de 0,88271 à 0,88210. La simplification n’apporte donc pas d’amélioration mesurée : conserver cette comparaison est aussi utile que conserver le meilleur score.
+
+### decision
+
+Représenter la trajectoire des transactions, puis mesurer l’apport de chaque changement de variables avec une validation séparée.
+
+### stack
+
+Python · LightGBM · Optuna · Classification
+
+### sources
+
+- EXP005 · implementation — https://github.com/Rudolf-Staline/financial-stress-prediction/blob/main/EXP005.py
+- EXP005 · metrics — https://github.com/Rudolf-Staline/financial-stress-prediction/blob/main/EXP005_metadata.json
+- EXP007 · ablation — https://github.com/Rudolf-Staline/financial-stress-prediction/blob/main/EXP007_metadata.json
+
+---
+
+## NeuroGolf [neurogolf]
+
+### title
+
+NeuroGolf
+
+### context
+
+Kaggle · NeuroGolf Championship
+
+### period
+
+2026
+
+### summary
+
+Construire des graphes ONNX pour des transformations de grilles sous contrainte de taille.
+
+### method
+
+Graphes ONNX de logique pure, sans poids entraînables, pour des transformations de grilles ARC-AGI sous contrainte de taille.
+
+### result
+
+400 artefacts ONNX présents dans le dépôt. Médaille de bronze Kaggle déclarée par l’auteur.
+
+### note
+
+La présence des graphes ne prouve ni leur score ni leur validité. La médaille n’a pas été vérifiée indépendamment.
+
+### role
+
+Construction de graphes ONNX de logique pure pour les transformations de grilles ARC-AGI.
+
+### paragraphs
+
+Encoder le raisonnement sur des grilles dans des graphes ONNX compacts. Médaille de bronze Kaggle.
+
+Graphes ONNX de logique pure, sans poids entraînables, pour des transformations de grilles ARC-AGI sous contrainte de taille.
+
+400 artefacts ONNX présents dans le dépôt. Médaille de bronze Kaggle déclarée par l’auteur.
+
+### decision
+
+Encoder directement les règles sans poids entraînables, dans une compétition où la taille de la solution fait partie du score.
+
+### stack
+
+ONNX · ARC-AGI · Raisonnement visuel
+
+### sources
+
+- ONNX artefacts — https://github.com/Rudolf-Staline/neurogolf
+
+---
+
+## Fongbe · Reconnaissance vocale tonale [fongbe-asr]
+
+### title
+
+Fongbe · Reconnaissance vocale tonale
+
+### context
+
+Étude expérimentale · documentation locale
+
+### summary
+
+Préserver les distinctions tonales dans une chaîne de transcription frugale.
+
+### method
+
+Code d’entraînement CTC sur w2v-BERT, locuteurs de validation séparés, normalisation tonale, syllabification et préparation d’un export quantifié.
+
+### result
+
+Chaîne expérimentale et scripts de préparation documentés ; pas de score officiel revendiqué.
+
+### note
+
+Un premier essai utilisait des données non autorisées pour la compétition : il reste hors compétition. La nouvelle chaîne prévoit les données autorisées, sans résultat final établi. Aucun audio ni transcription redistribué.
+
+### role
+
+Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.
+
+### paragraphs
+
+Préserver les distinctions tonales dans une chaîne de transcription frugale.
+
+Code d’entraînement CTC sur w2v-BERT, locuteurs de validation séparés, normalisation tonale, syllabification et préparation d’un export quantifié.
+
+Chaîne expérimentale et scripts de préparation documentés ; pas de score officiel revendiqué.
+
+### decision
+
+Code d’entraînement CTC sur w2v-BERT, locuteurs de validation séparés, normalisation tonale, syllabification et préparation d’un export quantifié.
+
+### stack
+
+Python · PyTorch · CTC · ASR
+
+### sources
+
+- Fongbe · train_competition.py et rapport du premier essai
+
+---
+
+## Feux intelligents [02]
+
+### title
+
+Feux intelligents
+
+### context
+
+Learning by Doing · Centrale Casablanca
+
+### period
+
+2025 - 2026
+
+### summary
+
+Relier la détection de véhicules par caméra à la commande de feux sur un carrefour miniature.
+
+### problem
+
+Adapter les phases aux flux observés en respectant les combinaisons de voies compatibles.
+
+### method
+
+Estimation des flux avec YOLOv8 et K-Means ; sélection de phases compatibles et pilotage des feux sur Raspberry Pi.
+
+### result
+
+Une maquette de carrefour dont les feux réagissent à une estimation visuelle du trafic.
+
+### note
+
+Maquette académique : pas de validation de sécurité routière ni de gain mesuré sur un carrefour réel. La répartition détaillée des contributions collectives reste à préciser.
+
+### role
+
+Participation au projet collectif Learning by Doing : chaîne vision, décision et commande documentée dans le CV. Attribution individuelle de chaque module à préciser.
+
+### paragraphs
+
+Une voie attend au rouge pendant qu’une autre, presque vide, garde le vert. Ce projet de Learning by Doing, à Centrale Casablanca (2025-2026), fait varier la commande des feux selon les véhicules observés, en respectant les mouvements compatibles dans le carrefour.
+
+Une caméra filme la maquette. YOLOv8 détecte les véhicules et K-Means intervient dans l’estimation des flux par voie. Une logique de décision choisit ensuite les phases à partir des combinaisons de voies compatibles.
+
+Un Raspberry Pi pilote la maquette physique : la chaîne complète tourne sur un carrefour miniature, de la détection des véhicules à la commande des feux.
+
+### decision
+
+Choisir les phases à partir des voies compatibles et du trafic observé sur la maquette.
+
+### stack
+
+YOLOv8 · Computer Vision · K-Means · Raspberry Pi · Python
+
+### sources
+
+- CV · Rudolf Hounlete
+
+---
+
+## Propagation de solitons [05]
+
+### title
+
+Propagation de solitons
+
+### context
+
+Formation expérimentale · Centrale Casablanca
+
+### period
+
+2026
+
+### summary
+
+Étudier la propagation d’une impulsion dans une ligne électrique et comparer l’expérience à la simulation.
+
+### problem
+
+Relier des mesures à l’oscilloscope à un modèle numérique de propagation non linéaire.
+
+### method
+
+Montage d’une ligne électrique non linéaire, acquisitions à l’oscilloscope, simulation LTspice et traitement des signaux en Python.
+
+### result
+
+Une comparaison entre acquisitions expérimentales et simulation d’une chaîne de vingt cellules.
+
+### note
+
+Travail académique documenté dans le CV. Rapport expérimental et mesures brutes à joindre ; aucun score de comparaison numérique revendiqué.
+
+### role
+
+Projet expérimental : acquisitions à l’oscilloscope, simulation LTspice et traitement des signaux avec Python.
+
+### paragraphs
+
+Une impulsion injectée dans une ligne électrique non linéaire change-t-elle de forme en se propageant ? Ce projet expérimental de Centrale Casablanca étudie la propagation de solitons, cellule par cellule.
+
+Sur le montage, les signaux sont acquis à l’oscilloscope à chaque cellule. En parallèle, une chaîne de vingt cellules simulée dans LTspice sert de référence numérique. Le traitement des signaux se fait en Python, ce qui permet de comparer directement mesures et simulation.
+
+Le projet rapproche aussi la propagation électrique de deux analogies, hydraulique et mécanique.
+
+### decision
+
+Comparer les signaux cellule par cellule pour suivre l’évolution de l’impulsion dans la ligne.
+
+### stack
+
+Python · LTspice · Traitement du signal · Simulation numérique · Instrumentation
+
+### sources
+
+- CV · Rudolf Hounlete
+
+---
+
+## African Credit Scoring [credit]
+
+### title
+
+African Credit Scoring
+
+### context
+
+Zindi · African Credit Scoring
+
+### period
+
+2026
+
+### summary
+
+Modélisation du risque de crédit dans une compétition Zindi.
+
+### method
+
+Modélisation du risque de crédit pour la compétition African Credit Scoring sur Zindi.
+
+### result
+
+2e sur 77, classement déclaré par l’auteur et repris dans son CV.
+
+### note
+
+Code, protocole et preuve nominative du classement non disponibles dans les sources vérifiées.
+
+### role
+
+Participation à la compétition African Credit Scoring et construction d’une solution de prédiction du risque.
+
+### paragraphs
+
+Modélisation du risque de crédit dans une compétition Zindi.
+
+Modélisation du risque de crédit pour la compétition African Credit Scoring sur Zindi.
+
+2e sur 77, classement déclaré par l’auteur et repris dans son CV.
+
+### decision
+
+Le code de cette participation n’est pas public ; le résultat présenté ici est le classement obtenu.
+
+### stack
+
+Machine learning · Risque de crédit
+
+### sources
+
+- CV · Rudolf Hounlete
+
+---
+
+## Churn Dashboard [churn-dashboard]
+
+### title
+
+Churn Dashboard
+
+### context
+
+Projet personnel · Prédiction et explicabilité
+
+### period
+
+Prototype
+
+### summary
+
+Relier l’entraînement à une API et à un tableau de bord pour consulter le risque de départ et ses facteurs associés.
+
+### method
+
+Comparaison de régression logistique, Random Forest et Gradient Boosting, avec sélection par ROC-AUC, rappel puis F1.
+
+### result
+
+Une chaîne d’entraînement, une API FastAPI et une interface React présentant le risque estimé et les facteurs associés.
+
+### note
+
+Les données fournies sont synthétiques et servent à valider le fonctionnement. Les contributions sont des approximations, pas des valeurs SHAP ni des explications causales.
+
+### role
+
+Développement d’une chaîne de comparaison de modèles, d’une API FastAPI et d’une interface de restitution.
+
+### paragraphs
+
+Le projet transforme un fichier de données clients en un outil de scoring. Le pipeline prépare les variables, compare les modèles et sauvegarde les artefacts nécessaires à l’inférence.
+
+Une API expose la prédiction individuelle et par lot. Pour chaque client, elle renvoie une probabilité de départ, un niveau de risque et cinq facteurs locaux approximatifs ; l’interface rend ces sorties consultables.
+
+### decision
+
+Exposer la prédiction individuelle et par lot, avec des facteurs locaux consultables pour chaque client.
+
+### stack
+
+Python · scikit-learn · FastAPI · React · TypeScript
+
+### sources
+
+- GitHub — https://github.com/Rudolf-Staline/explainable-churn-ml-dashboard
+
+---
+
+## HOTOSM · Segmentation routière [hotosm]
+
+### title
+
+HOTOSM · Segmentation routière
+
+### context
+
+Étude expérimentale · documentation locale
+
+### summary
+
+Extraire un réseau routier à partir d’images aériennes.
+
+### method
+
+U-Net à encodeur ResNet18, augmentation, AdamW, puis vectorisation héritée du starter.
+
+### result
+
+Pipeline et export de soumission documentés ; pas de score officiel confirmé.
+
+### note
+
+Le holdout aléatoire ne garantit pas la séparation géographique. Le F1 des masques ne remplace pas l’évaluation des lignes et du graphe.
+
+### role
+
+Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.
+
+### paragraphs
+
+Extraire un réseau routier à partir d’images aériennes.
+
+U-Net à encodeur ResNet18, augmentation, AdamW, puis vectorisation héritée du starter.
+
+Pipeline et export de soumission documentés ; pas de score officiel confirmé.
+
+### decision
+
+U-Net à encodeur ResNet18, augmentation, AdamW, puis vectorisation héritée du starter.
+
+### stack
+
+Python · PyTorch · U-Net · Shapely
+
+### sources
+
+- HOTOSM · README et train.py, dossier local
+
+---
+
+## Name That LLM [name-that-llm]
+
+### title
+
+Name That LLM
+
+### context
+
+Étude expérimentale · documentation locale
+
+### summary
+
+Identifier un modèle de langage à partir du texte qu’il produit.
+
+### method
+
+Comparer TF-IDF, stylométrie et représentations DeBERTa avec cinq plis disjoints par prompt ; sélection dans les plis internes.
+
+### result
+
+Balanced accuracy OOF de la procédure V4 sélectionnée : 0,3756, contre 0,3115 pour la logistique caractères.
+
+### note
+
+Scores locaux documentés sur 2 699 passages ; aucun score public reproduit. L’intervalle bootstrap mesure la variabilité entre prompts à modèles fixés.
+
+### role
+
+Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.
+
+### paragraphs
+
+Identifier un modèle de langage à partir du texte qu’il produit.
+
+Comparer TF-IDF, stylométrie et représentations DeBERTa avec cinq plis disjoints par prompt ; sélection dans les plis internes.
+
+Balanced accuracy OOF de la procédure V4 sélectionnée : 0,3756, contre 0,3115 pour la logistique caractères.
+
+### decision
+
+Comparer TF-IDF, stylométrie et représentations DeBERTa avec cinq plis disjoints par prompt ; sélection dans les plis internes.
+
+### stack
+
+Python · scikit-learn · DeBERTa · GroupKFold
+
+### sources
+
+- NameThatLLM_phase2 · phase2_resultats.md
+
+---
+
+## Obscura [obscura]
+
+### title
+
+Obscura
+
+### context
+
+Étude expérimentale · documentation locale
+
+### summary
+
+Prédire cinq indicateurs atmosphériques à partir d’images et de variables environnementales.
+
+### method
+
+Images Sentinel-2, variables météo et terrain ; validation groupée par site, erreur quadratique moyenne masquée.
+
+### result
+
+Un dossier d’expérimentation et des fichiers de métriques sont présents. Aucun classement revendiqué.
+
+### note
+
+Cibles normalisées sans unités physiques accessibles ; valeurs absentes à masquer. Généralisation à des sites inconnus à évaluer séparément.
+
+### role
+
+Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.
+
+### paragraphs
+
+Prédire cinq indicateurs atmosphériques à partir d’images et de variables environnementales.
+
+Images Sentinel-2, variables météo et terrain ; validation groupée par site, erreur quadratique moyenne masquée.
+
+Un dossier d’expérimentation et des fichiers de métriques sont présents. Aucun classement revendiqué.
+
+### decision
+
+Images Sentinel-2, variables météo et terrain ; validation groupée par site, erreur quadratique moyenne masquée.
+
+### stack
+
+Python · Sentinel-2 · GroupKFold
+
+### sources
+
+- OBSCURA · README, outputs/metrics.json
+
+---
+
+## Climate Risk & Health [climate-risk-health]
+
+### title
+
+Climate Risk & Health
+
+### context
+
+Étude expérimentale · documentation locale
+
+### summary
+
+Étudier la sensibilité au climat dans un défi de classification.
+
+### method
+
+Seuil fixé à 0,5 ; critère combinant 60 % de F1 et 40 % d’AUC.
+
+### result
+
+Journal de recherche disponible pour 3 146 lignes d’entraînement.
+
+### note
+
+Ce projet est distinct du défi UIT sur le stockage de l’eau. Aucun rang ou résultat clinique validé revendiqué.
+
+### role
+
+Travail exploratoire documenté dans les fichiers du projet ; périmètre décrit ci-dessous.
+
+### paragraphs
+
+Étudier la sensibilité au climat dans un défi de classification.
+
+Seuil fixé à 0,5 ; critère combinant 60 % de F1 et 40 % d’AUC.
+
+Journal de recherche disponible pour 3 146 lignes d’entraînement.
+
+### decision
+
+Seuil fixé à 0,5 ; critère combinant 60 % de F1 et 40 % d’AUC.
+
+### stack
+
+Python · Classification · Validation
+
+### sources
+
+- Climate · journal_recherche_climate.md
+
+---
+
+## Omed Trading [omed-trading]
+
+### title
+
+Omed Trading
+
+### context
+
+Projet personnel · code public
+
+### summary
+
+Explorer des indicateurs de marché dans une interface d’analyse.
+
+### method
+
+Un score déterministe combine tendance multi-horizon, momentum, volume et niveaux de prix. Le module de risque calcule des niveaux à partir de l’ATR et du risque saisi ; une interface React consomme le backend Python.
+
+### result
+
+Implémentation consultable dans les fichiers sources.
+
+### note
+
+Les scores sont heuristiques : aucune probabilité calibrée, rentabilité ou validation hors échantillon n’est démontrée. Projet distinct du scanner Forex validé séparément.
+
+### role
+
+Développement du projet personnel documenté dans ce dépôt. Les collaborations éventuelles ne sont pas détaillées dans les sources consultées.
+
+### paragraphs
+
+Explorer des indicateurs de marché dans une interface d’analyse.
+
+Un score déterministe combine tendance multi-horizon, momentum, volume et niveaux de prix. Le module de risque calcule des niveaux à partir de l’ATR et du risque saisi ; une interface React consomme le backend Python.
+
+### decision
+
+Un score déterministe combine tendance multi-horizon, momentum, volume et niveaux de prix. Le module de risque calcule des niveaux à partir de l’ATR et du risque saisi ; une interface React consomme le backend Python.
+
+### stack
+
+Python · React · TypeScript · NumPy
+
+### sources
+
+- scorer.py — https://github.com/Rudolf-Staline/Omed-Trading/blob/b7560368d9a31545d18b9288ea299e8b6227cd7c/backend/analyzer/scorer.py
+- risk_manager.py — https://github.com/Rudolf-Staline/Omed-Trading/blob/b7560368d9a31545d18b9288ea299e8b6227cd7c/backend/analyzer/risk_manager.py
+
+---
+
+## House Prices [house-prices-advanced-regression-techniques]
+
+### title
+
+House Prices
+
+### context
+
+Projet personnel · code public
+
+### summary
+
+Comparer des modèles de régression sur les prix immobiliers du défi Kaggle.
+
+### method
+
+Variables de surface, d’âge et de qualité, cible log1p, modèles régularisés et boosting. Le rapport documente une RMSE logarithmique locale de 0,126678 pour Lasso en validation croisée à cinq folds.
+
+### result
+
+Implémentation consultable dans les fichiers sources.
+
+### note
+
+Aucun score Kaggle confirmé. Le prétraitement est réalisé avant la validation croisée et certaines imputations utilisent train et test concaténés : ce score ne démontre pas une évaluation entièrement isolée.
+
+### role
+
+Développement du projet personnel documenté dans ce dépôt. Les collaborations éventuelles ne sont pas détaillées dans les sources consultées.
+
+### paragraphs
+
+Comparer des modèles de régression sur les prix immobiliers du défi Kaggle.
+
+Variables de surface, d’âge et de qualité, cible log1p, modèles régularisés et boosting. Le rapport documente une RMSE logarithmique locale de 0,126678 pour Lasso en validation croisée à cinq folds.
+
+### decision
+
+Variables de surface, d’âge et de qualité, cible log1p, modèles régularisés et boosting. Le rapport documente une RMSE logarithmique locale de 0,126678 pour Lasso en validation croisée à cinq folds.
+
+### stack
+
+Python · pandas · scikit-learn
+
+### sources
+
+- advanced_report.md — https://github.com/Rudolf-Staline/House-Prices-Advanced-Regression-Techniques/blob/9dced9e93911ca36f99ac0436440734c08ed5089/projects/kaggle-house-prices/reports/advanced_report.md
+- advanced_model.py — https://github.com/Rudolf-Staline/House-Prices-Advanced-Regression-Techniques/blob/9dced9e93911ca36f99ac0436440734c08ed5089/projects/kaggle-house-prices/src/advanced_model.py
+
+---
+
+
+
+================================================================================
+
+# Portfolio — Project texts
+
+Source : 07c6a0a70253b372e214216cd65cd01b8470c2da
+
+## Autonomous AutoML [automl]
+
+### title
+
+Autonomous AutoML
+
+### context
+
+Individual Build Week project
+
+### period
+
+2026
+
+### summary
+
+Take a CSV to an evaluated model and report, with leakage checks and resumable experiments.
+
+### problem
+
+Prevent inflated scores caused by target leakage or preprocessing that sees validation data.
+
+### method
+
+Python, scikit-learn and Optuna, SQLite trial tracking, file hashes and prediction readback checks.
+
+### result
+
+393 tests at the Build Week milestone; 451 reported in the current development log. CLI, resumable trials and HTML reporting.
+
+### note
+
+Test counts are documented, not rerun for this portfolio. The tool’s certificate is not an external certification.
+
+### role
+
+Individual project: specifications, tabular pipeline, trial tracking and export checks, with Codex assisting development.
+
+### paragraphs
+
+Autonomous AutoML takes a CSV and target, trains classification or regression models and exports a fitted pipeline, predictions and a standalone HTML report.
+
+Preprocessing is fitted inside each fold. Checks flag target copies, suspicious identifiers and information only available after the outcome. Optuna explores candidates within a fixed budget.
+
+SQLite records successful and failed trials so interrupted experiments can resume. File hashes and prediction readback checks verify exported artefacts.
+
+The Build Week milestone documented 393 tests and three demonstrations; the current log reports 451. These counts were not rerun during the redesign. I defined the specifications and used Codex as a development assistant.
+
+### decision
+
+Fit preprocessing inside each fold and preserve failed trials as well as successful ones.
+
+### stack
+
+Python · scikit-learn · Optuna · SQLite · Pytest
+
+### sources
+
+- Implementation status — https://github.com/Rudolf-Staline/autonomous-automl/blob/main/IMPLEMENTATION_STATUS.md
+- Fold evaluation — https://github.com/Rudolf-Staline/autonomous-automl/blob/main/src/autonomous_automl/evaluation/evaluator.py
+- Codex collaboration — https://github.com/Rudolf-Staline/autonomous-automl/blob/main/docs/CODEX_COLLABORATION.md
+
+---
+
+## RiskSim [risksim]
+
+### title
+
+RiskSim
+
+### context
+
+Internship at CHOUBEL CONSULTING
+
+### period
+
+July - August 2026
+
+### summary
+
+Turn a risk register into cost scenarios that can be compared and explained.
+
+### problem
+
+Let users revise assumptions, rerun a simulation and compare cost scenarios from an Excel risk register.
+
+### method
+
+Monte Carlo simulation in Python and NumPy, correlated risks, percentiles and sensitivity analysis, connected to a React and TypeScript interface.
+
+### result
+
+A local Windows application with Excel import and export, simulation and scenario comparison.
+
+### note
+
+Verified on synthetic cases. No real client files were used. Screenshots show a demonstration scenario.
+
+### role
+
+Built in a pair. I owned the Excel register, visualisations, sensitivity analysis, interface and Windows distribution. Daniel Awaga led the calculation engine.
+
+### paragraphs
+
+RiskSim estimates the risk of a project exceeding its budget. I built it with Daniel Awaga during my internship at CHOUBEL CONSULTING in Casablanca, from 15 July to 28 August 2026. Rare, expensive events and frequent, correlated risks require more than a flat contingency percentage.
+
+The Python engine reads an Excel risk register and simulates cost scenarios. Users choose distributions, enter correlations and inspect P50, P80 and P90, the probability of exceeding the budget and the risks driving the result.
+
+Daniel led the calculation engine. I handled the Excel register, visualisations, sensitivity analysis, interface, Windows packaging and user documentation. I proposed the move from Streamlit to React and TypeScript, which our supervisor approved.
+
+Invalid correlation matrices are rejected rather than silently adjusted. The implemented scope covers costs; schedule risk was deferred.
+
+### decision
+
+I proposed replacing Streamlit with React and TypeScript to organise the interface around the user’s workflow. Our supervisor approved the change.
+
+### stack
+
+Python · NumPy · React · TypeScript · Monte Carlo
+
+### sources
+
+- CV · Rudolf Hounlete
+
+---
+
+## Dossier Jaune [dossier-jaune]
+
+### title
+
+Dossier Jaune
+
+### context
+
+Innovation project at Centrale Casablanca
+
+### period
+
+2026
+
+### summary
+
+Give textile teams and their clients a shared space for the documents behind an order.
+
+### problem
+
+Textile order documents move between teams and clients, requiring control over access and versions.
+
+### method
+
+Access control, versioning, search and approval workflows are separate modules. Search uses SQLite FTS5 or PostgreSQL tsvector/GIN, with permissions checked before returning documents.
+
+### result
+
+A prototype with one dossier per order, client access, permissions by subfolder and versioned PDF annotations.
+
+### note
+
+An ongoing innovation prototype. The public acceptance protocol is prepared but does not attest to staff validation or measured industrial benefits.
+
+### role
+
+Platform development, translation of requirements into workflows and iterative interface changes based on feedback.
+
+### paragraphs
+
+Textile order documents pass between several teams and clients. Dossier Jaune brings them into a common dossier organised by business subfolder.
+
+The prototype includes internal and client spaces, permissions by subfolder and a PDF viewer that saves annotations as a new version.
+
+I develop the platform and revise its workflows from feedback gathered during the innovation project. A dossier can be created progressively before all order information is available.
+
+### decision
+
+One dossier per order, progressive creation and permissions by subfolder mirror the way the work is organised.
+
+### stack
+
+Python · FastAPI · PostgreSQL · JavaScript
+
+### sources
+
+- VERSION_0.20.md — https://github.com/Rudolf-Staline/Framatex/blob/c727a5aaadccde6946ec910362fb11ed59367c9f/VERSION_0.20.md
+- document_search.py — https://github.com/Rudolf-Staline/Framatex/blob/c727a5aaadccde6946ec910362fb11ed59367c9f/app/document_search.py
+- RECETTE_PILOTE.md — https://github.com/Rudolf-Staline/Framatex/blob/c727a5aaadccde6946ec910362fb11ed59367c9f/RECETTE_PILOTE.md
+
+---
+
+## WAXAL ASR [waxal]
+
+### title
+
+WAXAL ASR
+
+### context
+
+Google WAXAL ASR Challenge on Zindi
+
+### period
+
+2026
+
+### summary
+
+Comparing and combining speech recognition systems for three African languages.
+
+### problem
+
+Keep speakers separate between training and validation, and distinguish recognition errors from technical failures or empty outputs.
+
+### method
+
+The consolidated report separates a CTC foundation, modular post-correction and language-specific routing.
+
+### result
+
+The local report describes a language-specific Sunbird/MMS ensemble. Bronze reported by the author; no score is claimed as independently reverified here.
+
+### note
+
+The public waxal repository is a different Wolof variant. Acoustic consistency in the modular variant did not reach full validation.
+
+### role
+
+Audio preparation, CTC training pipeline, per-language evaluation and historical prediction auditing.
+
+### paragraphs
+
+I prepared Lingala, Luganda and Shona recordings and built a CTC training pipeline with language-specific WER/CER evaluation.
+
+Validation separates speakers to evaluate unseen voices. An audit of 4,253 historical predictions distinguishes transcription errors, empty outputs and technical failures.
+
+The exploratory linguistic correction and acoustic verification architecture was subsequently simplified into language-specific Sunbird/MMS routing, documented in the consolidated report.
+
+### decision
+
+Keep speakers disjoint between training and validation to assess recognition on unfamiliar voices.
+
+### stack
+
+Python · PyTorch · CTC · MMS · Audio processing
+
+### sources
+
+- Rapport technique consolidé WAXAL · juillet–août 2026
+
+---
+
+## WAXAL · Modular architecture [waxal-modular]
+
+### title
+
+WAXAL · Modular architecture
+
+### context
+
+Experimental study · local documentation
+
+### summary
+
+Exploring language correction constrained by the audio signal.
+
+### method
+
+Separate native transcription, language correction and acoustic consistency checks before producing the final transcript.
+
+### result
+
+The consolidated report describes implementation and component testing, followed by simplification to language-specific routing.
+
+### note
+
+Full acoustic consistency validation was not reached. The competition result must not be attributed to this exploratory architecture.
+
+### role
+
+Exploratory work documented in the project files; scope described below.
+
+### paragraphs
+
+Exploring language correction constrained by the audio signal.
+
+Separate native transcription, language correction and acoustic consistency checks before producing the final transcript.
+
+The consolidated report describes implementation and component testing, followed by simplification to language-specific routing.
+
+### decision
+
+Separate native transcription, language correction and acoustic consistency checks before producing the final transcript.
+
+### stack
+
+Python · ASR · CTC
+
+### sources
+
+- Rapport technique consolidé WAXAL · phase B
+
+---
+
+## Forex research platform [03]
+
+### title
+
+Forex research platform
+
+### context
+
+Personal project
+
+### period
+
+2026
+
+### summary
+
+Build a chronological backtest and establish that transaction costs absorb the tested signal out of sample.
+
+### problem
+
+Separate data, signals and evaluation, and use only information available at the time of each decision.
+
+### method
+
+Python, Streamlit and SQLite; separate data and signal modules; confirmed pivots and a predeclared walk-forward protocol.
+
+### result
+
+A recorded campaign of 10,817 out-of-sample trades has net expectancy of −0.0371 R. Average costs (0.0414 R) absorb the raw signal (0.0043 R).
+
+### note
+
+An earlier 677-trade report remains inconclusive. These are different campaigns. Rejecting a strategy does not imply that software development stopped.
+
+### role
+
+Python application, signal and backtesting modules, and a validation protocol fixed in advance.
+
+### paragraphs
+
+A trading signal must be evaluated using information available at decision time. The scanner separates data, signals, backtests and session tracking.
+
+Pivot confirmation was corrected to prevent signals from being placed before they were knowable. The README acknowledges that earlier results were overstated.
+
+The recorded six-pair campaign has negative net expectancy. Its conservative grouped interval [−0.0739, −0.0101] R stays below zero, illustrating the importance of transaction costs.
+
+The narrative report and numerical artefact refer to different campaigns. Their versions and data still need reconciliation; the repository also retains paper/demo supervision tools.
+
+### decision
+
+Only act on confirmed signals and include transaction costs in the final verdict.
+
+### stack
+
+Python · Pandas · Backtesting · Software architecture
+
+### sources
+
+- Recorded decomposition — https://github.com/Rudolf-Staline/forex-supervised-scanner/blob/main/apps/forex-scanner/reports/real/edge_decomposition.json
+- Validation report — https://github.com/Rudolf-Staline/forex-supervised-scanner/blob/main/apps/forex-scanner/docs/edge_validation_report.md
+
+---
+
+## BioHub Cell Tracker [biohub]
+
+### title
+
+BioHub Cell Tracker
+
+### context
+
+Kaggle cell tracking
+
+### period
+
+Baseline V0
+
+### summary
+
+Link cells across successive 3D volumes, including candidate division events.
+
+### method
+
+Laplacian-of-Gaussian detection with a configured sigma; Hungarian matching in physical units and division hypotheses.
+
+### result
+
+A reproducible Zarr-reading, detection, temporal association and audited submission-export pipeline.
+
+### note
+
+V0 baseline with no established biological accuracy or leaderboard result. Historical tests were not rerun here.
+
+### role
+
+Baseline construction: Zarr reading, multiscale detection, temporal assignment and audited export.
+
+### paragraphs
+
+Link cells across successive 3D volumes, including candidate division events.
+
+Laplacian-of-Gaussian detection with a configured sigma; Hungarian matching in physical units and division hypotheses.
+
+A reproducible Zarr-reading, detection, temporal association and audited submission-export pipeline.
+
+### decision
+
+Use physical coordinates for assignment and check graph invariants before submission export.
+
+### stack
+
+Python · NumPy · SciPy · Zarr · pandas
+
+### sources
+
+- Detection — https://github.com/Rudolf-Staline/biohub-cell-tracker/blob/main/src/biohub_tracker/detection.py
+- Tracking — https://github.com/Rudolf-Staline/biohub-cell-tracker/blob/main/src/biohub_tracker/tracking.py
+
+---
+
+## GeoAI Aquaculture [geoai]
+
+### title
+
+GeoAI Aquaculture
+
+### context
+
+Zindi GeoAI Aquaculture Pond Identification
+
+### period
+
+2026
+
+### summary
+
+Identifying aquaculture ponds from incomplete satellite time series.
+
+### problem
+
+Training covers twelve months, while the test set provides only four to six consecutive months of radar data and has additional gaps in optical observations.
+
+### method
+
+1,821 original observations, split before window generation, 5 folds × 3 repeats; 688-feature LightGBM and a 26,329-parameter GRU.
+
+### result
+
+Documented 50/50 LightGBM/GRU blend: OOF F1 0.981493 and OOF AUC 0.997225. Bronze medal reported by the author.
+
+### note
+
+OOF scores are local. Final delivery is documented, but its connection to the medal-winning submission remains unverified.
+
+### role
+
+Sentinel time-series preparation, validation protocol and comparison of gradient boosting with a compact GRU.
+
+### paragraphs
+
+Original observations are assigned to folds before windows are generated. This prevents two windows from the same series from appearing on opposite sides of the training-validation boundary.
+
+The documented delivery uses equal weights for LightGBM and a masked GRU. A 45/55 blend has a slightly higher mean, but the 50/50 choice follows a robustness and simplicity rule rather than simply selecting the observed maximum.
+
+Calibration was investigated and rejected: it improved some probabilistic indicators while reducing the selected criteria. Final preparation documents 14,568 views, 344 LightGBM iterations and 20 GRU epochs. The delivery log alone does not prove which file was submitted to the leaderboard.
+
+### decision
+
+Mask missing months during validation to approximate the actual test conditions.
+
+### stack
+
+Python · LightGBM · PyTorch · GRU · Sentinel-1 / 2
+
+### sources
+
+- Final delivery — https://github.com/Rudolf-Staline/GeoAi/blob/main/docs/FINAL_DELIVERY.md
+- Fold construction — https://github.com/Rudolf-Staline/GeoAi/blob/main/src/geoai_aquaculture/validation/folds.py
+
+---
+
+## PediAppend [01]
+
+### title
+
+PediAppend
+
+### context
+
+Coding Week at Centrale Casablanca
+
+### period
+
+2026
+
+### summary
+
+Combine classification and SHAP explanations in an academic paediatric appendicitis prototype.
+
+### problem
+
+Compare classifiers with attention to recall and make the contribution of each variable inspectable.
+
+### method
+
+Data preparation; comparison of SVM, Random Forest, LightGBM and CatBoost; recall-focused evaluation and SHAP explanations.
+
+### result
+
+A classification pipeline for 782 patients and 53 raw variables, SHAP analyses, a Flask interface and automated tests.
+
+### note
+
+Academic prototype without clinical validation. Some cleaning transformations are learned before the split; preprocessing must be fitted within each partition before drawing generalisation conclusions.
+
+### role
+
+Contribution to a Coding Week team project. The repository documents preprocessing, models, explanations and interface; detailed individual ownership remains to be clarified.
+
+### paragraphs
+
+This academic project studies paediatric appendicitis using 782 patient records and 53 raw variables. The task includes data preparation, classifier comparison and inspection of prediction factors.
+
+SVM, Random Forest, LightGBM and CatBoost are compared with particular attention to recall. SHAP visualisations expose variables contributing to model predictions.
+
+A Flask interface brings predictions and explanations together, supported by automated tests on critical pipeline steps.
+
+### decision
+
+Prioritise recall in model evaluation, then expose the variables contributing to a prediction.
+
+### stack
+
+Python · scikit-learn · SHAP · Flask · Pytest
+
+### sources
+
+- Pipeline — https://github.com/Rudolf-Staline/Coding-week-project/blob/main/src/run.py
+- Preprocessing — https://github.com/Rudolf-Staline/Coding-week-project/blob/main/src/data_processing.py
+
+---
+
+## Financial Stress Prediction [financial-stress]
+
+### title
+
+Financial Stress Prediction
+
+### context
+
+Zindi Financial Stress Prediction Challenge
+
+### period
+
+2026
+
+### summary
+
+Representing six months of transactions to predict financial stress.
+
+### problem
+
+Represent how transactions evolve month by month without losing the information hidden by totals.
+
+### method
+
+Compare monthly representations and feature ablations under the same protocol, keeping cross-validation separate from the holdout.
+
+### result
+
+EXP005: cross-validation ROC AUC 0.88514 ± 0.00757; separate holdout 0.88271. The author reports 5th/262 on the private leaderboard.
+
+### note
+
+Recorded metrics, not reproduced in this audit. The leaderboard position has not been independently matched to a named profile.
+
+### role
+
+Monthly feature engineering, experiment comparison, feature selection and LightGBM tuning with Optuna.
+
+### paragraphs
+
+Two histories can have the same total and opposite monthly trajectories. EXP005 constructs 257 features from 182 original variables, including monthly representations and trends.
+
+A holdout is separated before stratified five-fold cross-validation on the training partition. EXP005 uses fixed LightGBM parameters; Optuna belongs to the broader exploratory work and does not imply nested tuning in this experiment.
+
+EXP007 removes 12 features, retaining 245. CV AUC changes from 0.88514 to 0.88487 and holdout AUC from 0.88271 to 0.88210. The simplification shows no measured improvement. Keeping this comparison is as useful as retaining the best score.
+
+### decision
+
+Represent the transaction trajectory, then test each feature change against a separate validation set.
+
+### stack
+
+Python · LightGBM · Optuna · Classification
+
+### sources
+
+- EXP005 · implementation — https://github.com/Rudolf-Staline/financial-stress-prediction/blob/main/EXP005.py
+- EXP005 · metrics — https://github.com/Rudolf-Staline/financial-stress-prediction/blob/main/EXP005_metadata.json
+- EXP007 · ablation — https://github.com/Rudolf-Staline/financial-stress-prediction/blob/main/EXP007_metadata.json
+
+---
+
+## NeuroGolf [neurogolf]
+
+### title
+
+NeuroGolf
+
+### context
+
+Kaggle NeuroGolf Championship
+
+### period
+
+2026
+
+### summary
+
+Building ONNX graphs for grid transformations under a size constraint.
+
+### method
+
+Pure-logic ONNX graphs with no trainable weights, encoding ARC-AGI grid transformations under a size constraint.
+
+### result
+
+400 ONNX artefacts in the repository. Kaggle bronze medal reported by the author.
+
+### note
+
+The presence of graphs does not establish validity or score. The medal has not been independently verified.
+
+### role
+
+Construction of pure-logic ONNX graphs for ARC-AGI grid transformations.
+
+### paragraphs
+
+Encode visual reasoning in compact ONNX graphs. Kaggle bronze medal.
+
+Pure-logic ONNX graphs with no trainable weights, encoding ARC-AGI grid transformations under a size constraint.
+
+400 ONNX artefacts in the repository. Kaggle bronze medal reported by the author.
+
+### decision
+
+Encode the rules directly without trainable weights while optimising solution size.
+
+### stack
+
+ONNX · ARC-AGI · Visual reasoning
+
+### sources
+
+- ONNX artefacts — https://github.com/Rudolf-Staline/neurogolf
+
+---
+
+## Fongbe · Tonal Speech Recognition [fongbe-asr]
+
+### title
+
+Fongbe · Tonal Speech Recognition
+
+### context
+
+Experimental study · local documentation
+
+### summary
+
+Preserving tonal distinctions in a resource-conscious speech recognition pipeline.
+
+### method
+
+CTC training with w2v-BERT, speaker-disjoint validation, tonal normalisation, syllabification and quantised export preparation.
+
+### result
+
+Documented experimental pipeline and preparation scripts; no official score claimed.
+
+### note
+
+An earlier experiment used data not permitted in the competition and remains outside its results. The new pipeline specifies authorised data, with no established final result. No audio or transcripts are redistributed.
+
+### role
+
+Exploratory work documented in the project files; scope described below.
+
+### paragraphs
+
+Preserving tonal distinctions in a resource-conscious speech recognition pipeline.
+
+CTC training with w2v-BERT, speaker-disjoint validation, tonal normalisation, syllabification and quantised export preparation.
+
+Documented experimental pipeline and preparation scripts; no official score claimed.
+
+### decision
+
+CTC training with w2v-BERT, speaker-disjoint validation, tonal normalisation, syllabification and quantised export preparation.
+
+### stack
+
+Python · PyTorch · CTC · ASR
+
+### sources
+
+- Fongbe · train_competition.py et rapport du premier essai
+
+---
+
+## Adaptive traffic lights [02]
+
+### title
+
+Adaptive traffic lights
+
+### context
+
+Learning by Doing at Centrale Casablanca
+
+### period
+
+2025 - 2026
+
+### summary
+
+Connect camera-based vehicle detection to traffic-light control on a miniature intersection.
+
+### problem
+
+Adapt traffic light phases to observed traffic while allowing only compatible lane movements.
+
+### method
+
+Estimate traffic from camera frames and choose compatible traffic phases before controlling the lights.
+
+### result
+
+YOLOv8 and K-Means traffic estimation, phase selection and Raspberry Pi control of a physical model.
+
+### note
+
+Academic scale model: no road-safety validation or measured benefit at a real junction. Detailed individual contributions within the team remain to be clarified.
+
+### role
+
+Participation in a Learning by Doing team project: the CV describes the vision, decision and control pipeline. Individual ownership of each module remains to be clarified.
+
+### paragraphs
+
+The project connects perception to a physical system: a camera estimates traffic on a miniature intersection.
+
+YOLOv8 and K-Means feed a decision rule that respects compatible lanes. A Raspberry Pi applies the selected phase to the model’s lights.
+
+### decision
+
+Choose phases according to compatible lanes and the traffic observed on the model.
+
+### stack
+
+YOLOv8 · Computer Vision · K-Means · Raspberry Pi · Python
+
+### sources
+
+- CV · Rudolf Hounlete
+
+---
+
+## Soliton propagation [05]
+
+### title
+
+Soliton propagation
+
+### context
+
+Experimental physics at Centrale Casablanca
+
+### period
+
+2026
+
+### summary
+
+Study pulse propagation in an electrical line and compare measurements with simulation.
+
+### problem
+
+Compare oscilloscope measurements with a numerical model of nonlinear wave propagation.
+
+### method
+
+Nonlinear electrical line, oscilloscope measurements, LTspice simulation and Python analysis.
+
+### result
+
+Cell-by-cell oscilloscope acquisition, a 20-cell LTspice simulation and Python signal analysis.
+
+### note
+
+Academic work described in the CV. Experimental report and raw measurements still need to be attached; no numerical agreement is claimed.
+
+### role
+
+Oscilloscope acquisitions, LTspice simulation and Python signal analysis.
+
+### paragraphs
+
+The experiment follows an impulse along a nonlinear electrical line, using cell-by-cell oscilloscope acquisitions.
+
+A 20-cell LTspice model and Python analysis are compared with the measured signals to inspect the evolution of the pulse.
+
+### decision
+
+Compare signals cell by cell to follow the evolving pulse.
+
+### stack
+
+Python · LTspice · Signal processing · Numerical simulation · Instrumentation
+
+### sources
+
+- CV · Rudolf Hounlete
+
+---
+
+## African Credit Scoring [credit]
+
+### title
+
+African Credit Scoring
+
+### context
+
+Zindi African Credit Scoring
+
+### period
+
+2026
+
+### summary
+
+Credit risk modelling for a Zindi competition.
+
+### method
+
+Credit risk prediction for the African Credit Scoring competition.
+
+### result
+
+2nd out of 77, reported by the author and recorded in his CV.
+
+### note
+
+Code, protocol and a named leaderboard record were not available in the verified sources.
+
+### role
+
+Competition participation and construction of a credit risk prediction solution.
+
+### paragraphs
+
+Credit risk modelling for a Zindi competition.
+
+Credit risk prediction for the African Credit Scoring competition.
+
+2nd out of 77, reported by the author and recorded in his CV.
+
+### decision
+
+The implementation is not public; this case reports the achieved rank without inventing methodological details.
+
+### stack
+
+Machine learning · Credit risk
+
+### sources
+
+- CV · Rudolf Hounlete
+
+---
+
+## Churn Dashboard [churn-dashboard]
+
+### title
+
+Churn Dashboard
+
+### context
+
+Personal prediction and explainability project
+
+### period
+
+Prototype
+
+### summary
+
+Connect training to an API and dashboard for inspecting churn risk and its associated factors.
+
+### method
+
+Compare logistic regression, Random Forest and Gradient Boosting; select using ROC-AUC, recall and F1.
+
+### result
+
+A training pipeline, FastAPI prediction API and React interface for individual and batch scoring.
+
+### note
+
+Supplied data are synthetic. Local factors are approximations, not SHAP values or causal explanations.
+
+### role
+
+Model comparison pipeline, FastAPI service and results interface.
+
+### paragraphs
+
+The pipeline prepares customer data, compares models and saves the artefacts required for inference.
+
+FastAPI exposes individual and batch predictions. For each customer it returns churn probability, a risk level and five approximate local factors. React makes these outputs inspectable.
+
+### decision
+
+Expose individual and batch predictions with inspectable approximate local factors.
+
+### stack
+
+Python · scikit-learn · FastAPI · React · TypeScript
+
+### sources
+
+- GitHub — https://github.com/Rudolf-Staline/explainable-churn-ml-dashboard
+
+---
+
+## HOTOSM · Road Segmentation [hotosm]
+
+### title
+
+HOTOSM · Road Segmentation
+
+### context
+
+Experimental study · local documentation
+
+### summary
+
+Extracting a road network from aerial imagery.
+
+### method
+
+ResNet18-encoder U-Net, augmentation and AdamW, followed by the starter’s vectorisation.
+
+### result
+
+Documented pipeline and submission export; no confirmed official score.
+
+### note
+
+The random holdout does not guarantee geographic separation. Mask F1 is not a substitute for line and graph evaluation.
+
+### role
+
+Exploratory work documented in the project files; scope described below.
+
+### paragraphs
+
+Extracting a road network from aerial imagery.
+
+ResNet18-encoder U-Net, augmentation and AdamW, followed by the starter’s vectorisation.
+
+Documented pipeline and submission export; no confirmed official score.
+
+### decision
+
+ResNet18-encoder U-Net, augmentation and AdamW, followed by the starter’s vectorisation.
+
+### stack
+
+Python · PyTorch · U-Net · Shapely
+
+### sources
+
+- HOTOSM · README et train.py, dossier local
+
+---
+
+## Name That LLM [name-that-llm]
+
+### title
+
+Name That LLM
+
+### context
+
+Experimental study · local documentation
+
+### summary
+
+Identifying a language model from its generated text.
+
+### method
+
+Compare TF-IDF, stylometry and DeBERTa representations across five prompt-disjoint folds, with selection inside inner folds.
+
+### result
+
+Selected V4 procedure: OOF balanced accuracy 0.3756, versus 0.3115 for character logistic regression.
+
+### note
+
+Documented local scores on 2,699 passages; no public score reproduced. Bootstrap uncertainty measures prompt variation with fixed models.
+
+### role
+
+Exploratory work documented in the project files; scope described below.
+
+### paragraphs
+
+Identifying a language model from its generated text.
+
+Compare TF-IDF, stylometry and DeBERTa representations across five prompt-disjoint folds, with selection inside inner folds.
+
+Selected V4 procedure: OOF balanced accuracy 0.3756, versus 0.3115 for character logistic regression.
+
+### decision
+
+Compare TF-IDF, stylometry and DeBERTa representations across five prompt-disjoint folds, with selection inside inner folds.
+
+### stack
+
+Python · scikit-learn · DeBERTa · GroupKFold
+
+### sources
+
+- NameThatLLM_phase2 · phase2_resultats.md
+
+---
+
+## Obscura [obscura]
+
+### title
+
+Obscura
+
+### context
+
+Experimental study · local documentation
+
+### summary
+
+Predicting five atmospheric indicators from imagery and environmental features.
+
+### method
+
+Sentinel-2 imagery, weather and terrain variables; site-grouped validation with masked RMSE.
+
+### result
+
+Experiment files and saved metrics are present. No leaderboard position is claimed.
+
+### note
+
+Normalised targets have no accessible physical units; missing labels must be masked. Generalisation to unseen sites requires separate evaluation.
+
+### role
+
+Exploratory work documented in the project files; scope described below.
+
+### paragraphs
+
+Predicting five atmospheric indicators from imagery and environmental features.
+
+Sentinel-2 imagery, weather and terrain variables; site-grouped validation with masked RMSE.
+
+Experiment files and saved metrics are present. No leaderboard position is claimed.
+
+### decision
+
+Sentinel-2 imagery, weather and terrain variables; site-grouped validation with masked RMSE.
+
+### stack
+
+Python · Sentinel-2 · GroupKFold
+
+### sources
+
+- OBSCURA · README, outputs/metrics.json
+
+---
+
+## Climate Risk & Health [climate-risk-health]
+
+### title
+
+Climate Risk & Health
+
+### context
+
+Experimental study · local documentation
+
+### summary
+
+Studying climate sensitivity in a classification challenge.
+
+### method
+
+Fixed 0.5 threshold; evaluation combines 60% F1 and 40% AUC.
+
+### result
+
+Research log available for 3,146 training rows.
+
+### note
+
+This is separate from the ITU water storage challenge. No rank or validated clinical outcome is claimed.
+
+### role
+
+Exploratory work documented in the project files; scope described below.
+
+### paragraphs
+
+Studying climate sensitivity in a classification challenge.
+
+Fixed 0.5 threshold; evaluation combines 60% F1 and 40% AUC.
+
+Research log available for 3,146 training rows.
+
+### decision
+
+Fixed 0.5 threshold; evaluation combines 60% F1 and 40% AUC.
+
+### stack
+
+Python · Classification · Validation
+
+### sources
+
+- Climate · journal_recherche_climate.md
+
+---
+
+## Omed Trading [omed-trading]
+
+### title
+
+Omed Trading
+
+### context
+
+Personal project · public code
+
+### summary
+
+Exploring market indicators through an analysis interface.
+
+### method
+
+A deterministic score combines multi-timeframe trends, momentum, volume and price levels. A risk module derives levels from ATR and the entered risk budget, with a React interface over a Python backend.
+
+### result
+
+Implementation available in the source files.
+
+### note
+
+Scores are heuristic: no calibrated probability, profitability or out-of-sample validation is demonstrated. This is distinct from the separately evaluated Forex scanner.
+
+### role
+
+Development of the personal project documented in this repository. Any collaborators are not detailed in the reviewed sources.
+
+### paragraphs
+
+Exploring market indicators through an analysis interface.
+
+A deterministic score combines multi-timeframe trends, momentum, volume and price levels. A risk module derives levels from ATR and the entered risk budget, with a React interface over a Python backend.
+
+### decision
+
+A deterministic score combines multi-timeframe trends, momentum, volume and price levels. A risk module derives levels from ATR and the entered risk budget, with a React interface over a Python backend.
+
+### stack
+
+Python · React · TypeScript · NumPy
+
+### sources
+
+- scorer.py — https://github.com/Rudolf-Staline/Omed-Trading/blob/b7560368d9a31545d18b9288ea299e8b6227cd7c/backend/analyzer/scorer.py
+- risk_manager.py — https://github.com/Rudolf-Staline/Omed-Trading/blob/b7560368d9a31545d18b9288ea299e8b6227cd7c/backend/analyzer/risk_manager.py
+
+---
+
+## House Prices [house-prices-advanced-regression-techniques]
+
+### title
+
+House Prices
+
+### context
+
+Personal project · public code
+
+### summary
+
+Comparing regression models on the Kaggle House Prices dataset.
+
+### method
+
+Area, age and quality features, a log1p target, regularised models and boosting. The report records a local five-fold cross-validation log RMSE of 0.126678 for Lasso.
+
+### result
+
+Implementation available in the source files.
+
+### note
+
+No confirmed Kaggle score. Preprocessing runs before cross-validation and some imputations use concatenated train and test data: the score is not evidence of fully isolated evaluation.
+
+### role
+
+Development of the personal project documented in this repository. Any collaborators are not detailed in the reviewed sources.
+
+### paragraphs
+
+Comparing regression models on the Kaggle House Prices dataset.
+
+Area, age and quality features, a log1p target, regularised models and boosting. The report records a local five-fold cross-validation log RMSE of 0.126678 for Lasso.
+
+### decision
+
+Area, age and quality features, a log1p target, regularised models and boosting. The report records a local five-fold cross-validation log RMSE of 0.126678 for Lasso.
+
+### stack
+
+Python · pandas · scikit-learn
+
+### sources
+
+- advanced_report.md — https://github.com/Rudolf-Staline/House-Prices-Advanced-Regression-Techniques/blob/9dced9e93911ca36f99ac0436440734c08ed5089/projects/kaggle-house-prices/reports/advanced_report.md
+- advanced_model.py — https://github.com/Rudolf-Staline/House-Prices-Advanced-Regression-Techniques/blob/9dced9e93911ca36f99ac0436440734c08ed5089/projects/kaggle-house-prices/src/advanced_model.py
+
+---
+
+
+
+================================================================================
+
+# Textes d’interface et d’architecture — sources FR / EN
+
+## src/App.tsx
+
+Projets
+
+Recherche
+
+Parcours
+
+Compétences
+
+Distinctions
+
+Contact
+
+Projects
+
+Research
+
+Background
+
+Skills
+
+Awards
+
+RiskSim — capture sur un scénario de démonstration.
+
+RiskSim — screenshot of a demonstration scenario.
+
+PediAppend — interface du prototype académique.
+
+PediAppend — academic prototype interface.
+
+Ouvrir la capture en taille originale
+
+Open full-size screenshot
+
+(max-width: 767px) 85vw, 65vw
+
+Validation croisée
+
+Cross-validation
+
+Validation séparée
+
+Separate holdout
+
+Résultats locaux enregistrés · 257 variables · CV : σ = 0,00757. Échelle commune de 0 à 1.
+
+Recorded local results · 257 features · CV: σ = 0.00757. Shared scale from 0 to 1.
+
+Architecture documentée
+
+Documented architecture
+
+Contrôles
+
+Checks
+
+Plis
+
+Folds
+
+Rapport
+
+Report
+
+Prétraitement ajusté dans chaque pli.
+
+Preprocessing fitted inside each fold.
+
+Capture du projet
+
+Project screenshot
+
+Illustration générée par IA
+
+AI-generated illustration
+
+Schéma conceptuel
+
+Conceptual diagram
+
+Approche
+
+Approach
+
+Résultat
+
+Outcome
+
+Découvrir le projet en détail
+
+Explore the full project
+
+Code source
+
+Source code
+
+RUDOLF HOUNLETE / INGÉNIEUR EN FORMATION
+
+RUDOLF HOUNLETE / ENGINEERING STUDENT
+
+Donner forme
+
+Giving shape
+
+aux idées.
+
+to ideas.
+
+Élève ingénieur à Centrale Casablanca (2028). Je relie mathématiques appliquées, intelligence artificielle et développement logiciel pour construire des outils concrets.
+
+Engineering student at Centrale Casablanca (2028). I connect applied mathematics, artificial intelligence and software development to build practical tools.
+
+Explorer mes travaux
+
+Explore my work
+
+Consulter mon CV
+
+View my CV
+
+Stage et collaboration
+
+Internships & collaboration
+
+(max-width: 767px) 42vw, 220px
+
+Rudolf Hounlete
+
+À PROPOS
+
+ABOUT
+
+Élève ingénieur à Centrale Casablanca. Originaire du Bénin.
+
+Engineering student at Centrale Casablanca. Originally from Benin.
+
+Découvrir mon parcours
+
+My background
+
+TRAVAUX
+
+WORK
+
+Les projets
+
+Selected
+
+majeurs.
+
+work.
+
+Sélectionnez un projet pour en découvrir l’approche et le résultat.
+
+Select a project to explore its approach and outcome.
+
+Tous les travaux
+
+All work
+
+Voir tous les projets
+
+See all projects
+
+PROJET SÉLECTIONNÉ
+
+SELECTED PROJECT
+
+L’APPROCHE
+
+APPROACH
+
+RÉSULTAT
+
+OUTCOME
+
+Voir le projet
+
+View project
+
+COMPÉTENCES
+
+SKILLS
+
+Du modèle au produit.
+
+From model to product.
+
+Toutes mes compétences
+
+All skills
+
+DÉMARCHE
+
+Faire, vérifier,
+
+Build, test,
+
+apprendre.
+
+learn.
+
+Un modèle utile commence par une bonne question et se construit avec des résultats que l’on peut expliquer.
+
+A useful model starts with a good question and results that can be explained.
+
+Explorer ma démarche
+
+Explore my approach
+
+Index des travaux.
+
+An index of work.
+
+Modèles, logiciels, expériences : un parcours à travers les problèmes que j’ai étudiés et les outils que j’ai construits.
+
+Models, software and experiments: explore the problems I have investigated and the tools I have built.
+
+Le catalogue complet reste disponible. Activez JavaScript pour utiliser la recherche et les filtres.
+
+The full catalogue is available. Enable JavaScript to use search and filters.
+
+Rechercher
+
+Search
+
+Un sujet, un projet, une technologie…
+
+A topic, project or technology…
+
+Domaine
+
+Domain
+
+Nature
+
+Type
+
+État
+
+Status
+
+Tous
+
+Réinitialiser
+
+Reset filters
+
+Projets majeurs
+
+Selected projects
+
+Explorations
+
+Les réalisations les plus substantielles, de la conception aux résultats.
+
+Substantial work, from design to results.
+
+Expériences, prototypes et pistes de recherche secondaires.
+
+Experiments, prototypes and secondary research directions.
+
+Aucun projet pour cette recherche.
+
+No projects match your search.
+
+Essayez un autre mot ou retirez un filtre.
+
+Try another term or remove a filter.
+
+Show all projects
+
+Index des travaux
+
+Project index
+
+Code source sur GitHub
+
+Source code on GitHub
+
+Résultats et limites
+
+Results and limitations
+
+Sources et preuves
+
+Sources and evidence
+
+Dans cette étude
+
+In this study
+
+Contexte
+
+Context
+
+Méthode
+
+Method
+
+Résultats & limites
+
+Results & limits
+
+Sources
+
+Le problème
+
+The problem
+
+Du contexte à la question.
+
+From context to question.
+
+Contribution
+
+Méthode & choix
+
+Method & decisions
+
+Comment le travail a été mené.
+
+How the work was approached.
+
+Le choix technique
+
+The technical choice
+
+Ce que l’on peut conclure
+
+What the evidence supports
+
+Résultats & limites.
+
+Results & limitations.
+
+Limites et suite du travail
+
+Limitations and next steps
+
+Le fonctionnement décrit est documenté ; aucune mesure d’adoption ou de performance en production n’est établie.
+
+The described implementation is documented; production performance or adoption has not been established.
+
+Pièces de référence
+
+Reference material
+
+Revenir aux sources.
+
+Back to the sources.
+
+Source publique inspectée
+
+Public source inspected
+
+Déclaration de l’auteur
+
+Author-reported
+
+Document local consulté · non redistribué
+
+Local document reviewed · not redistributed
+
+Poursuivre l’exploration
+
+Continue exploring
+
+Démonstration pédagogique
+
+Educational demonstration
+
+Une onde qui garde sa forme.
+
+A wave that holds its shape.
+
+Profil analytique d’un soliton de l’équation KdV normalisée. Les paramètres modifient amplitude, largeur et position. Ce tracé n’est ni une mesure du montage électrique ni une reproduction de LTspice.
+
+An analytical soliton of the normalised KdV equation. The controls change amplitude, width and position. This is neither a measurement from the electrical setup nor an LTspice result.
+
+u de x t égale c sur deux fois sécante hyperbolique au carré de racine de c sur deux fois x moins c t
+
+u of x t equals c over two times hyperbolic secant squared of square root c over two times x minus c t
+
+Profil analytique illustratif d’un soliton
+
+Illustrative analytical soliton profile
+
+M40 20V225H650
+
+currentColor
+
+Position
+
+Le goût de vérifier.
+
+An instinct to verify.
+
+Notes expérimentales, simulations et protocoles. Des travaux en cours d’apprentissage et de recherche, sans les présenter comme des publications évaluées par les pairs.
+
+Experimental notes, simulations and protocols. Work developed through study and investigation, not presented as peer-reviewed publications.
+
+Cahiers d’expérimentation
+
+Experimental notebooks
+
+Chaque étude distingue méthode, observations et limites.
+
+Each study separates method, observations and limitations.
+
+École Centrale Casablanca
+
+Cycle ingénieur généraliste
+
+J’approfondis la modélisation et la conception de systèmes, de l’expérimentation physique aux applications numériques.
+
+Juil. → août 2026
+
+CHOUBEL CONSULTING
+
+Stage · Développement logiciel
+
+RiskSim, réalisé en binôme avec Daniel Awaga : registre Excel, restitution des simulations, interface React et distribution Windows.
+
+IMSP · Bénin
+
+Formation en TIC et mathématiques
+
+Une formation en technologies de l’information et de la communication, complétée par une formation en classes préparatoires scientifiques.
+
+Generalist engineering degree
+
+Developing modelling and system design skills, from physical experiments to software applications.
+
+July → August 2026
+
+Software development internship
+
+RiskSim, built with Daniel Awaga: Excel register, simulation analysis, React interface and Windows packaging.
+
+IMSP · Benin
+
+ICT and mathematics
+
+A background in information and communication technology, alongside scientific preparatory studies.
+
+Du Bénin à Casablanca.
+
+From Benin to Casablanca.
+
+Un parcours généraliste, avec les mathématiques comme point de départ et la construction d’outils comme terrain d’application.
+
+A generalist path, with mathematics as a starting point and building tools as a way to put ideas into practice.
+
+Je ne sépare pas la compréhension d’un problème de la façon dont une solution sera utilisée. Mon parcours me fait passer du modèle au code, de la mesure à l’interface, en gardant une même exigence de vérification.
+
+I see understanding a problem and designing how its solution will be used as connected tasks. My work moves between models and code, measurements and interfaces, with the same attention to verification.
+
+Voir le travail associé
+
+Explore related work
+
+Modéliser et comparer
+
+Transformer une question en hypothèses, choisir une représentation et mesurer ce qu’un changement apporte.
+
+Model and compare
+
+Turn a question into hypotheses, choose a representation and measure what a change contributes.
+
+Python · LightGBM · PyTorch · scikit-learn
+
+Évaluer sans se tromper de question
+
+Définir les partitions, repérer les fuites et distinguer un score local d’un résultat de compétition.
+
+Evaluate the right question
+
+Define partitions, identify leakage and distinguish local metrics from competition outcomes.
+
+GroupKFold · Optuna · Pytest · Validation walk-forward
+
+Construire des logiciels utilisables
+
+Séparer logique métier, stockage et interface ; rendre les erreurs et les décisions compréhensibles.
+
+Build usable software
+
+Separate domain logic, storage and interface; make errors and decisions understandable.
+
+React · TypeScript · FastAPI · PostgreSQL
+
+Relier simulation et système physique
+
+Instrumenter, traiter un signal et confronter un modèle à ses conditions de mesure.
+
+Connect simulation and physical systems
+
+Instrument, process signals and compare a model with its measurement conditions.
+
+LTspice · Python · Raspberry Pi · YOLOv8
+
+Des capacités en pratique.
+
+Capabilities in practice.
+
+Les technologies sont des moyens. Voici les problèmes sur lesquels je les ai utilisées, avec les projets qui permettent d’en juger.
+
+Technologies are tools. These are the problems I have used them on, with projects that show the work.
+
+Cette liste décrit des usages documentés, pas des niveaux de maîtrise certifiés. Les outils expérimentés ponctuellement sont indiqués dans leurs études de cas.
+
+This list describes documented use, not certified proficiency. Tools explored on individual projects are listed in their case studies.
+
+Zindi
+
+Classement déclaré
+
+Reported ranking
+
+Classement privé déclaré
+
+Reported private ranking
+
+Bronze
+
+Kaggle
+
+Médaille déclarée
+
+Reported medal
+
+Résultats de compétition.
+
+Competition results.
+
+Des défis de crédit, de raisonnement, d’observation satellitaire et de reconnaissance vocale.
+
+Challenges in credit risk, reasoning, satellite observation and speech recognition.
+
+Provenance des classements
+
+Leaderboard provenance
+
+Les résultats ci-dessous sont ceux déclarés par Rudolf Hounlete et documentés dans son CV. Leur rattachement à un profil nominatif Kaggle ou Zindi n’a pas pu être vérifié indépendamment. Les scores expérimentaux des dépôts sont présentés séparément dans les études.
+
+The results below are reported by Rudolf Hounlete and recorded in his CV. Their connection to a named Kaggle or Zindi profile could not be independently verified. Repository experiment metrics are presented separately in the case studies.
+
+Curriculum vitæ.
+
+Le CV à une page, disponible en PDF et en format Word modifiable.
+
+The one-page CV, available as a PDF and an editable document.
+
+Élève ingénieur généraliste
+
+Generalist engineering student
+
+Aperçu typographique · le fichier original est conservé
+
+Typographic cover · original file preserved
+
+Le parcours, à emporter.
+
+The background, to take away.
+
+Le CV présente le stage RiskSim, une sélection de projets et les résultats de compétition. Le catalogue du site reste plus étendu et détaille la méthode et les limites de chaque travail.
+
+The CV covers the RiskSim internship, a selection of projects and competition results. The website catalogue is broader and details the method and limitations of each piece of work.
+
+Le document reprend le jalon de 393 tests AutoML. Les classements y sont déclaratifs, avec leur provenance. Aucune version anglaise ou spécialisée fictive n’est proposée.
+
+The document includes the 393-test AutoML milestone. Rankings are author-reported, with their provenance. No invented English or specialised version is offered.
+
+Consulter le PDF français
+
+View the French PDF
+
+Télécharger
+
+Download
+
+Adresse copiée.
+
+Address copied.
+
+Copie indisponible : sélectionnez l’adresse ci-dessous.
+
+Copy unavailable: select the address below.
+
+Entrons en conversation.
+
+Let’s start a conversation.
+
+Un projet d’ingénierie, une question de recherche, un stage ou une collaboration : vous pouvez me joindre directement.
+
+An engineering project, a research question, an internship or a collaboration: get in touch directly.
+
+Copier l’adresse
+
+Copy address
+
+Télécharger le CV PDF
+
+Download CV PDF
+
+Consulter le CV
+
+View CV
+
+Casablanca, Maroc · Originaire du Bénin
+
+Casablanca, Morocco · Originally from Benin
+
+Cette page manque à l’appel.
+
+This page is missing.
+
+Le lien a peut-être changé. Retrouvez tous les travaux dans le catalogue.
+
+The link may have changed. Find all the work in the project catalogue.
+
+Aller au contenu
+
+Skip to content
+
+r/h. — Rudolf Hounlete — accueil
+
+r/h. — Rudolf Hounlete — home
+
+Navigation principale
+
+Main navigation
+
+Read in English
+
+Lire en français
+
+Toutes les rubriques
+
+All sections
+
+Menu
+
+Toutes les pages
+
+All pages
+
+wrap main-study
+
+La suite se construit
+
+There is more to build
+
+à plusieurs.
+
+together.
+
+Navigation de pied de page
+
+Footer navigation
+
+## src/data/catalogue.ts
+
+IA & données
+
+Logiciels & produits
+
+Sciences & ingénierie
+
+Finance & risques
+
+Compétition
+
+Projet personnel
+
+Projet académique
+
+Projet professionnel
+
+Prototype
+
+Expérimentation
+
+En cours
+
+Livraison documentée
+
+AI & data
+
+Software & products
+
+Science & engineering
+
+Finance & risk
+
+Competition
+
+Personal project
+
+Academic project
+
+Professional project
+
+Experimental
+
+In progress
+
+Documented delivery
+
+ROC AUC
+
+GeoAi
+
+Build Week tests
+
+net expectancy R
+
+## src/data/architecture.ts
+
+Du registre à la réserve budgétaire
+
+Les hypothèses restent modifiables ; la restitution permet de comprendre leur effet sur le budget.
+
+Registre Excel
+
+Risques, distributions et corrélations
+
+Rudolf
+
+Moteur Python
+
+Scénarios de coûts Monte Carlo
+
+Daniel Awaga
+
+Analyse
+
+P50 / P80 / P90 et sensibilité
+
+Restitution : Rudolf
+
+Interface React
+
+Comparer, ajuster, relancer
+
+Matrice invalide refusée
+
+Scénarios synthétiques
+
+Distribution Windows locale
+
+Vue fonctionnelle simplifiée. Ma contribution couvre le registre, la restitution, l’analyse de sensibilité, l’interface et la distribution ; le moteur de calcul est porté par Daniel Awaga.
+
+From risk register to budget reserve
+
+Assumptions remain editable; the results expose their effect on the budget.
+
+Excel register
+
+Risks, distributions and correlations
+
+Python engine
+
+Monte Carlo cost scenarios
+
+Analysis
+
+P50 / P80 / P90 and sensitivity
+
+Presentation: Rudolf
+
+React interface
+
+Compare, adjust, rerun
+
+Invalid matrices rejected
+
+Synthetic scenarios
+
+Local Windows distribution
+
+Simplified functional view. I handled the register, visualisation, sensitivity analysis, interface and distribution; Daniel Awaga led the calculation engine.
+
+Une évaluation encadrée, du CSV à l’export
+
+Les contrôles font partie du pipeline, y compris après l’entraînement.
+
+CSV et cible
+
+Audit des variables et fuites suspectes
+
+Validation
+
+Prétraitements ajustés dans chaque fold
+
+Recherche Optuna
+
+Budget fixé et essais suivis dans SQLite
+
+Exports
+
+Pipeline, prédictions et rapport HTML
+
+393 tests
+
+Essais reprenables
+
+Empreintes et relecture des exports
+
+Projet individuel, avec Codex comme assistant au développement. Les démonstrations portent sur la classification, la régression et une fuite synthétique.
+
+A checked evaluation, from CSV to export
+
+Checks are part of the pipeline, including after model training.
+
+CSV and target
+
+Feature audit and suspected leakage
+
+Preprocessing fitted inside each fold
+
+Optuna search
+
+Fixed budget and SQLite trial tracking
+
+Pipeline, predictions and HTML report
+
+Resumable trials
+
+File hashes and export readback
+
+Individual project, with Codex assisting development. Demonstrations cover classification, regression and synthetic leakage.
+
+Du dossier tabulaire à une prédiction examinable
+
+Comparer le modèle et ses explications dans un même prototype académique.
+
+Données
+
+782 patients, 53 variables brutes
+
+Comparaison
+
+SVM, RF, LightGBM et CatBoost
+
+Évaluation et SHAP
+
+Rappel et facteurs de la prédiction
+
+Interface Flask
+
+Consulter prédictions et explications
+
+4 familles de modèles
+
+Tests automatisés
+
+Prototype académique
+
+Schéma fonctionnel simplifié. Aucune validation clinique ; le prototype n’est pas destiné aux soins.
+
+From tabular records to an inspectable prediction
+
+Bring model evaluation and explanations into one academic prototype.
+
+Data
+
+782 patients, 53 raw variables
+
+Comparison
+
+SVM, RF, LightGBM and CatBoost
+
+Evaluation and SHAP
+
+Recall and prediction factors
+
+Flask interface
+
+Inspect predictions and explanations
+
+4 model families
+
+Automated tests
+
+Academic prototype
+
+Simplified functional view. No clinical validation; this prototype is not intended for patient care.
+
+## src/data/projectVisuals.ts
+
+Image générée pour évoquer le sujet du projet.
+
+Interface RiskSim : registre des risques, distribution simulée des coûts et indicateurs de réserve.
+
+Capture de RiskSim sur un scénario de démonstration.
+
+Prototype Dossier Jaune avec navigation des documents d’une commande textile.
+
+Capture du prototype initial, alors nommé Framatex.
+
+Formulaire de symptômes et paramètres du prototype académique PediAppend.
+
+Capture de l’interface du prototype académique PediAppend.
+
+Cubes colorés composant un puzzle de raisonnement sur une grille sombre.
+
+Balance en laiton, pièces et dossiers de crédit sous une lumière chaude.
+
+Six colonnes de verre ambré évoquant une évolution financière.
+
+Vue aérienne conceptuelle de bassins aquacoles aux eaux turquoise.
+
+Microphone de studio et onde sculptée en cuivre.
+
+Appareil de précision triant des billes de données colorées.
+
+Un personnage ambré se détache d’un groupe de silhouettes en verre.
+
+Cellules translucides aux noyaux orange, dont une en division.
+
+Maquette de carrefour avec véhicules, feux et caméra.
+
+Bureau de recherche quantitative avec séries temporelles et prisme.
+
+Circuit à inductances et condensateurs devant un oscilloscope.
+
+## src/data/cvs.ts
+
+HTML
+
+CV général · version actuelle
+
+General CV · current French version
+
+## src/routes.ts
+
+Projets
+
+Recherche & sciences
+
+Parcours
+
+Compétences
+
+Distinctions
+
+Curriculum vitæ
+
+Contact
+
+Projects
+
+Research & science
+
+Background
+
+Skills
+
+Awards
+
+Curriculum vitae
+
+Ingénierie, modèles & expériences
+
+Engineering, models & experiments
+
+Rudolf Hounlete, élève ingénieur généraliste à Centrale Casablanca. Modélisation, expérimentation et logiciels : projets, méthodes et résultats documentés.
+
+Rudolf Hounlete, generalist engineering student at Centrale Casablanca. Modelling, experiments and software: documented projects, methods and results.
+
+## src/data/profile.ts
+
+Rudolf Hounlete
+
+Élève ingénieur · École Centrale Casablanca (promotion 2028)
+
+Data engineering · IA appliquée · Développement logiciel
+
+Élève ingénieur à Centrale Casablanca, spécialisé en data engineering et en IA appliquée.
+
+Je construis des modèles de machine learning et des outils logiciels qui aident à décider : estimer un risque de crédit, prédire un stress financier, dimensionner une réserve budgétaire. J’ai obtenu trois médailles de bronze sur Kaggle et Zindi, une 2e place sur 77 et une 5e place sur 262, et j’ai développé en stage un outil de simulation de risques livré en application Windows.
+
+Élève ingénieur à Centrale Casablanca. Je développe des modèles de machine learning et des applications autour du risque, de la finance et de la simulation : trois médailles de bronze sur Kaggle et Zindi, 2e sur 77 et 5e sur 262 sur des défis de risque financier.
+
+Originaire du Bénin, je poursuis le cycle ingénieur de l’École Centrale Casablanca, intégré en 2025 (promotion 2028). Ce parcours fait suite à une licence en technologies de l’information et de la communication et à une préparation scientifique MPSI/PCSI à l’IMSP.
+
+Les participations sur Kaggle et Zindi ont donné trois médailles de bronze (NeuroGolf, WAXAL et GeoAI), une 2e place sur 77 en scoring de crédit et une 5e place sur 262 en prédiction de stress financier. Sur des données satellitaires incomplètes ou des enregistrements dans trois langues, la préparation des données et la validation ont compté autant que le modèle.
+
+Machine learning
+
+Data engineering
+
+Finance quantitative
+
+Développement logiciel
+
+Physique expérimentale
+
+Élève ingénieur · Casablanca
+
+Formation
+
+Cycle ingénieur · promotion 2028
+
+École
+
+Centrale Casablanca
+
+Parcours
+
+Bénin → Maroc
+
+Domaines
+
+Data · IA appliquée · Simulation
+
+rudolfhounlete1@gmail.com
+
+GitHub
+
+LinkedIn
+
+Email
+
+
+
+================================================================================
+
+Rudolf Hounlete.
+
+      Élève ingénieur généraliste, Centrale Casablanca — données · IA appliquée · logiciel
+
+      Casablanca, Maroc · nationalité béninoise
+
+      +212 7 75 39 01 60
+
+      rudolfhounlete1@gmail.com
+
+      github.com/Rudolf-Staline
+
+      rudolf-hounlete-portfolio.vercel.app
+
+        Profil
+
+        Je construis des produits techniques de bout en bout : données, modèles, backend et interface. Une application Windows livrée en stage, cinq compétitions de machine learning classées, une CLI AutoML couverte de tests — et quatorze projets documentés avec leur méthode et leurs limites sur mon portfolio.
+
+        Expérience
+
+          Stage — développement logiciel
+Juil. → août 2026
+
+          CHOUBEL CONSULTING, Casablanca — RiskSim, en binôme avec Daniel Awaga
+
+            Conçu le registre Excel, les visualisations et l’analyse de sensibilité pour comparer les scénarios de coûts et examiner la réserve budgétaire à prévoir ; le moteur Python est porté par mon binôme.
+
+            Proposé puis développé l’interface React/TypeScript reliée au moteur ; préparé la distribution Windows et la documentation.
+
+        Projets sélectionnés
+
+          Autonomous AutoML
+393 tests automatisés
+
+          CLI du CSV au modèle évalué, aux prédictions et au rapport HTML ; prétraitements ajustés par pli, contrôles de fuite, essais organisés dans SQLite pour reprendre une expérience interrompue.
+
+          Python · scikit-learn · Optuna · SQLite
+
+          Dossier Jaune
+Prototype en cours
+
+          Espace documentaire par commande pour des équipes textiles : espaces interne et client, droits par sous-dossier, annotations PDF versionnées.
+
+          React · TypeScript · Supabase
+
+          WAXAL ASR
+Bronze Zindi
+
+          Construit une chaîne de transcription en lingala, luganda et shona, de la préparation audio à l’entraînement CTC et à l’évaluation WER/CER par langue.
+
+          Python, PyTorch, CTC, traitement audio
+
+          Analyse Forex
+Protocole et verdict documentés
+
+          Développé une application séparant données, signaux et backtests ; exploité les pivots seulement après confirmation pour éviter l’information future.
+
+          Python, Pandas, Streamlit, SQLite
+
+          BioHub Cell Tracker
+Baseline V0 reproductible
+
+          Construit une chaîne de lecture Zarr, détection multi-échelle par Laplacien de Gauss et association des cellules entre volumes successifs.
+
+          Python, NumPy, SciPy, Zarr
+
+          GeoAI Aquaculture
+Bronze — Zindi
+
+          Séries radar et optiques incomplètes ; validation reproduisant les mois manquants du test, gradient boosting comparé à un GRU sur 1 821 observations.
+
+          Sentinel-1/2 · LightGBM · PyTorch
+
+          Financial Stress Prediction
+5ᵉ / 262 — Zindi
+
+          Variables mensuelles sur six mois de transactions ; comparaison des préparations et réglage LightGBM avec Optuna, résultats conservés par expérience.
+
+          Python · LightGBM · Optuna
+
+          NeuroGolf Championship
+Bronze — Kaggle
+
+          Règles de transformation de grilles ARC-AGI encodées en graphes ONNX de logique pure, sans poids entraînables, sous contrainte de compacité.
+
+          ONNX · ARC-AGI · logique algorithmique
+
+        Formation
+
+        2025 → 2028École Centrale Casablanca
+Cycle ingénieur généraliste · Maroc
+
+        2022 → 2025IMSP · Bénin
+Licence en technologies de l’information et de la communication (TIC) · MPSI / PCSI
+
+        2022Baccalauréat
+Séries mathématiques et sciences technologiques · Bénin
+
+        Compétences
+
+        Langages
+Python, TypeScript, Kotlin, SQL, C / C++
+
+        IA & données
+scikit-learn, LightGBM, PyTorch, Optuna, SHAP, Pandas, YOLOv8
+
+        Logiciel
+React, Vite, FastAPI, Flask, Jetpack Compose, PostgreSQL, SQLite, API REST
+
+        Ingénierie
+Git, Linux, tests automatisés, LaTeX, Raspberry Pi, LTspice
+
+        Certifications
+
+        Capstone : Project ManagementGoogle · 2025
+
+        Data Engineering Professional CertificateDeepLearning.AI · en cours
+
+        Langues
+
+        Français — C1DALF C2 visé · oct. 2026
+
+        Anglais — B2Cambridge C1 visé · août 2026
+
+        Distinctions
+
+        Stress financier · Zindi5ᵉ / 262
+
+        African Credit Scoring · Zindi2ᵉ / 77
+
+        NeuroGolf · KaggleBronze
+
+        GeoAI Aquaculture · ZindiBronze
+
+        WAXAL ASR · ZindiBronze
+
+        Classements et médailles déclarés par l’auteur et documentés, avec leurs limites de vérification, sur le portfolio.
+
+        Intérêts
+
+        Systèmes intelligents · finance quantitative · entrepreneuriat
+
+    Portfolio — études de cas vérifiables
+    rudolf-hounlete-portfolio.vercel.app
+    2026
