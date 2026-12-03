@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import {
   catalogue,
-  featured,
   getEntry,
   labels,
   type Entry,
@@ -236,11 +235,7 @@ function Home({ locale: l }: { locale: Locale }) {
         <div className="hero-layout">
           <div className="hero-copy">
             <h1>
-              Rudolf
-              <br />
-              <em>
-                Hounlete<span className="red">.</span>
-              </em>
+              Rudolf Hounlete<span className="red">.</span>
             </h1>
             <p className="hero-intro">
               {t(
@@ -276,12 +271,6 @@ function Home({ locale: l }: { locale: Locale }) {
                 alt="Rudolf Hounlete"
               />
             </div>
-            <figcaption>
-              <span>01 — {t(l, "En chemin", "A work in progress")}</span>
-              <span>
-                {t(l, "Ingénierie généraliste", "Generalist engineering")}
-              </span>
-            </figcaption>
           </figure>
         </div>
         <div className="hero-fields">
@@ -307,83 +296,38 @@ function Home({ locale: l }: { locale: Locale }) {
       <section className="selection">
         <div className="section-heading">
           <div>
-            <Label>01 / {t(l, "Sélection", "Selected work")}</Label>
-            <h2>
-              {t(l, "Des problèmes concrets,", "Real problems,")}
-              <br />
-              <em>
-                {t(
-                  l,
-                  "plusieurs façons de penser.",
-                  "different ways of thinking.",
-                )}
-              </em>
-            </h2>
+            <h2>{t(l, "Projets sélectionnés", "Selected work")}</h2>
           </div>
           <a className="text-link" href={sectionPath("projects", l)}>
             {t(l, "Tous les projets", "All projects")} ({catalogue.length}) ↗
           </a>
         </div>
-        <div className="feature-main">
-          <div className="feature-visual">
-            <EvidenceArt id="risksim" locale={l} />
-          </div>
-          <div className="feature-copy">
-            <Label>
-              01 / {t(l, "Simulation · Stage", "Simulation · Internship")}
-            </Label>
-            <h3>
-              <ProjectLink id="risksim" locale={l}>
-                RiskSim <Arrow />
-              </ProjectLink>
-            </h3>
-            <p className="feature-deck">
-              {t(
-                l,
-                "Donner une forme lisible à l’incertitude.",
-                "Making uncertainty understandable.",
-              )}
-            </p>
-            <p>
-              {t(
-                l,
-                "Un registre de risques, des scénarios de coûts, une interface pour comparer les hypothèses. Un travail en binôme où j’ai pris en charge la restitution et l’outil autour du moteur.",
-                "A risk register, cost scenarios and an interface for comparing assumptions. Built in a pair, with my contribution focused on the analysis interface and the application around the engine.",
-              )}
-            </p>
-            <ProjectLink id="risksim" locale={l} className="text-link">
-              {t(l, "Lire l’étude", "Read the case study")} →
-            </ProjectLink>
-          </div>
-        </div>
-        <div className="feature-pair">
-          {["financial-stress", "automl"].map((id, i) => {
-            const p = getEntry(id)![l];
-            return (
-              <article key={id}>
-                <EvidenceArt id={id} locale={l} />
-                <Label>
-                  0{i + 2} /{" "}
-                  {t(l, "Modélisation & validation", "Modelling & validation")}
-                </Label>
-                <h3>
-                  <ProjectLink id={id} locale={l}>
-                    {p.title}
-                    <Arrow />
-                  </ProjectLink>
-                </h3>
-                <p>{p.summary}</p>
-              </article>
-            );
-          })}
-        </div>
-        <div className="selected-index">
-          {featured
-            .slice(4)
-            .concat("dossier-jaune")
-            .map((id, i) => (
-              <Row key={id} entry={getEntry(id)!} locale={l} number={i + 4} />
-            ))}
+        <div className="cards">
+          {["risksim", "financial-stress", "automl"].map(
+            (id) => {
+              const p = getEntry(id)![l];
+              const img =
+                id === "risksim" ? "/projects/risksim-dashboard.webp" : null;
+              return (
+                <article className="card" key={id}>
+                  <div className="card-media">
+                    {img ? (
+                      <img src={img} alt={p.title} loading="lazy" />
+                    ) : (
+                      <EvidenceArt id={id} locale={l} />
+                    )}
+                  </div>
+                  <h3>
+                    <ProjectLink id={id} locale={l}>
+                      {p.title} <Arrow />
+                    </ProjectLink>
+                  </h3>
+                  <p>{p.summary}</p>
+                  <span className="row-tech">{p.stack.join(" · ")}</span>
+                </article>
+              );
+            },
+          )}
         </div>
       </section>
       <section className="manifesto">

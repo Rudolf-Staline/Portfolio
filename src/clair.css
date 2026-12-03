@@ -1,0 +1,20 @@
+/* Thème clair : fond blanc, une police, un accent. */
+:root{color:#16181d;background:#fff;--paper:#fff;--ink:#16181d;--muted:#555b66;--line:#e5e7eb;--red:#1d4ed8;--serif:"Manrope Variable",sans-serif}
+h1,h2,h3{font-weight:700}
+em{font-style:normal;font-weight:inherit}
+::selection{background:#dbeafe;color:#16181d}
+.hero h1{font-size:clamp(2.6rem,5.5vw,4.5rem);line-height:1.08;letter-spacing:-.04em}
+.portrait-mat{background:#f3f4f6;border-radius:16px;overflow:hidden}
+.portrait::before,.portrait::after,.portrait-mat::before,.portrait-mat::after{content:none!important}
+.hero-fields{display:none}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px;margin-bottom:96px}
+.card-media{aspect-ratio:3/2;background:#f6f7f9;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;margin-bottom:20px}
+.card-media>img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.card-media>.metric-figure,.card-media>.method-art{background:transparent;color:var(--ink);margin:0;padding:24px;min-height:0}
+.card-media .method-art *{color:var(--ink)}
+.card h3{margin-bottom:8px}
+.card p,.card .row-tech{font-size:1rem;color:var(--muted)}
+.card .row-tech{font-size:.85rem}
+@media(max-width:767px){.cards{grid-template-columns:minmax(0,1fr)}.card-media{aspect-ratio:auto;min-height:220px}.card-media>img{aspect-ratio:3/2}}
+@media(min-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card-media .pipeline{flex-wrap:wrap;gap:8px}}
+@media(max-width:400px){h1,h2{overflow-wrap:anywhere;hyphens:auto}main h1{font-size:2.25rem}}
